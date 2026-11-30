@@ -69,113 +69,155 @@ var CONFIG = {
   ],
   BIOMES: [
     {
-      id: "bosco", capital: "Verdal", itName: "Bosco", enName: "Wood",
-      freeDensIt: "tane libere", freeDensEn: "free dens",
+      id: "bosco",
+      capital: "Verdal",
+      itName: "Bosco",
+      enName: "Wood",
+      freeDensIt: "tane libere",
+      freeDensEn: "free dens",
       species: [
         { id: "ghiro", value: 1, it: "Ghiro", itPlural: "Ghiri", itGen: "dei Ghiri", en: "Dormouse", enPlural: "Dormice", enGen: "of Dormice" },
         { id: "lepre", value: 2, it: "Lepre", itPlural: "Lepri", itGen: "delle Lepri", en: "Hare", enPlural: "Hares", enGen: "of Hares" },
         { id: "cervo", value: 3, it: "Cervo", itPlural: "Cervi", itGen: "dei Cervi", en: "Deer", enPlural: "Deer", enGen: "of Deer" },
-        { id: "lupo",  value: 4, it: "Lupo",  itPlural: "Lupi",  itGen: "dei Lupi",  en: "Wolf", enPlural: "Wolves", enGen: "of Wolves" },
-        { id: "gufo",  value: 5, it: "Gufo",  itPlural: "Gufi",  itGen: "dei Gufi",  en: "Owl", enPlural: "Owls", enGen: "of Owls" }
+        { id: "lupo", value: 4, it: "Lupo", itPlural: "Lupi", itGen: "dei Lupi", en: "Wolf", enPlural: "Wolves", enGen: "of Wolves" },
+        { id: "gufo", value: 5, it: "Gufo", itPlural: "Gufi", itGen: "dei Gufi", en: "Owl", enPlural: "Owls", enGen: "of Owls" }
       ]
     },
     {
-      id: "savana", capital: "Sbaria", itName: "Savana", enName: "Savanna",
-      freeDensIt: "tane libere", freeDensEn: "free dens",
+      id: "savana",
+      capital: "Sbaria",
+      itName: "Savana",
+      enName: "Savanna",
+      freeDensIt: "tane libere",
+      freeDensEn: "free dens",
       species: [
         { id: "suricato", value: 1, it: "Suricato", itPlural: "Suricati", itGen: "dei Suricati", en: "Meerkat", enPlural: "Meerkats", enGen: "of Meerkats" },
         { id: "gazzella", value: 2, it: "Gazzella", itPlural: "Gazzelle", itGen: "delle Gazzelle", en: "Gazelle", enPlural: "Gazelles", enGen: "of Gazelles" },
-        { id: "zebra",    value: 3, it: "Zebra",    itPlural: "Zebre",    itGen: "delle Zebre",    en: "Zebra", enPlural: "Zebras", enGen: "of Zebras" },
-        { id: "iena",     value: 4, it: "Iena",     itPlural: "Iene",     itGen: "delle Iene",     en: "Hyena", enPlural: "Hyenas", enGen: "of Hyenas" },
-        { id: "leone",    value: 5, it: "Leone",    itPlural: "Leoni",    itGen: "dei Leoni",    en: "Lion", enPlural: "Lions", enGen: "of Lions" }
+        { id: "zebra", value: 3, it: "Zebra", itPlural: "Zebre", itGen: "delle Zebre", en: "Zebra", enPlural: "Zebras", enGen: "of Zebras" },
+        { id: "iena", value: 4, it: "Iena", itPlural: "Iene", itGen: "delle Iene", en: "Hyena", enPlural: "Hyenas", enGen: "of Hyenas" },
+        { id: "leone", value: 5, it: "Leone", itPlural: "Leoni", itGen: "dei Leoni", en: "Lion", enPlural: "Lions", enGen: "of Lions" }
       ]
     },
     {
-      id: "oceano", capital: "Baccania", itName: "Oceano", enName: "Ocean",
-      freeDensIt: "tane libere", freeDensEn: "free dens",
+      id: "oceano",
+      capital: "Baccania",
+      itName: "Oceano",
+      enName: "Ocean",
+      freeDensIt: "tane libere",
+      freeDensEn: "free dens",
       species: [
         { id: "cavalluccio", value: 1, it: "Cavalluccio", itPlural: "Cavallucci", itGen: "dei Cavallucci", en: "Seahorse", enPlural: "Seahorses", enGen: "of Seahorses" },
-        { id: "tartaruga",   value: 2, it: "Tartaruga",   itPlural: "Tartarughe", itGen: "delle Tartarughe", en: "Turtle", enPlural: "Turtles", enGen: "of Turtles" },
-        { id: "delfino",     value: 3, it: "Delfino",     itPlural: "Delfini",    itGen: "dei Delfini",    en: "Dolphin", enPlural: "Dolphins", enGen: "of Dolphins" },
-        { id: "squalo",      value: 4, it: "Squalo",      itPlural: "Squali",     itGen: "degli Squali",   en: "Shark", enPlural: "Sharks", enGen: "of Sharks" },
-        { id: "orca",        value: 5, it: "Orca",        itPlural: "Orche",      itGen: "delle Orche",    en: "Orca", enPlural: "Orcas", enGen: "of Orcas" }
+        { id: "tartaruga", value: 2, it: "Tartaruga", itPlural: "Tartarughe", itGen: "delle Tartarughe", en: "Turtle", enPlural: "Turtles", enGen: "of Turtles" },
+        { id: "delfino", value: 3, it: "Delfino", itPlural: "Delfini", itGen: "dei Delfini", en: "Dolphin", enPlural: "Dolphins", enGen: "of Dolphins" },
+        { id: "squalo", value: 4, it: "Squalo", itPlural: "Squali", itGen: "degli Squali", en: "Shark", enPlural: "Sharks", enGen: "of Sharks" },
+        { id: "orca", value: 5, it: "Orca", itPlural: "Orche", itGen: "delle Orche", en: "Orca", enPlural: "Orcas", enGen: "of Orcas" }
       ]
     },
     {
-      id: "montagna", capital: "Roccara", itName: "Montagna", enName: "Mountain",
-      freeDensIt: "tane libere", freeDensEn: "free dens",
+      id: "montagna",
+      capital: "Roccara",
+      itName: "Montagna",
+      enName: "Mountain",
+      freeDensIt: "tane libere",
+      freeDensEn: "free dens",
       species: [
-        { id: "marmotta",  value: 1, it: "Marmotta",  itPlural: "Marmotte",   itGen: "delle Marmotte",  en: "Marmot", enPlural: "Marmots", enGen: "of Marmots" },
+        { id: "marmotta", value: 1, it: "Marmotta", itPlural: "Marmotte", itGen: "delle Marmotte", en: "Marmot", enPlural: "Marmots", enGen: "of Marmots" },
         { id: "stambecco", value: 2, it: "Stambecco", itPlural: "Stambecchi", itGen: "degli Stambecchi", en: "Ibex", enPlural: "Ibexes", enGen: "of Ibexes" },
-        { id: "aquila",    value: 3, it: "Aquila",    itPlural: "Aquile",     itGen: "delle Aquile",    en: "Eagle", enPlural: "Eagles", enGen: "of Eagles" },
-        { id: "lince",     value: 4, it: "Lince",     itPlural: "Linci",      itGen: "delle Linci",     en: "Lynx", enPlural: "Lynxes", enGen: "of Lynxes" },
-        { id: "orso",      value: 5, it: "Orso",      itPlural: "Orsi",       itGen: "degli Orsi",      en: "Bear", enPlural: "Bears", enGen: "of Bears" }
+        { id: "aquila", value: 3, it: "Aquila", itPlural: "Aquile", itGen: "delle Aquile", en: "Eagle", enPlural: "Eagles", enGen: "of Eagles" },
+        { id: "lince", value: 4, it: "Lince", itPlural: "Linci", itGen: "delle Linci", en: "Lynx", enPlural: "Lynxes", enGen: "of Lynxes" },
+        { id: "orso", value: 5, it: "Orso", itPlural: "Orsi", itGen: "degli Orsi", en: "Bear", enPlural: "Bears", enGen: "of Bears" }
       ]
     },
     {
-      id: "prateria", capital: "Arcontia", itName: "Prateria", enName: "Prairie",
-      freeDensIt: "tane libere", freeDensEn: "free dens",
+      id: "prateria",
+      capital: "Arcontia",
+      itName: "Prateria",
+      enName: "Prairie",
+      freeDensIt: "tane libere",
+      freeDensEn: "free dens",
       species: [
-        { id: "talpa",    value: 1, it: "Talpa",    itPlural: "Talpe",    itGen: "delle Talpe",    en: "Mole", enPlural: "Moles", enGen: "of Moles" },
+        { id: "talpa", value: 1, it: "Talpa", itPlural: "Talpe", itGen: "delle Talpe", en: "Mole", enPlural: "Moles", enGen: "of Moles" },
         { id: "allodola", value: 2, it: "Allodola", itPlural: "Allodole", itGen: "delle Allodole", en: "Lark", enPlural: "Larks", enGen: "of Larks" },
-        { id: "volpe",    value: 3, it: "Volpe",    itPlural: "Volpi",    itGen: "delle Volpi",    en: "Fox", enPlural: "Foxes", enGen: "of Foxes" },
-        { id: "falco",    value: 4, it: "Falco",    itPlural: "Falchi",   itGen: "dei Falchi",   en: "Falcon", enPlural: "Falcons", enGen: "of Falcons" },
-        { id: "bisonte",  value: 5, it: "Bisonte",  itPlural: "Bisonti",  itGen: "dei Bisonti",  en: "Bison", enPlural: "Bisons", enGen: "of Bisons" }
+        { id: "volpe", value: 3, it: "Volpe", itPlural: "Volpi", itGen: "delle Volpi", en: "Fox", enPlural: "Foxes", enGen: "of Foxes" },
+        { id: "falco", value: 4, it: "Falco", itPlural: "Falchi", itGen: "dei Falchi", en: "Falcon", enPlural: "Falcons", enGen: "of Falcons" },
+        { id: "bisonte", value: 5, it: "Bisonte", itPlural: "Bisonti", itGen: "dei Bisonti", en: "Bison", enPlural: "Bisons", enGen: "of Bisons" }
       ]
     }
   ],
   MONARCH_TRAITS: [
     { id: "fertile", itN: "Fertile", enN: "Fertile", itD: "Nascite -15% Linfa", enD: "Births -15% Sap" },
-    { id: "fiero",   itN: "Fiero",   enN: "Fierce",  itD: "Forza adulti +25%", enD: "Adult force +25%" },
-    { id: "vitale",  itN: "Vitale",  enN: "Vital",   itD: "Salute max +25%",   enD: "Max health +25%" },
-    { id: "saggio",  itN: "Saggio",  enN: "Wise",    itD: "+1 Eco a fine ciclo", enD: "+1 Echo per cycle" }
+    { id: "fiero", itN: "Fiero", enN: "Fierce", itD: "Forza adulti +25%", enD: "Adult force +25%" },
+    { id: "vitale", itN: "Vitale", enN: "Vital", itD: "Salute max +25%", enD: "Max health +25%" },
+    { id: "saggio", itN: "Saggio", enN: "Wise", itD: "+1 Eco a fine ciclo", enD: "+1 Echo per cycle" }
   ],
   ERA: {
-    id: "preistoria", startYear: 0, endYear: 999, electionCooldownYears: 120,
-    milestoneMinPop: 180, milestoneMinCycles: 120,
+    id: "preistoria",
+    startYear: 0,
+    endYear: 999,
+    electionCooldownYears: 120,
+    milestoneMinPop: 180,
+    milestoneMinCycles: 120,
     upgrades: [
       { id: "pre_istinto", currency: "echo", max: 12, baseCost: 25, mult: 1.85, itN: "Istinto del Branco", enN: "Pack Instinct", itD: "Kaos lancia più spesso 4–5 dadi (+3% peso per livello).", enD: "Kaos rolls 4–5 dice more often (+3% weight per level)." },
       { id: "pre_battito", currency: "echo", max: 12, baseCost: 25, mult: 1.85, itN: "Battito Primitivo", enN: "Primal Beat", itD: "Riduce di 0,6s l'attesa di Kaos e di 0,9s la ricarica Zampa per livello.", enD: "Reduces Kaos roll wait by 0.6s and Paw recharge by 0.9s per level." },
-      { id: "pre_radice",  currency: "echo", max: 12, baseCost: 35, mult: 1.9, itN: "Radice d'Eco", enN: "Echo Root", itD: "+1 Eco garantito per ogni ciclo completato, per livello.", enD: "+1 guaranteed Echo per completed life cycle, per level." },
-      { id: "pre_fiamma",  currency: "ash",  max: 12, baseCost: 15, mult: 1.85, itN: "Fiamma del Branco", enN: "Pack Flame", itD: "Riduce del 5% il costo in Linfa per ogni nascita, per livello.", enD: "Reduces Sap birth cost by 5% per level." }
+      { id: "pre_radice", currency: "echo", max: 12, baseCost: 35, mult: 1.9, itN: "Radice d'Eco", enN: "Echo Root", itD: "+1 Eco garantito per ogni ciclo completato, per livello.", enD: "+1 guaranteed Echo per completed life cycle, per level." },
+      { id: "pre_fiamma", currency: "ash", max: 12, baseCost: 15, mult: 1.85, itN: "Fiamma del Branco", enN: "Pack Flame", itD: "Riduce del 5% il costo in Linfa per ogni nascita, per livello.", enD: "Reduces Sap birth cost by 5% per level." }
     ],
     rituals: [
       { id: "ritual_kaos_echo", currency: "echo", cost: 12, itN: "Eco del Destino", enN: "Echo of Fate", itD: "Rende Kaos contento e fa comparire un Evento di Kaos in Home.", enD: "Makes Kaos happy and triggers a Kaos Event on Home." },
-      { id: "ritual_ash_sap",   currency: "ash",  cost: 10, itN: "Cenere Fertile", enN: "Fertile Ash",  itD: "Dona +300 Linfa dorata e cura del 25% tutti gli animali.", enD: "Grants +300 Golden Sap and heals all animals by 25%." }
+      { id: "ritual_ash_sap", currency: "ash", cost: 10, itN: "Cenere Fertile", enN: "Fertile Ash", itD: "Dona +300 Linfa dorata e cura del 25% tutti gli animali.", enD: "Grants +300 Golden Sap and heals all animals by 25%." }
     ]
   },
   TEMPERAMENTS: [
     { id: "annoiato", weights: [0.38, 0.30, 0.18, 0.08, 0.06], wheelChance: 0.06 },
-    { id: "curioso",  weights: [0.18, 0.22, 0.28, 0.18, 0.14], wheelChance: 0.12 },
-    { id: "vivace",   weights: [0.10, 0.16, 0.24, 0.28, 0.22], wheelChance: 0.18 },
+    { id: "curioso", weights: [0.18, 0.22, 0.28, 0.18, 0.14], wheelChance: 0.12 },
+    { id: "vivace", weights: [0.10, 0.16, 0.24, 0.28, 0.22], wheelChance: 0.18 },
     { id: "contento", weights: [0.06, 0.10, 0.20, 0.30, 0.34], wheelChance: 0.25 }
   ],
   COMBO_SCORES: { pokerissimo: 320, poker: 160, full: 110, tris: 55, doppia_coppia: 24, coppia: 12, nessuna: 2 },
   WHEEL_PRIZES: [
-    { id: "sap_rain",   it: "+350 Linfa dorata",      en: "+350 Golden Sap" },
-    { id: "echo_root",  it: "+3 Eco",                 en: "+3 Echo" },
-    { id: "kaos_purr",  it: "Kaos contento (5 dadi)", en: "Happy Kaos (5 dice)" },
+    { id: "sap_rain", it: "+350 Linfa dorata", en: "+350 Golden Sap" },
+    { id: "echo_root", it: "+3 Eco", en: "+3 Echo" },
+    { id: "kaos_purr", it: "Kaos contento (5 dadi)", en: "Happy Kaos (5 dice)" },
     { id: "youth_wind", it: "Soffio vitale (-5 anni)", en: "Vital breath (-5 yrs)" },
-    { id: "cease_war",  it: "Tregua (ferma guerra)",  en: "Truce (stops war)" }
+    { id: "cease_war", it: "Tregua (ferma guerra)", en: "Truce (stops war)" }
   ],
   RULES: {
-    secPerYear: 6, baseRollSec: 12, diceChoiceSec: 5,
-    minOfflineSec: 120, maxOfflineSec: 14400,
-    maxPawCharges: 5, pawRechargeSec: 20, moodChangeSec: 16,
-    petCooldownSec: 40, playCooldownSec: 50,
-    maxPerBiome: 50, maxPerSpecies: 49, maxWorldPop: 250,
+    secPerYear: 6,
+    baseRollSec: 12,
+    diceChoiceSec: 5,
+    minOfflineSec: 120,
+    maxOfflineSec: 14400,
+    maxPawCharges: 5,
+    pawRechargeSec: 20,
+    moodChangeSec: 16,
+    petCooldownSec: 40,
+    playCooldownSec: 50,
+    maxPerBiome: 50,
+    maxPerSpecies: 49,
+    maxWorldPop: 250,
     anarchyYears: 25,
-    warAttackerMinPop: 28, warAttackerMinAdults: 12, warDefenderMinAdults: 5,
-    warDeterrenceRatio: 1.00, warStartChancePerSec: 0.0005, warCooldownSec: 900,
-    warAdultLossEndRatio: 0.40, warMaxRounds: 120,
-    warWinSap: 220, warWinAsh: 3, peaceCostSap: 85, peaceTruceSec: 600,
+    warAttackerMinPop: 28,
+    warAttackerMinAdults: 12,
+    warDefenderMinAdults: 5,
+    warDeterrenceRatio: 1.00,
+    warStartChancePerSec: 0.0005,
+    warCooldownSec: 900,
+    warAdultLossEndRatio: 0.40,
+    warMaxRounds: 120,
+    warWinSap: 220,
+    warWinAsh: 3,
+    peaceCostSap: 85,
+    peaceTruceSec: 600,
     wheelMinIntervalSec: 180
   },
   NAMES: NAMES_500
 };
 
 var SIM = {
-  clamp: function(v, a, b) { return v < a ? a : (v > b ? b : v); },
+  clamp: function(v, a, b) {
+    return v < a ? a : (v > b ? b : v);
+  },
   nextRnd: function(st) {
     st.rng = (st.rng + 0x6D2B79F5) | 0;
     var t = Math.imul(st.rng ^ (st.rng >>> 15), 1 | st.rng);
@@ -191,7 +233,10 @@ var SIM = {
     ];
     var out = "";
     for (var i = 0; i < map.length; i++) {
-      while (n >= map[i][0]) { out += map[i][1]; n -= map[i][0]; }
+      while (n >= map[i][0]) {
+        out += map[i][1];
+        n -= map[i][0];
+      }
     }
     return out;
   },
@@ -284,7 +329,9 @@ var SIM = {
         }
       }
     }
-    out.sort(function(a, b) { return b.cycles !== a.cycles ? (b.cycles - a.cycles) : (b.living - a.living); });
+    out.sort(function(a, b) {
+      return b.cycles !== a.cycles ? (b.cycles - a.cycles) : (b.living - a.living);
+    });
     return out.slice(0, 10);
   },
   getBookSig: function(st) {
@@ -299,11 +346,8 @@ var SIM = {
   },
   migrateSaveState: function(rawObj) {
     if (!rawObj || typeof rawObj !== "object") return null;
-    var st = rawObj.S && typeof rawObj.S === "object" && Array.isArray(rawObj.S.biomes)
-      ? rawObj.S
-      : (Array.isArray(rawObj.biomes) ? rawObj : null);
+    var st = rawObj.S && typeof rawObj.S === "object" && Array.isArray(rawObj.S.biomes) ? rawObj.S : (Array.isArray(rawObj.biomes) ? rawObj : null);
     if (!st) return null;
-
     var oldSchema = typeof st.schemaVersion === "number" ? st.schemaVersion : 0;
     var defaults = this.createFreshState(typeof st.seed === "number" ? st.seed : 1, true);
     for (var key in defaults) {
@@ -323,10 +367,8 @@ var SIM = {
     if (typeof st.totalSap !== "number") st.totalSap = Math.max(0, st.sap || 0);
     if (typeof st.totalEcho !== "number") st.totalEcho = Math.max(0, st.echo || 0);
     if (typeof st.totalAsh !== "number") st.totalAsh = Math.max(0, st.ash || 0);
-
     if (!st.discoveredSpecies || typeof st.discoveredSpecies !== "object") st.discoveredSpecies = {};
     if (!Array.isArray(st.monarchHistory)) st.monarchHistory = [];
-
     for (var b = 0; b < defaults.biomes.length; b++) {
       var defB = defaults.biomes[b];
       if (!st.biomes[b] || typeof st.biomes[b] !== "object") {
@@ -364,19 +406,16 @@ var SIM = {
       }
       this.refreshBiomeMaxHp(curB, false);
     }
-
     if (oldSchema < 33) {
       var curRound = (st.nameCycle && typeof st.nameCycle.round === "number") ? st.nameCycle.round : 1;
       st.nameCycle = { round: curRound, remaining: CONFIG.NAMES.slice() };
     }
-
     if (st.monarchHistory.length === 0) {
       for (var mb = 0; mb < st.biomes.length; mb++) {
         var mk = this.findKing(st.biomes[mb]);
         if (mk && mk.ind) this.recordMonarch(st, mb, mk.ind, mk.k);
       }
     }
-
     if (st.upgrades && typeof st.upgrades === "object") {
       for (var ui = 0; ui < CONFIG.ERA.upgrades.length; ui++) {
         var uDef = CONFIG.ERA.upgrades[ui];
@@ -390,17 +429,11 @@ var SIM = {
         }
       }
     }
-
     if (st.wheel && typeof st.wheel === "object" && typeof st.wheel.prizeIdx === "number" && !st.wheel.resolved) {
-      st.wheel = {
-        prizeIdx: this.clamp(st.wheel.prizeIdx, 0, CONFIG.WHEEL_PRIZES.length - 1),
-        resolved: false,
-        revealed: false
-      };
+      st.wheel = { prizeIdx: this.clamp(st.wheel.prizeIdx, 0, CONFIG.WHEEL_PRIZES.length - 1), resolved: false, revealed: false };
     } else {
       st.wheel = null;
     }
-
     if (!st.pendingDice || typeof st.pendingDice !== "object" || !Array.isArray(st.pendingDice.dice)) {
       st.pendingDice = null;
     }
@@ -415,15 +448,7 @@ var SIM = {
     st.pendingEraFinaleModal = !!st.pendingEraFinaleModal;
     delete st.eraBoltsUsed;
     delete st.pendingBoltBiomeIdx;
-
-    var nameFix = {
-      "Baviera": "Bavornia",
-      "Karelia": "Karelinia",
-      "Danubio": "Danubrio",
-      "Livenza": "Livenzia",
-      "Genovia": "Genovra",
-      "Pandoro": "Pandorino"
-    };
+    var nameFix = { "Baviera": "Bavornia", "Karelia": "Karelinia", "Danubio": "Danubrio", "Livenza": "Livenzia", "Genovia": "Genovra", "Pandoro": "Pandorino" };
     for (var fb = 0; fb < st.biomes.length; fb++) {
       for (var fk = 0; fk < st.biomes[fb].species.length; fk++) {
         var finds = st.biomes[fb].species[fk].individuals || [];
@@ -435,7 +460,6 @@ var SIM = {
     for (var mh = 0; mh < st.monarchHistory.length; mh++) {
       if (nameFix[st.monarchHistory[mh].name]) st.monarchHistory[mh].name = nameFix[st.monarchHistory[mh].name];
     }
-
     st.schemaVersion = CONFIG.SCHEMA_VERSION;
     st.gameVersion = CONFIG.GAME_VERSION;
     return st;
@@ -460,7 +484,8 @@ var SIM = {
     var peacePart = this.getPeaceRemSec(st) > 0 ? "P1" : "P0";
     var affordPeace = (st.sap >= CONFIG.RULES.peaceCostSap) ? "A1" : "A0";
     var counts = st.biomes.map(function(b) { return SIM.getBiomeStats(b).adults; }).join(",");
-    return wPart + "|" + peacePart + affordPeace + "|" + counts + "|" + ((st.warLog && st.warLog[0]) ? (st.warLog[0].yr + ":" + st.warLog[0].it) : "");
+    var cds = st.biomes.map(function(b) { return (b && (b.warCdSec || 0) > 0) ? "1" : "0"; }).join("");
+    return wPart + "|" + peacePart + affordPeace + "|" + counts + "|" + cds + "|" + ((st.warLog && st.warLog[0]) ? (st.warLog[0].yr + ":" + st.warLog[0].it) : "");
   },
   getWorldPop: function(st) {
     var total = 0;
@@ -537,7 +562,7 @@ var SIM = {
   },
   getKeeperPowerCost: function(powerId) {
     if (powerId === "bless_biome") return { currency: "echo", cost: 6 };
-    if (powerId === "heal_biome")  return { currency: "ash", cost: 5 };
+    if (powerId === "heal_biome") return { currency: "ash", cost: 5 };
     if (powerId === "front_shift") return { currency: "echo", cost: 5 };
     return { currency: "echo", cost: 5 };
   },
@@ -587,7 +612,6 @@ var SIM = {
     var spec = this.getKeeperPowerCost(powerId);
     if (spec.currency === "ash") st.ash = Math.max(0, (Number(st.ash) || 0) - spec.cost);
     else st.echo = Math.max(0, (Number(st.echo) || 0) - spec.cost);
-
     if (powerId === "bless_biome") {
       var best = null;
       for (var k = 0; k < bState.species.length; k++) {
@@ -621,7 +645,6 @@ var SIM = {
       this.pushWorldLog(st, "Benedizione su " + bDef.itName + ": nasce " + nameInfo.name + "!", "Blessing on " + bDef.enName + ": " + nameInfo.name + " is born!");
       return true;
     }
-
     if (powerId === "heal_biome") {
       for (var hk = 0; hk < bState.species.length; hk++) {
         var hsp = bState.species[hk];
@@ -636,7 +659,6 @@ var SIM = {
       this.pushWorldLog(st, "Cura del Custode su " + bDef.itName + ": animali curati!", "Keeper's heal on " + bDef.enName + ": animals restored!");
       return true;
     }
-
     if (powerId === "front_shift") {
       if (st.activeWar && (st.activeWar.atkIdx === bIdx || st.activeWar.defIdx === bIdx)) {
         var w = st.activeWar;
@@ -882,14 +904,7 @@ var SIM = {
         if (!ind || typeof ind !== "object") continue;
         if (ind.stage === "adulto") {
           var rawAge = (typeof ind.age === "boolean") ? NaN : Number(ind.age);
-          out.push({
-            id: ind.id,
-            name: ind.name,
-            age: isFinite(rawAge) ? rawAge : 20,
-            trait: ind.trait || "fertile",
-            k: k,
-            idx: i
-          });
+          out.push({ id: ind.id, name: ind.name, age: isFinite(rawAge) ? rawAge : 20, trait: ind.trait || "fertile", k: k, idx: i });
         }
       }
     }
@@ -1031,8 +1046,12 @@ var SIM = {
     var atkStats = this.getBiomeStats(atkB);
     var defStats = this.getBiomeStats(defB);
     st.activeWar = {
-      atkIdx: aNum, defIdx: dNum, turn: "atk", rounds: 0,
-      atkStartAdults: Math.max(1, atkStats.adults), defStartAdults: Math.max(1, defStats.adults)
+      atkIdx: aNum,
+      defIdx: dNum,
+      turn: "atk",
+      rounds: 0,
+      atkStartAdults: Math.max(1, atkStats.adults),
+      defStartAdults: Math.max(1, defStats.adults)
     };
     var bA = CONFIG.BIOMES[aNum] || CONFIG.BIOMES[0];
     var bD = CONFIG.BIOMES[dNum] || CONFIG.BIOMES[0];
@@ -1074,17 +1093,15 @@ var SIM = {
           if (dSt0.adults < CONFIG.RULES.warDefenderMinAdults) continue;
           if (aSt0.totalAdultForce < dSt0.totalAdultForce * CONFIG.RULES.warDeterrenceRatio) continue;
           if (this.nextRnd(st) < CONFIG.RULES.warStartChancePerSec) {
-            this.startWar(st, a, d); return true;
+            this.startWar(st, a, d);
+            return true;
           }
         }
       }
       return false;
     }
     var w = st.activeWar;
-    if (!w || typeof w !== "object") {
-      st.activeWar = null;
-      return false;
-    }
+    if (!w || typeof w !== "object") { st.activeWar = null; return false; }
     var atkIdx = (typeof w.atkIdx === "number" && isFinite(w.atkIdx)) ? Math.floor(w.atkIdx) : -1;
     var defIdx = (typeof w.defIdx === "number" && isFinite(w.defIdx)) ? Math.floor(w.defIdx) : -1;
     if (atkIdx < 0 || atkIdx >= st.biomes.length || defIdx < 0 || defIdx >= st.biomes.length || atkIdx === defIdx) {
@@ -1105,7 +1122,8 @@ var SIM = {
     var atkLostRatio = (atkStartAd - aStats.adults) / atkStartAd;
     var defLostRatio = (defStartAd - dStats.adults) / defStartAd;
     if (
-      aStats.adults <= 0 || dStats.adults <= 0 ||
+      aStats.adults <= 0 ||
+      dStats.adults <= 0 ||
       atkLostRatio >= CONFIG.RULES.warAdultLossEndRatio ||
       defLostRatio >= CONFIG.RULES.warAdultLossEndRatio ||
       roundsNum >= CONFIG.RULES.warMaxRounds
@@ -1311,8 +1329,14 @@ var SIM = {
       var nameInfo = this.pickUniqueLineageName(st);
       var traitId = this.pickRandomTrait(st);
       targetSp.individuals.push({
-        id: newId, name: nameInfo.name, trait: traitId,
-        age: 0, stage: "cucciolo", hp: maxHp, maxHp: maxHp, isKing: false
+        id: newId,
+        name: nameInfo.name,
+        trait: traitId,
+        age: 0,
+        stage: "cucciolo",
+        hp: maxHp,
+        maxHp: maxHp,
+        isKing: false
       });
     }
     st.pendingDice = null;
@@ -1442,15 +1466,21 @@ var SIM = {
       var wNum = (typeof baseW[k] === "boolean") ? NaN : Number(baseW[k]);
       w.push(isFinite(wNum) && wNum >= 0 ? wNum : 0.2);
     }
-    w[0] = Math.max(0.03, w[0] - boost * 0.5); w[1] = Math.max(0.05, w[1] - boost * 0.5);
-    w[3] += boost * 0.5; w[4] += boost * 0.5;
-    var sum = 0; for (var i = 0; i < w.length; i++) sum += Math.max(0, w[i] || 0);
+    w[0] = Math.max(0.03, w[0] - boost * 0.5);
+    w[1] = Math.max(0.05, w[1] - boost * 0.5);
+    w[3] += boost * 0.5;
+    w[4] += boost * 0.5;
+    var sum = 0;
+    for (var i = 0; i < w.length; i++) sum += Math.max(0, w[i] || 0);
     if (!isFinite(sum) || sum <= 0) return 3;
     var rRaw = this.nextRnd(st);
     var rNorm = (typeof rRaw === "number" && isFinite(rRaw)) ? Math.abs(rRaw) : 0.5;
     if (rNorm >= 1) rNorm = rNorm - Math.floor(rNorm);
     var r = rNorm * sum, acc = 0;
-    for (var j = 0; j < w.length; j++) { acc += Math.max(0, w[j] || 0); if (r <= acc) return this.clamp(j + 1, 1, 5); }
+    for (var j = 0; j < w.length; j++) {
+      acc += Math.max(0, w[j] || 0);
+      if (r <= acc) return this.clamp(j + 1, 1, 5);
+    }
     return 3;
   },
   rollKaosDice: function(st, isManual) {
@@ -1487,8 +1517,7 @@ var SIM = {
       dice.push({ spIdx: spIdx, value: spVal, pip: pipVal, biomeIdx: biomeIdx, touched: false, fromPlayer: !!isManual });
     }
     var combo = this.evaluateCombo(dice);
-    var stepScale = (typeof st._dtFactor === "number" && isFinite(st._dtFactor) && st._dtFactor > 0) ? st._dtFactor : 1;
-    var rawGain = (Number(combo.score) || 0) * Math.max(0, valSum + (5 - nDice)) * stepScale;
+    var rawGain = (Number(combo.score) || 0) * Math.max(0, valSum + (5 - nDice));
     var sapGain = isFinite(rawGain) ? Math.max(0, Math.round(rawGain)) : 0;
     st.sap += sapGain;
     st.totalSap += sapGain;
@@ -1571,9 +1600,7 @@ var SIM = {
   },
   resolveWheelEvent: function(st) {
     if (!st || typeof st !== "object" || !st.wheel || typeof st.wheel !== "object" || st.wheel.resolved) return null;
-    var prizes = Array.isArray(CONFIG.WHEEL_PRIZES) && CONFIG.WHEEL_PRIZES.length > 0
-      ? CONFIG.WHEEL_PRIZES
-      : [{ id: "sap_rain", it: "+350 Linfa dorata", en: "+350 Golden Sap" }];
+    var prizes = Array.isArray(CONFIG.WHEEL_PRIZES) && CONFIG.WHEEL_PRIZES.length > 0 ? CONFIG.WHEEL_PRIZES : [{ id: "sap_rain", it: "+350 Linfa dorata", en: "+350 Golden Sap" }];
     var rawIdx = (typeof st.wheel.prizeIdx !== "boolean" && isFinite(Number(st.wheel.prizeIdx))) ? Math.floor(Number(st.wheel.prizeIdx)) : 0;
     var safeIdx = this.clamp(rawIdx, 0, prizes.length - 1);
     var prize = prizes[safeIdx] || prizes[0];
@@ -1595,9 +1622,7 @@ var SIM = {
   triggerWheel: function(st) {
     if (!st || typeof st !== "object" || st.wheel) return false;
     if (this.getWheelCooldownRemSec(st) > 0) return false;
-    var prizes = Array.isArray(CONFIG.WHEEL_PRIZES) && CONFIG.WHEEL_PRIZES.length > 0
-      ? CONFIG.WHEEL_PRIZES
-      : [{ id: "sap_rain", it: "+350 Linfa dorata", en: "+350 Golden Sap" }];
+    var prizes = Array.isArray(CONFIG.WHEEL_PRIZES) && CONFIG.WHEEL_PRIZES.length > 0 ? CONFIG.WHEEL_PRIZES : [{ id: "sap_rain", it: "+350 Linfa dorata", en: "+350 Golden Sap" }];
     var rVal = this.nextRnd(st);
     var safeR = (typeof rVal === "number" && isFinite(rVal)) ? Math.abs(rVal) : 0;
     if (safeR >= 1) safeR = safeR - Math.floor(safeR);
@@ -1618,20 +1643,6 @@ var SIM = {
     if (typeof st.t !== "number" || !isFinite(st.t) || st.t < 0) st.t = 0;
     var changed = false;
     st.t += safeDt;
-    if (Array.isArray(st.biomes)) {
-      for (var ab = 0; ab < st.biomes.length; ab++) {
-        var bStAuto = st.biomes[ab];
-        if (!bStAuto || typeof bStAuto !== "object") continue;
-        var rawCdAuto = (typeof bStAuto.electionCdSec !== "boolean") ? Number(bStAuto.electionCdSec) : 0;
-        var rawAnAuto = (typeof bStAuto.anarchySec !== "boolean") ? Number(bStAuto.anarchySec) : 0;
-        if ((!isFinite(rawCdAuto) || rawCdAuto <= 0) && (!isFinite(rawAnAuto) || rawAnAuto <= 0) && !this.findKing(bStAuto)) {
-          var candsAuto = this.getEligibleAdults(bStAuto);
-          if (Array.isArray(candsAuto) && candsAuto.length > 0 && candsAuto[0] && candsAuto[0].id) {
-            if (this.electKing(bStAuto, candsAuto[0].id, st)) changed = true;
-          }
-        }
-      }
-    }
     this.tickPawCharges(st, safeDt);
     this.advanceLife(st, safeDt);
     var warSubSteps = Math.min(30, Math.max(1, Math.round(safeDt)));
@@ -1641,6 +1652,9 @@ var SIM = {
     var moodStep = (typeof CONFIG.RULES.moodChangeSec === "number" && isFinite(CONFIG.RULES.moodChangeSec) && CONFIG.RULES.moodChangeSec > 0) ? CONFIG.RULES.moodChangeSec : 16;
     if (typeof st.nextMoodAt !== "number" || !isFinite(st.nextMoodAt)) {
       st.nextMoodAt = st.t + moodStep;
+    }
+    if (st.t - st.nextMoodAt > moodStep * 100) {
+      st.nextMoodAt = st.t - moodStep;
     }
     var moodGuard = 0;
     while (st.t >= st.nextMoodAt && moodGuard < 1000) {
@@ -1682,6 +1696,9 @@ var SIM = {
     if (this.isHoldingDice(st)) {
       st.nextRollAt = st.t + interval;
     } else if (!st.pendingDice) {
+      if (st.t - st.nextRollAt > interval * 100) {
+        st.nextRollAt = st.t - interval;
+      }
       var rollGuard = 0;
       while (st.t >= st.nextRollAt && rollGuard < 200) {
         this.rollKaosDice(st, false);
@@ -1720,24 +1737,19 @@ var SIM = {
     var beforeBirths = (st.telemetry && st.telemetry.births) || 0;
     var beforeCycles = (st.telemetry && st.telemetry.cyclesCompleted) || 0;
     var beforeWarDeaths = (st.telemetry && st.telemetry.warDeaths) || 0;
-
     if (this.isHoldingDice(st)) {
       st.diceHoldUntilMs = 0;
       st.nextRollAt = st.t + this.getRollIntervalSec(st);
     }
-
     var rem = simSec;
     var step = 4;
     while (rem > 0) {
       var chunk = rem >= step ? step : rem;
-      st._dtFactor = chunk / 4;
       this.stepTime(st, chunk);
       rem -= chunk;
     }
-    delete st._dtFactor;
     if (st.pendingDice) this.resolvePendingDice(st);
     st.lastRollResolvedAtMs = 0;
-
     return {
       elapsedSec: simSec,
       capped: capped,
@@ -1752,9 +1764,7 @@ var SIM = {
   },
   createFreshState: function(seed, skipInitialRoll) {
     var numSeed = (typeof seed === "boolean") ? NaN : Number(seed);
-    var rawSeed = (seed !== undefined && seed !== null && typeof seed !== "boolean" && isFinite(numSeed) && Math.floor(numSeed) !== 0)
-      ? Math.floor(numSeed)
-      : (Math.floor(Math.random() * 2147483645) + 1);
+    var rawSeed = (seed !== undefined && seed !== null && typeof seed !== "boolean" && isFinite(numSeed) && Math.floor(numSeed) !== 0) ? Math.floor(numSeed) : (Math.floor(Math.random() * 2147483645) + 1);
     var s0 = rawSeed | 0;
     if (s0 === 0) s0 = 1;
     var biomes = [];
@@ -1770,36 +1780,54 @@ var SIM = {
         var spVal = (typeof spDef.value === "number" && isFinite(spDef.value) && spDef.value > 0) ? spDef.value : 1;
         species.push({ id: String(spDef.id || ("sp_" + k)), value: spVal, individuals: [], cycles: 0 });
       }
-      biomes.push({
-        idx: b, id: String(bDef.id || ("biome_" + b)), capital: String(bDef.capital || ""),
-        anarchySec: 0, electionCdSec: 0, warCdSec: 0, warDeaths: 0,
-        species: species
-      });
+      biomes.push({ idx: b, id: String(bDef.id || ("biome_" + b)), capital: String(bDef.capital || ""), anarchySec: 0, electionCdSec: 0, warCdSec: 0, warDeaths: 0, species: species });
     }
     var maxPawInit = (typeof CONFIG.RULES.maxPawCharges === "number" && isFinite(CONFIG.RULES.maxPawCharges) && CONFIG.RULES.maxPawCharges >= 0) ? Math.floor(CONFIG.RULES.maxPawCharges) : 5;
     var moodInitSec = (typeof CONFIG.RULES.moodChangeSec === "number" && isFinite(CONFIG.RULES.moodChangeSec) && CONFIG.RULES.moodChangeSec > 0) ? CONFIG.RULES.moodChangeSec : 16;
     var rollInitSec = (typeof CONFIG.RULES.baseRollSec === "number" && isFinite(CONFIG.RULES.baseRollSec) && CONFIG.RULES.baseRollSec > 0) ? CONFIG.RULES.baseRollSec : 12;
     var st = {
-      schemaVersion: CONFIG.SCHEMA_VERSION, gameVersion: CONFIG.GAME_VERSION,
-      seed: s0, rng: s0, t: 0,
-      sap: 120, totalSap: 120, echo: 2, totalEcho: 2, ash: 0, totalAsh: 0,
-      pawCharges: maxPawInit, pawRechargeAcc: 0,
-      petNextAt: 0, playNextAt: 0, peaceUntilSec: 0, lastWheelAtSec: -180,
-      eraEndedShown: false, pendingEraFinaleModal: false,
-      discoveredSpecies: {}, monarchHistory: [],
-      rolls: 0, births: 0, nameCycle: null,
-      temperamentIdx: 1, nextMoodAt: moodInitSec, nextRollAt: rollInitSec,
-      lastRoll: [], lastRollAtMs: 0, lastRollResolvedAtMs: 0, pendingDice: null,
-      lastCombo: null, wheel: null,
+      schemaVersion: CONFIG.SCHEMA_VERSION,
+      gameVersion: CONFIG.GAME_VERSION,
+      seed: s0,
+      rng: s0,
+      t: 0,
+      sap: 120,
+      totalSap: 120,
+      echo: 2,
+      totalEcho: 2,
+      ash: 0,
+      totalAsh: 0,
+      pawCharges: maxPawInit,
+      pawRechargeAcc: 0,
+      petNextAt: 0,
+      playNextAt: 0,
+      peaceUntilSec: 0,
+      lastWheelAtSec: -180,
+      eraEndedShown: false,
+      pendingEraFinaleModal: false,
+      discoveredSpecies: {},
+      monarchHistory: [],
+      rolls: 0,
+      births: 0,
+      nameCycle: null,
+      temperamentIdx: 1,
+      nextMoodAt: moodInitSec,
+      nextRollAt: rollInitSec,
+      lastRoll: [],
+      lastRollAtMs: 0,
+      lastRollResolvedAtMs: 0,
+      pendingDice: null,
+      lastCombo: null,
+      wheel: null,
       upgrades: {},
       diceHoldUntilMs: 0,
-      handRollHistory: [], autoRollHistory: [],
-      activeWar: null, warLog: [], worldLog: [],
+      handRollHistory: [],
+      autoRollHistory: [],
+      activeWar: null,
+      warLog: [],
+      worldLog: [],
       biomes: biomes,
-      telemetry: {
-        totalRolls: 0, manualRolls: 0, births: 0,
-        cyclesCompleted: 0, warDeaths: 0, upgradesBought: 0
-      }
+      telemetry: { totalRolls: 0, manualRolls: 0, births: 0, cyclesCompleted: 0, warDeaths: 0, upgradesBought: 0 }
     };
     if (!Array.isArray(st.worldLog)) st.worldLog = [];
     if (!skipInitialRoll) {

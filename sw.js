@@ -1,11 +1,12 @@
-"use strict";
-var CACHE_NAME = "nhw-5biomi-v148";
-var ASSETS = [
+const CACHE_NAME = "nhw-5biomi-v148-r1";
+const CORE_ASSETS = [
   "./",
   "./index.html",
   "./nhw-core.js",
   "./nhw-ui.js",
-  "./manifest.json",
+  "./manifest.json"
+];
+const OPTIONAL_ASSETS = [
   "./icon-192.png",
   "./icon-512.png",
   "./icon-192.svg",
@@ -13,56 +14,49 @@ var ASSETS = [
 ];
 
 function fetchWithTimeout(request, timeoutMs) {
-  return new Promise(function(resolve, reject) {
-    var timer = setTimeout(function() {
-      reject(new Error("Network timeout"));
-    }, timeoutMs);
-    fetch(request).then(function(resp) {
-      clearTimeout(timer);
-      resolve(resp);
-    }).catch(function(err) {
-      clearTimeout(timer);
-      reject(err);
-    });
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(request, { cache: "no-cache", signal: controller.signal })
+    .finally(() => clearTimeout(timer));
 }
 
-self.addEventListener("install", function(event) {
-  self.skipWaiting();
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function(cache) {
-      return cache.addAll(ASSETS);
-    })
-  );
-});
-
-self.addEventListener("activate", function(event) {
-  event.waitUntil(
-    caches.keys().then(function(keys) {
-      return Promise.all(
-        keys.filter(function(k) { return k !== CACHE_NAME; }).map(function(k) { return caches.delete(k); })
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(CORE_ASSETS);
+      await Promise.allSettled(
+        OPTIONAL_ASSETS.map((url) =>
+          fetch(url, { cache: "no-cache" }).then((res) => {
+            if (res && res.ok) return cache.put(url, res);
+          })
+        )
       );
-    }).then(function() {
-      return self.clients.claim();
-    })
+    }).then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener("fetch", function(event) {
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+
   event.respondWith(
-    fetchWithTimeout(event.request, 4000).then(function(resp) {
-      if (resp && resp.status === 200) {
-        var copy = resp.clone();
-        caches.open(CACHE_NAME).then(function(cache) {
-          cache.put(event.request, copy);
-        }).catch(function() {});
-      }
-      return resp;
-    }).catch(function() {
-      return caches.match(event.request).then(function(cached) {
-        return cached || Response.error();
-      });
-    })
+    fetchWithTimeout(event.request, 4000)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
