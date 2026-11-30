@@ -1,186 +1,311 @@
 "use strict";
-
 var I18N = {
   it: {
-    eraName: "Preistoria", eraCompletedName: "Era Compita", eraUpper: "PREISTORIA", yearShort: "Anno", yearUpper: "ANNO",
+    eraName: "Preistoria",
+    eraCompletedName: "Era Compita",
+    eraUpper: "PREISTORIA",
+    yearShort: "Anno",
+    yearUpper: "ANNO",
     pausedTag: "PAUSA",
-    sap: "Linfa", echo: "Eco", ash: "Cenere",
-    resBarLabel: "Risorse", navLabel: "Navigazione",
+    sap: "Linfa",
+    echo: "Eco",
+    ash: "Cenere",
+    resBarLabel: "Risorse",
+    navLabel: "Navigazione",
     worldMapTitle: "Mappa del Mondo",
     roleGoalTitle: "Il tuo ruolo e lo scopo",
     roleGoalBody: "Sei il custode di un mondo senza umani e tratti con Kaos, che rappresenta il caso. Il tuo scopo è far prosperare i cinque biomi e seguirne la storia, senza alcuna sconfitta definitiva.",
-    warsCardTitle: "Fronti & Guerre", growthCardTitle: "Potenziamenti · Era Preistoria", statsCardTitle: "Statistiche", optionsCardTitle: "Opzioni & Dati",
+    warsCardTitle: "Fronti & Guerre",
+    growthCardTitle: "Potenziamenti · Era Preistoria",
+    statsCardTitle: "Statistiche",
+    optionsCardTitle: "Opzioni & Dati",
     bookCardTitle: "Libro del Mondo",
     bookSpeciesTitle: "Specie incontrate",
     bookMonarchsTitle: "Monarchi del passato e attuali",
     bookNoMonarchs: "Nessun monarca ancora eletto.",
-    bookRulingTag: "In carica", bookPastTag: "Passato",
+    bookRulingTag: "In carica",
+    bookPastTag: "Passato",
     bookHousesTitle: "Casate più illustri",
     bookNoHouses: "Nessuna casata ancora formata.",
-    bookHouseLabel: "Casata", bookLivingShort: "vivi",
+    bookHouseLabel: "Casata",
+    bookLivingShort: "vivi",
     bookChronicleTitle: "Cronaca completa del mondo",
     ritualsTitle: "Rituali del Custode (usi ripetibili)",
-    ritualDoneToast: "Rituale compiuto!", ritualEventBusy: "Evento già pronto in Home",
+    ritualDoneToast: "Rituale compiuto!",
+    ritualEventBusy: "Evento già pronto in Home",
     keeperPowersTitle: "Poteri del Custode sul Bioma",
     powerBlessLbl: "Benedici (Nascita)",
     powerHealLbl: "Cura Bioma",
     powerFrontLbl: "Calma / Stimola Fronte",
     offlineTitle: "Mentre eri via...",
     offlineComputingToast: "Calcolo del tempo trascorso in corso...",
-    offlineTimeLabel: "Tempo trascorso", offlineCappedNote: "(max 4h)",
-    offlineYearsLabel: "Anni trascorsi", offlineSapLabel: "Linfa raccolta",
-    offlineEchoLabel: "Eco guadagnato", offlineAshLabel: "Cenere raccolta",
-    offlineBirthsLabel: "Nuovi animali nati", offlineCyclesLabel: "Cicli completati",
+    offlineTimeLabel: "Tempo trascorso",
+    offlineCappedNote: "(max 4h)",
+    offlineYearsLabel: "Anni trascorsi",
+    offlineSapLabel: "Linfa raccolta",
+    offlineEchoLabel: "Eco guadagnato",
+    offlineAshLabel: "Cenere raccolta",
+    offlineBirthsLabel: "Nuovi animali nati",
+    offlineCyclesLabel: "Cicli completati",
     offlineContinueBtn: "Continua",
     finaleTitle: "Compimento della Preistoria",
     finaleBody: "Hai raggiunto l'Anno 1000 e i traguardi dell'Era (≥180 animali vivi e ≥120 cicli completati)! Ecco il bilancio della tua Era:",
-    finaleWorldPop: "Animali vivi oggi", finaleTopBiome: "Bioma più popoloso",
-    finaleBirths: "Nascite totali", finaleRolls: "Lanci di dadi",
-    finaleContinueBtn: "Continua su questo mondo", finaleNewBtn: "Inizia Nuovo Mondo",
-    nextAutoRoll: "Prossimo lancio", pausedByPlayer: "Dadi presi dal giocatore",
-    petBtn: "Accarezza", playBtn: "Fai giocare",
+    finaleWorldPop: "Animali vivi oggi",
+    finaleTopBiome: "Bioma più popoloso",
+    finaleBirths: "Nascite totali",
+    finaleRolls: "Lanci di dadi",
+    finaleContinueBtn: "Continua su questo mondo",
+    finaleNewBtn: "Inizia Nuovo Mondo",
+    nextAutoRoll: "Prossimo lancio",
+    pausedByPlayer: "Dadi presi dal giocatore",
+    petBtn: "Accarezza",
+    playBtn: "Fai giocare",
     petToast: "Kaos fa le fusa: ora è contento!",
     playToast: "Kaos gioca felice: lancio più vicino!",
-    chooseBiomeLabel: "Assegna biomi (tocca un dado)", chooseBiomePrompt: "Tocca un dado per il bioma", confirmBirthsBtn: "Conferma nascite",
+    chooseBiomeLabel: "Assegna biomi (tocca un dado)",
+    chooseBiomePrompt: "Tocca un dado per il bioma",
+    confirmBirthsBtn: "Conferma nascite",
     onboardTipTitle: "Guida rapida del Custode",
     onboardTipBody: "1) Lascia o prendi i dadi per raccogliere Linfa. 2) Tocca i dadi per cambiare bioma e conferma le nascite. 3) Eleggi Monarchi in Bioma e usa Eco/Cenere.",
     onboardDismissBtn: "Capito",
-    birthsDoneToast: "Nati nuovi animali!", noBirthsToast: "Nessuna nascita possibile ora",
-    wheelBtn: "Evento", wheelModalTitle: "Evento di Kaos",
+    birthsDoneToast: "Nati nuovi animali!",
+    noBirthsToast: "Nessuna nascita possibile ora",
+    wheelBtn: "Evento",
+    wheelModalTitle: "Evento di Kaos",
     wheelMysteryDesc: "Kaos ha scatenato un capriccio del destino nel mondo. Attiva l'evento per scoprirne l'effetto.",
     wheelResultLabel: "Effetto dell'evento:",
-    takeDice: "Prendi Dadi", leaveDice: "Lascia Dadi",
-    rollDiceFree: "Lancia Dadi", pawShort: "Zampa", pawRecharging: "Ricarica",
-    mapScroll: "Mappa", closeBtn: "Chiudi", spinNowBtn: "Scopri l'evento",
+    takeDice: "Prendi Dadi",
+    leaveDice: "Lascia Dadi",
+    rollDiceFree: "Lancia Dadi",
+    pawShort: "Zampa",
+    pawRecharging: "Ricarica",
+    mapScroll: "Mappa",
+    closeBtn: "Chiudi",
+    spinNowBtn: "Scopri l'evento",
     worldAnimalsBanner: "ANIMALI NEL MONDO DI KAOS:",
     moodAdj: { annoiato: "annoiato", curioso: "curioso", vivace: "vivace", contento: "contento" },
-    biomeForce: "Forza adulti", avgBiomeHealth: "Salute media",
-    completedCycles: "Cicli completati", warDeaths: "Morti in guerra", avgAge: "Età media", yearsUnit: "anni",
+    biomeForce: "Forza adulti",
+    avgBiomeHealth: "Salute media",
+    completedCycles: "Cicli completati",
+    warDeaths: "Morti in guerra",
+    avgAge: "Età media",
+    yearsUnit: "anni",
     houseLine1: "della casata",
     nextElectionWait: "Nuova elezione tra",
     awaitingWorthy: "Questa terra aspetta animali degni!",
-    warNone: "Nessuna guerra in corso", warActive: "Fronte attivo", warDeclare: "Dichiara Guerra",
+    warNone: "Nessuna guerra in corso",
+    warActive: "Fronte attivo",
+    warDeclare: "Dichiara Guerra",
     warChronicleTitle: "Cronaca di Guerra",
     warRuleHint: "Soglie attacco: ≥28/50 vivi, ≥12 ad. att., ≥5 ad. dif., forza ≥100% · Vincitore: +220 Linfa, +3 Cenere (difesa: +99 Linfa, +1 Cenere).",
-    peaceBtn: "Invia Doni di Pace", peaceActiveLabel: "Tregua pacifica attiva", peaceSentToast: "Doni di pace inviati: tregua attiva!",
+    peaceBtn: "Invia Doni di Pace",
+    peaceActiveLabel: "Tregua pacifica attiva",
+    peaceSentToast: "Doni di pace inviati: tregua attiva!",
     warStartedToast: "Guerra dichiarata!",
     wheelTriggeredToast: "Evento di Kaos attivato!",
-    lvlPrefix: "Lv.", maxLabel: "MAX",
-    pauseBtn: "Pausa", resumeBtn: "Riprendi (In Pausa)", speed1x: "Velocità 1x", speed5x: "Velocità 5x",
-    devModeTag: "Modalità prove attiva", devModeOnToast: "Modalità prove attivata (5x sbloccato)", devModeOffToast: "Modalità prove disattivata",
-    langBtn: "Lingua: IT", newWorldBtn: "Nuovo Mondo",
-    toastKing: "Nuovo Monarca eletto", toastKingInvalid: "Candidato non più idoneo, elenco aggiornato",
-    toastUpgrade: "Potenziamento attivato", toastNewWorld: "Nuovo mondo creato",
-    saveErrorToast: "Attenzione: impossibile salvare i progressi", saveMigratedToast: "Salvataggio aggiornato alla nuova versione",
-    monarchBadge: "Monarca", roundLabel: "Turno", yrsShortSuffix: "a",
-    navBook: "Libro", navUpgrade: "Potenziamenti", navBiomes: "Biomi", navHome: "Home", navWars: "Guerre", navStats: "Statistiche", navOptions: "Opzioni",
-    stageCub: "Cucciolo", stageYoung: "Giovane", stageAdult: "Adulto", stageElder: "Anziano", stageDying: "Morente",
-    shelfDiceAria: "Dadi sul tavolo", chronicleAria: "Cronaca eventi",
+    lvlPrefix: "Lv.",
+    maxLabel: "MAX",
+    pauseBtn: "Pausa",
+    resumeBtn: "Riprendi (In Pausa)",
+    speed1x: "Velocità 1x",
+    speed5x: "Velocità 5x",
+    devModeTag: "Modalità prove attiva",
+    devModeOnToast: "Modalità prove attivata (5x sbloccato)",
+    devModeOffToast: "Modalità prove disattivata",
+    langBtn: "Lingua: IT",
+    newWorldBtn: "Nuovo Mondo",
+    toastKing: "Nuovo Monarca eletto",
+    toastKingInvalid: "Candidato non più idoneo, elenco aggiornato",
+    toastUpgrade: "Potenziamento attivato",
+    toastNewWorld: "Nuovo mondo creato",
+    saveErrorToast: "Attenzione: impossibile salvare i progressi",
+    saveMigratedToast: "Salvataggio aggiornato alla nuova versione",
+    monarchBadge: "Monarca",
+    roundLabel: "Turno",
+    yrsShortSuffix: "a",
+    navBook: "Libro",
+    navUpgrade: "Potenziamenti",
+    navBiomes: "Biomi",
+    navHome: "Home",
+    navWars: "Guerre",
+    navStats: "Statistiche",
+    navOptions: "Opzioni",
+    stageCub: "Cucciolo",
+    stageYoung: "Giovane",
+    stageAdult: "Adulto",
+    stageElder: "Anziano",
+    stageDying: "Morente",
+    shelfDiceAria: "Dadi sul tavolo",
+    chronicleAria: "Cronaca eventi",
     allTimeTotalsTitle: "Totali storici",
-    totalSapLabel: "Linfa totale", totalEchoLabel: "Eco totale", totalAshLabel: "Cenere totale",
-    totalBirthsLabel: "Nascite totali", totalCyclesLabel: "Cicli completati", totalRollsLabel: "Lanci totali",
+    totalSapLabel: "Linfa totale",
+    totalEchoLabel: "Eco totale",
+    totalAshLabel: "Cenere totale",
+    totalBirthsLabel: "Nascite totali",
+    totalCyclesLabel: "Cicli completati",
+    totalRollsLabel: "Lanci totali",
     newWorldConfirmTitle: "Iniziare un Nuovo Mondo?",
     newWorldConfirmBody: "Tutti i progressi attuali verranno azzerati.",
-    newWorldConfirmCancel: "Annulla", newWorldConfirmYes: "Crea Nuovo Mondo",
+    newWorldConfirmCancel: "Annulla",
+    newWorldConfirmYes: "Crea Nuovo Mondo",
     last50Title: "Ultime 50 mani (lanci del giocatore)",
     last50AutoTitle: "Ultimi 50 lanci automatici di Kaos (combinazioni)",
-    comboLabels: {
-      pokerissimo: "Pokerissimo", poker: "Poker", full: "Full",
-      tris: "Tris", doppia_coppia: "Doppia Coppia", coppia: "Coppia", nessuna: "Nessuna combo"
-    }
+    comboLabels: { pokerissimo: "Pokerissimo", poker: "Poker", full: "Full", tris: "Tris", doppia_coppia: "Doppia Coppia", coppia: "Coppia", nessuna: "Nessuna combo" }
   },
   en: {
-    eraName: "Prehistory", eraCompletedName: "Completed Era", eraUpper: "PREHISTORY", yearShort: "Year", yearUpper: "YEAR",
+    eraName: "Prehistory",
+    eraCompletedName: "Completed Era",
+    eraUpper: "PREHISTORY",
+    yearShort: "Year",
+    yearUpper: "YEAR",
     pausedTag: "PAUSED",
-    sap: "Sap", echo: "Echo", ash: "Ash",
-    resBarLabel: "Resources", navLabel: "Navigation",
+    sap: "Sap",
+    echo: "Echo",
+    ash: "Ash",
+    resBarLabel: "Resources",
+    navLabel: "Navigation",
     worldMapTitle: "World Map",
     roleGoalTitle: "Your Role & Purpose",
     roleGoalBody: "You are the keeper of a world without humans, bargaining with Kaos — the force of chance. Your purpose is to help the five biomes thrive and follow their story, with no permanent defeat.",
-    warsCardTitle: "Fronts & Wars", growthCardTitle: "Upgrades · Prehistory Era", statsCardTitle: "Statistics", optionsCardTitle: "Options & Data",
+    warsCardTitle: "Fronts & Wars",
+    growthCardTitle: "Upgrades · Prehistory Era",
+    statsCardTitle: "Statistics",
+    optionsCardTitle: "Options & Data",
     bookCardTitle: "Book of the World",
     bookSpeciesTitle: "Species encountered",
     bookMonarchsTitle: "Monarchs past and present",
     bookNoMonarchs: "No monarchs crowned yet.",
-    bookRulingTag: "Ruling", bookPastTag: "Past",
+    bookRulingTag: "Ruling",
+    bookPastTag: "Past",
     bookHousesTitle: "Most illustrious houses",
     bookNoHouses: "No houses established yet.",
-    bookHouseLabel: "House", bookLivingShort: "alive",
+    bookHouseLabel: "House",
+    bookLivingShort: "alive",
     bookChronicleTitle: "Full world chronicle",
     ritualsTitle: "Keeper Rituals (repeatable)",
-    ritualDoneToast: "Ritual completed!", ritualEventBusy: "Event already waiting on Home",
+    ritualDoneToast: "Ritual completed!",
+    ritualEventBusy: "Event already waiting on Home",
     keeperPowersTitle: "Keeper Biome Powers",
     powerBlessLbl: "Bless (Birth)",
     powerHealLbl: "Heal Biome",
     powerFrontLbl: "Calm / Stir Front",
     offlineTitle: "While you were away...",
     offlineComputingToast: "Calculating elapsed time...",
-    offlineTimeLabel: "Time elapsed", offlineCappedNote: "(max 4h)",
-    offlineYearsLabel: "Years passed", offlineSapLabel: "Sap collected",
-    offlineEchoLabel: "Echo gained", offlineAshLabel: "Ash collected",
-    offlineBirthsLabel: "New animals born", offlineCyclesLabel: "Completed cycles",
+    offlineTimeLabel: "Time elapsed",
+    offlineCappedNote: "(max 4h)",
+    offlineYearsLabel: "Years passed",
+    offlineSapLabel: "Sap collected",
+    offlineEchoLabel: "Echo gained",
+    offlineAshLabel: "Ash collected",
+    offlineBirthsLabel: "New animals born",
+    offlineCyclesLabel: "Completed cycles",
     offlineContinueBtn: "Continue",
     finaleTitle: "Prehistory Completed",
     finaleBody: "You reached Year 1000 and the Era milestones (≥180 living animals and ≥120 completed cycles)! Here is the chronicle of your Era:",
-    finaleWorldPop: "Living animals today", finaleTopBiome: "Most populous biome",
-    finaleBirths: "Total births", finaleRolls: "Dice rolls",
-    finaleContinueBtn: "Continue this world", finaleNewBtn: "Start New World",
-    nextAutoRoll: "Next roll", pausedByPlayer: "Dice held by player",
-    petBtn: "Pet Kaos", playBtn: "Play",
+    finaleWorldPop: "Living animals today",
+    finaleTopBiome: "Most populous biome",
+    finaleBirths: "Total births",
+    finaleRolls: "Dice rolls",
+    finaleContinueBtn: "Continue this world",
+    finaleNewBtn: "Start New World",
+    nextAutoRoll: "Next roll",
+    pausedByPlayer: "Dice held by player",
+    petBtn: "Pet Kaos",
+    playBtn: "Play",
     petToast: "Kaos purrs happily: now content!",
     playToast: "Kaos plays eagerly: next roll closer!",
-    chooseBiomeLabel: "Assign biomes (tap a die)", chooseBiomePrompt: "Tap a die to cycle biome", confirmBirthsBtn: "Confirm births",
+    chooseBiomeLabel: "Assign biomes (tap a die)",
+    chooseBiomePrompt: "Tap a die to cycle biome",
+    confirmBirthsBtn: "Confirm births",
     onboardTipTitle: "Keeper Quick Guide",
     onboardTipBody: "1) Let or hold dice to gather Sap. 2) Tap dice to cycle biome and confirm births. 3) Crown Monarchs in Biome and spend Echo/Ash.",
     onboardDismissBtn: "Got it",
-    birthsDoneToast: "New animals born!", noBirthsToast: "No births possible right now",
-    wheelBtn: "Event", wheelModalTitle: "Kaos Event",
+    birthsDoneToast: "New animals born!",
+    noBirthsToast: "No births possible right now",
+    wheelBtn: "Event",
+    wheelModalTitle: "Kaos Event",
     wheelMysteryDesc: "Kaos has sparked a whim of fate across the world. Trigger the event to reveal its effect.",
     wheelResultLabel: "Event outcome:",
-    takeDice: "Take Dice", leaveDice: "Return Dice",
-    rollDiceFree: "Roll Dice", pawShort: "Paw", pawRecharging: "Charging",
-    mapScroll: "Map", closeBtn: "Close", spinNowBtn: "Reveal Event",
+    takeDice: "Take Dice",
+    leaveDice: "Return Dice",
+    rollDiceFree: "Roll Dice",
+    pawShort: "Paw",
+    pawRecharging: "Charging",
+    mapScroll: "Map",
+    closeBtn: "Close",
+    spinNowBtn: "Reveal Event",
     worldAnimalsBanner: "ANIMALS IN KAOS'S WORLD:",
     moodAdj: { annoiato: "bored", curioso: "curious", vivace: "lively", contento: "happy" },
-    biomeForce: "Adult force", avgBiomeHealth: "Avg health",
-    completedCycles: "Completed cycles", warDeaths: "War deaths", avgAge: "Average age", yearsUnit: "yrs",
+    biomeForce: "Adult force",
+    avgBiomeHealth: "Avg health",
+    completedCycles: "Completed cycles",
+    warDeaths: "War deaths",
+    avgAge: "Average age",
+    yearsUnit: "yrs",
     houseLine1: "of the house",
     nextElectionWait: "Next election in",
     awaitingWorthy: "This land awaits worthy animals!",
-    warNone: "No active war", warActive: "Active front", warDeclare: "Declare War",
+    warNone: "No active war",
+    warActive: "Active front",
+    warDeclare: "Declare War",
     warChronicleTitle: "War Chronicle",
     warRuleHint: "Attack thresholds: ≥28/50 alive, ≥12 atk ad., ≥5 def ad., force ≥100% · Winner: +220 Sap, +3 Ash (defense: +99 Sap, +1 Ash).",
-    peaceBtn: "Send Peace Gifts", peaceActiveLabel: "Peaceful truce active", peaceSentToast: "Peace gifts sent: truce active!",
+    peaceBtn: "Send Peace Gifts",
+    peaceActiveLabel: "Peaceful truce active",
+    peaceSentToast: "Peace gifts sent: truce active!",
     warStartedToast: "War declared!",
     wheelTriggeredToast: "Kaos Event triggered!",
-    lvlPrefix: "Lv.", maxLabel: "MAX",
-    pauseBtn: "Pause", resumeBtn: "Resume (Paused)", speed1x: "Speed 1x", speed5x: "Speed 5x",
-    devModeTag: "Test mode active", devModeOnToast: "Test mode enabled (5x unlocked)", devModeOffToast: "Test mode disabled",
-    langBtn: "Language: EN", newWorldBtn: "New World",
-    toastKing: "New Monarch crowned", toastKingInvalid: "Candidate no longer eligible, list refreshed",
-    toastUpgrade: "Upgrade activated", toastNewWorld: "New world created",
-    saveErrorToast: "Warning: could not save progress", saveMigratedToast: "Save updated to the new version",
-    monarchBadge: "Monarch", roundLabel: "Turn", yrsShortSuffix: "y",
-    navBook: "Book", navUpgrade: "Upgrades", navBiomes: "Biomes", navHome: "Home", navWars: "Wars", navStats: "Statistics", navOptions: "Options",
-    stageCub: "Cub", stageYoung: "Young", stageAdult: "Adult", stageElder: "Elder", stageDying: "Dying",
-    shelfDiceAria: "Dice on table", chronicleAria: "Event chronicle",
+    lvlPrefix: "Lv.",
+    maxLabel: "MAX",
+    pauseBtn: "Pause",
+    resumeBtn: "Resume (Paused)",
+    speed1x: "Speed 1x",
+    speed5x: "Speed 5x",
+    devModeTag: "Test mode active",
+    devModeOnToast: "Test mode enabled (5x unlocked)",
+    devModeOffToast: "Test mode disabled",
+    langBtn: "Language: EN",
+    newWorldBtn: "New World",
+    toastKing: "New Monarch crowned",
+    toastKingInvalid: "Candidate no longer eligible, list refreshed",
+    toastUpgrade: "Upgrade activated",
+    toastNewWorld: "New world created",
+    saveErrorToast: "Warning: could not save progress",
+    saveMigratedToast: "Save updated to the new version",
+    monarchBadge: "Monarch",
+    roundLabel: "Turn",
+    yrsShortSuffix: "y",
+    navBook: "Book",
+    navUpgrade: "Upgrades",
+    navBiomes: "Biomes",
+    navHome: "Home",
+    navWars: "Wars",
+    navStats: "Statistics",
+    navOptions: "Options",
+    stageCub: "Cub",
+    stageYoung: "Young",
+    stageAdult: "Adult",
+    stageElder: "Elder",
+    stageDying: "Dying",
+    shelfDiceAria: "Dice on table",
+    chronicleAria: "Event chronicle",
     allTimeTotalsTitle: "All-time totals",
-    totalSapLabel: "Total Sap", totalEchoLabel: "Total Echo", totalAshLabel: "Total Ash",
-    totalBirthsLabel: "Total births", totalCyclesLabel: "Completed cycles", totalRollsLabel: "Total rolls",
+    totalSapLabel: "Total Sap",
+    totalEchoLabel: "Total Echo",
+    totalAshLabel: "Total Ash",
+    totalBirthsLabel: "Total births",
+    totalCyclesLabel: "Completed cycles",
+    totalRollsLabel: "Total rolls",
     newWorldConfirmTitle: "Start a New World?",
     newWorldConfirmBody: "All current progress will be reset.",
-    newWorldConfirmCancel: "Cancel", newWorldConfirmYes: "Create New World",
+    newWorldConfirmCancel: "Cancel",
+    newWorldConfirmYes: "Create New World",
     last50Title: "Last 50 hands (player rolls)",
     last50AutoTitle: "Last 50 automatic Kaos rolls (combos)",
-    comboLabels: {
-      pokerissimo: "Five of a Kind", poker: "Four of a Kind", full: "Full House",
-      tris: "Three of a Kind", doppia_coppia: "Two Pair", coppia: "One Pair", nessuna: "No combo"
-    }
+    comboLabels: { pokerissimo: "Five of a Kind", poker: "Four of a Kind", full: "Full House", tris: "Three of a Kind", doppia_coppia: "Two Pair", coppia: "One Pair", nessuna: "No combo" }
   }
 };
-
 var BIOME_BORDER_HEX = ["#22c55e", "#f59e0b", "#38bdf8", "#cbd5e1", "#a3e635"];
-
 var ICONS = {
   svgWrap: function(inner, size) {
     var sz = size || 22;
@@ -191,7 +316,8 @@ var ICONS = {
       '<path d="M2 5c3-1 7-1 10 1 3-2 7-2 10-1v14c-3-1-7-1-10 1-3-2-7-2-10-1V5z"/>' +
       '<line x1="12" y1="6" x2="12" y2="20"/>' +
       '<line x1="5" y1="9" x2="9" y2="9.5"/><line x1="5" y1="13" x2="9" y2="13.5"/>' +
-      '<line x1="15" y1="9.5" x2="19" y2="9"/><line x1="15" y1="13.5" x2="19" y2="13"/>', sz
+      '<line x1="15" y1="9.5" x2="19" y2="9"/><line x1="15" y1="13.5" x2="19" y2="13"/>',
+      sz
     );
   },
   arrowUp: function(sz) {
@@ -217,30 +343,51 @@ var ICONS = {
   wrench: function(sz) {
     return this.svgWrap('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>', sz);
   },
-  sap: function(sz) { return this.svgWrap('<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>', sz); },
-  echo: function(sz) { return this.svgWrap('<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>', sz); },
-  ash: function(sz) { return this.svgWrap('<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>', sz); },
+  sap: function(sz) {
+    return this.svgWrap('<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>', sz);
+  },
+  echo: function(sz) {
+    return this.svgWrap('<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>', sz);
+  },
+  ash: function(sz) {
+    return this.svgWrap('<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>', sz);
+  },
   catLying: function(sz) {
     return this.svgWrap(
       '<path d="M3 16c0-3 3-5 8-5h4c3 0 5 1.8 5 4.2 0 1.6-1.3 2.8-3 2.8H6c-1.7 0-3-1-3-2z"/>' +
-      '<path d="M14 11l1-3 2 2 2-2 1 3"/><path d="M3 15c-1.5-1-1.5-3.5 0-4.5"/><circle cx="16.5" cy="13.5" r=".8" fill="currentColor"/>', sz
+      '<path d="M14 11l1-3 2 2 2-2 1 3"/><path d="M3 15c-1.5-1-1.5-3.5 0-4.5"/><circle cx="16.5" cy="13.5" r=".8" fill="currentColor"/>',
+      sz
     );
   },
   catFaceActive: function(sz) {
     return this.svgWrap(
       '<path d="M12 4c.8 0 1.6.1 2.3.3L19 2l-.6 6.2c.9 1.2 1.6 2.6 1.6 4.2 0 4.5-3.6 7.6-8 7.6s-8-3.1-8-7.6c0-1.6.7-3 1.6-4.2L5 2l4.7 2.3C10.4 4.1 11.2 4 12 4Z"/>' +
-      '<polyline points="7 12 9.5 13.5 7 15"/><polyline points="17 12 14.5 13.5 17 15"/><path d="M10 17l2-1.5 2 1.5"/>', sz
+      '<polyline points="7 12 9.5 13.5 7 15"/><polyline points="17 12 14.5 13.5 17 15"/><path d="M10 17l2-1.5 2 1.5"/>',
+      sz
     );
   },
-  crown: function(sz) { return this.svgWrap('<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>', sz); },
-  heart: function(sz) { return this.svgWrap('<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>', sz); },
+  crown: function(sz) {
+    return this.svgWrap('<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>', sz);
+  },
+  heart: function(sz) {
+    return this.svgWrap('<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>', sz);
+  },
   pipFace: function(val, sz) {
     var p = Math.max(1, Math.min(6, val || 1));
     var dots = [];
     if (p === 1 || p === 3 || p === 5) dots.push('<circle cx="12" cy="12" r="2.2" fill="#0f172a"/>');
-    if (p >= 2) { dots.push('<circle cx="7" cy="7" r="2.2" fill="#0f172a"/>'); dots.push('<circle cx="17" cy="17" r="2.2" fill="#0f172a"/>'); }
-    if (p >= 4) { dots.push('<circle cx="17" cy="7" r="2.2" fill="#0f172a"/>'); dots.push('<circle cx="7" cy="17" r="2.2" fill="#0f172a"/>'); }
-    if (p === 6) { dots.push('<circle cx="7" cy="12" r="2.2" fill="#0f172a"/>'); dots.push('<circle cx="17" cy="12" r="2.2" fill="#0f172a"/>'); }
+    if (p >= 2) {
+      dots.push('<circle cx="7" cy="7" r="2.2" fill="#0f172a"/>');
+      dots.push('<circle cx="17" cy="17" r="2.2" fill="#0f172a"/>');
+    }
+    if (p >= 4) {
+      dots.push('<circle cx="17" cy="7" r="2.2" fill="#0f172a"/>');
+      dots.push('<circle cx="7" cy="17" r="2.2" fill="#0f172a"/>');
+    }
+    if (p === 6) {
+      dots.push('<circle cx="7" cy="12" r="2.2" fill="#0f172a"/>');
+      dots.push('<circle cx="17" cy="12" r="2.2" fill="#0f172a"/>');
+    }
     return '<svg viewBox="0 0 24 24" width="' + (sz || 24) + '" height="' + (sz || 24) + '" aria-hidden="true">' + dots.join("") + '</svg>';
   },
   parchmentSvg: function() {
@@ -261,16 +408,8 @@ var ICONS = {
     return '<svg viewBox="0 0 24 24" width="' + (sz || 38) + '" height="' + (sz || 38) + '" fill="#090d16" stroke="#090d16" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (art[speciesIdx] || art[0]) + '</svg>';
   }
 };
-
 var S = null;
-var U = {
-  tab: "kaos", selectedBiomeIdx: 0, lang: "it", speed: 1, onboardDismissed: false,
-  devMode: false, _verTaps: 0, _verTapTimer: null,
-  lastVisualPhase: "", modalMode: null, offlineSummary: null,
-  _lastBiomeComp: "", _lastWarComp: "", _lastBookSig: "",
-  _lastEraTxt: "", _lastSap: "", _lastEcho: "", _lastAsh: "", _lastLife: ""
-};
-
+var U = { tab: "kaos", selectedBiomeIdx: 0, lang: "it", speed: 1, onboardDismissed: false, devMode: false, _verTaps: 0, _verTapTimer: null, lastVisualPhase: "", modalMode: null, offlineSummary: null, _lastBiomeComp: "", _lastWarComp: "", _lastBookSig: "", _lastEraTxt: "", _lastSap: "", _lastEcho: "", _lastAsh: "", _lastLife: "" };
 var UI = {
   t: function(key) {
     var dict = I18N[U.lang] || I18N.it;
@@ -313,7 +452,6 @@ var UI = {
     U._toastTimer = setTimeout(function() { el.className = ""; }, 2000);
   }
 };
-
 var SAVE = {
   _migratedNotice: false,
   write: function() {
@@ -323,7 +461,12 @@ var SAVE = {
         schemaVersion: CONFIG.SCHEMA_VERSION,
         savedAtMs: Date.now(),
         S: S,
-        prefs: { lang: U.lang, biomeIdx: U.selectedBiomeIdx, paused: U.speed === 0 }
+        prefs: {
+          lang: U.lang,
+          biomeIdx: U.selectedBiomeIdx,
+          paused: U.speed === 0,
+          onboardDismissed: !!U.onboardDismissed
+        }
       }));
       return true;
     } catch (e) {
@@ -371,6 +514,7 @@ var SAVE = {
     if (bestEntry.prefs && typeof bestEntry.prefs === "object") {
       if (bestEntry.prefs.lang === "en" || bestEntry.prefs.lang === "it") U.lang = bestEntry.prefs.lang;
       if (bestEntry.prefs.paused === true) U.speed = 0;
+      if (bestEntry.prefs.onboardDismissed === true) U.onboardDismissed = true;
       if (typeof bestEntry.prefs.biomeIdx === "number") {
         U.selectedBiomeIdx = SIM.clamp(bestEntry.prefs.biomeIdx, 0, CONFIG.BIOMES.length - 1);
       }
@@ -382,7 +526,6 @@ var SAVE = {
     return bestEntry.state;
   }
 };
-
 var RENDER = {
   getKaosVisualState: function() {
     var st = S && typeof S === "object" ? S : {};
@@ -403,9 +546,7 @@ var RENDER = {
     var targetRollAt = isFinite(rawTarget) ? rawTarget : (curT + interval);
     var rem = Math.max(0, targetRollAt - curT);
     var choiceSec = (typeof CONFIG.RULES.diceChoiceSec === "number" && isFinite(CONFIG.RULES.diceChoiceSec) && CONFIG.RULES.diceChoiceSec > 0) ? CONFIG.RULES.diceChoiceSec : 5;
-    var pct = hasPending
-      ? SIM.clamp(100 * (pendingRem / choiceSec), 0, 100)
-      : SIM.clamp(100 * (1 - rem / interval), 0, 100);
+    var pct = hasPending ? SIM.clamp(100 * (pendingRem / choiceSec), 0, 100) : SIM.clamp(100 * (1 - rem / interval), 0, 100);
     var isReady = !holding && !hasPending && pct >= 70;
     var showActiveCat = isRevealing || isReady;
     var wheelReady = !!(st.wheel && typeof st.wheel === "object" && !st.wheel.resolved);
@@ -414,23 +555,15 @@ var RENDER = {
       var safeB = isFinite(rawB) ? Math.floor(rawB) : 0;
       return safeB + (d.touched ? "t" : "");
     }).join("");
-    var phaseKey = (hasPending ? "P" : (justResolved ? "R" : "N")) + "_" +
-      (showActiveCat ? "A" : "L") + "_" + (holding ? "H" : "F") + "_" +
-      rolled.length + "_" + biomeSig + (wheelReady ? "_W" : "");
-    return {
-      hasPending: hasPending, pendingRem: pendingRem, isRevealing: isRevealing,
-      showActiveCat: showActiveCat, holding: holding, wheelReady: wheelReady,
-      pct: pct, rem: rem, rolled: rolled, phaseKey: phaseKey
-    };
+    var phaseKey = (hasPending ? "P" : (justResolved ? "R" : "N")) + "_" + (showActiveCat ? "A" : "L") + "_" + (holding ? "H" : "F") + "_" + rolled.length + "_" + biomeSig + (wheelReady ? "_W" : "");
+    return { hasPending: hasPending, pendingRem: pendingRem, isRevealing: isRevealing, showActiveCat: showActiveCat, holding: holding, wheelReady: wheelReady, pct: pct, rem: rem, rolled: rolled, phaseKey: phaseKey };
   },
-
   homeViewHtml: function() {
     var st = S && typeof S === "object" ? S : {};
     var biomesArr = Array.isArray(st.biomes) ? st.biomes : [];
     var cfgBiomes = Array.isArray(CONFIG.BIOMES) && CONFIG.BIOMES.length > 0 ? CONFIG.BIOMES : [];
     var vs = this.getKaosVisualState();
     var rolled = vs.rolled;
-
     var droppedCount = vs.isRevealing ? Math.min(5, rolled.length) : 0;
     var topDiceHtml = "";
     var defaultPips = [5, 2, 1, 6, 4];
@@ -438,11 +571,8 @@ var RENDER = {
       var isDropped = !vs.holding && s < droppedCount;
       var rawPip = (rolled[s] && typeof rolled[s].pip !== "boolean") ? Number(rolled[s].pip) : NaN;
       var pipVal = isFinite(rawPip) ? SIM.clamp(Math.floor(rawPip), 1, 6) : defaultPips[s];
-      topDiceHtml += '<div class="pip-die' + (vs.holding ? ' held-lit' : (isDropped ? ' dropped' : '')) + '">' +
-        (isDropped ? '' : ICONS.pipFace(pipVal, 24)) +
-        '</div>';
+      topDiceHtml += '<div class="pip-die' + (vs.holding ? ' held-lit' : (isDropped ? ' dropped' : '')) + '">' + (isDropped ? '' : ICONS.pipFace(pipVal, 24)) + '</div>';
     }
-
     var shelfHtml = '<div class="kaos-shelf">' +
       '<div class="cat-track">' +
       '<div class="cat-slot' + (vs.showActiveCat ? ' ghost' : '') + '">' + (vs.showActiveCat ? '' : ICONS.catLying(25)) + '</div>' +
@@ -451,26 +581,25 @@ var RENDER = {
       '</div>' +
       '<div class="shelf-dice-row" aria-label="' + UI.esc(UI.t("shelfDiceAria")) + '">' + topDiceHtml + '</div>' +
       '</div>';
-
     var petCd = SIM.getPetCooldownRemSec(st);
     var playCd = SIM.getPlayCooldownRemSec(st);
     var kaosActsHtml = '<div class="kaos-actions-row">' +
-      '<button type="button" class="kaos-act-btn" id="btn-pet-kaos" data-a="petKaos"' + (petCd > 0 ? ' disabled' : '') + '>' +
-      ICONS.heart(16) + '<span>' + UI.esc(petCd > 0 ? (UI.t("petBtn") + " (" + petCd + "s)") : UI.t("petBtn")) + '</span></button>' +
-      '<button type="button" class="kaos-act-btn play" id="btn-play-kaos" data-a="playWithKaos"' + (playCd > 0 ? ' disabled' : '') + '>' +
-      ICONS.echo(16) + '<span>' + UI.esc(playCd > 0 ? (UI.t("playBtn") + " (" + playCd + "s)") : UI.t("playBtn")) + '</span></button>' +
+      '<button type="button" class="kaos-act-btn" id="btn-pet-kaos" data-a="petKaos"' + (petCd > 0 ? ' disabled' : '') + '>' + ICONS.heart(16) + '<span>' + UI.esc(petCd > 0 ? (UI.t("petBtn") + " (" + petCd + "s)") : UI.t("petBtn")) + '</span></button>' +
+      '<button type="button" class="kaos-act-btn play" id="btn-play-kaos" data-a="playWithKaos"' + (playCd > 0 ? ' disabled' : '') + '>' + ICONS.echo(16) + '<span>' + UI.esc(playCd > 0 ? (UI.t("playBtn") + " (" + playCd + "s)") : UI.t("playBtn")) + '</span></button>' +
       '</div>';
-
     var pct = vs.pct;
     var leftLbl = vs.hasPending ? UI.t("chooseBiomeLabel") : UI.t("nextAutoRoll");
     var rightLbl = vs.hasPending ? (Math.ceil(vs.pendingRem) + "s") : (Math.ceil(vs.rem) + "s");
-    if (!vs.hasPending && vs.holding) { pct = 0; leftLbl = UI.t("pausedByPlayer"); rightLbl = "∞"; }
+    if (!vs.hasPending && vs.holding) {
+      pct = 0;
+      leftLbl = UI.t("pausedByPlayer");
+      rightLbl = "∞";
+    }
     var barCls = vs.hasPending ? " pending" : (vs.holding ? " held" : "");
     var countdownHtml = '<div class="countdown-box">' +
       '<div class="countdown-meta"><span id="cd-lbl">' + UI.esc(leftLbl) + '</span><strong id="roll-rem-txt">' + rightLbl + '</strong></div>' +
       '<div class="countdown-track"><div class="countdown-fill' + barCls + '" id="roll-rem-bar" style="width:' + pct + '%"></div></div>' +
       '</div>';
-
     var rawMood = (typeof st.temperamentIdx !== "boolean") ? Number(st.temperamentIdx) : 1;
     var safeMoodIdx = isFinite(rawMood) ? SIM.clamp(Math.floor(rawMood), 0, CONFIG.TEMPERAMENTS.length - 1) : 1;
     var tDef = CONFIG.TEMPERAMENTS[safeMoodIdx] || CONFIG.TEMPERAMENTS[1];
@@ -484,11 +613,10 @@ var RENDER = {
         '<button type="button" class="mini-confirm-btn" data-a="confirmPendingDice">' + UI.esc(UI.t("confirmBirthsBtn")) + '</button>' +
         '</div>';
     } else {
-      moodLineHtml = U.lang === "en"
-        ? '<div class="mood-drop-line">Kaos (<span class="mood-word">' + UI.esc(moodWord) + '</span>) · <span class="red-num">' + shownNum + '</span> dice</div>'
-        : '<div class="mood-drop-line">Kaos (<span class="mood-word">' + UI.esc(moodWord) + '</span>) · <span class="red-num">' + shownNum + '</span> dadi</div>';
+      moodLineHtml = U.lang === "en" ?
+        '<div class="mood-drop-line">Kaos (<span class="mood-word">' + UI.esc(moodWord) + '</span>) · <span class="red-num">' + shownNum + '</span> dice</div>' :
+        '<div class="mood-drop-line">Kaos (<span class="mood-word">' + UI.esc(moodWord) + '</span>) · <span class="red-num">' + shownNum + '</span> dadi</div>';
     }
-
     function magicDieCell(idx) {
       var d = vs.isRevealing ? rolled[idx] : null;
       if (!d) return '<div class="magic-die"><span class="magic-die-lbl">D' + (idx + 1) + '</span></div>';
@@ -519,23 +647,14 @@ var RENDER = {
         '<span class="magic-die-biome">' + UI.esc(bName) + (vs.hasPending ? ' ↻' : '') + '</span>' +
         (vs.hasPending ? '<span class="magic-die-cost' + (canAfford ? '' : ' no-sap') + '">' + (hasRoom ? (cost + ' ' + UI.esc(UI.t("sap"))) : UI.esc(UI.t("maxLabel"))) + '</span>' : '');
       if (vs.hasPending) {
-        return '<button type="button" class="magic-die lit pending-die' + (d.touched ? ' touched' : '') + (isPlayerDie ? ' player-yellow' : '') + '" style="border-color:' + borderHex + '" data-a="cycleDieBiome" data-didx="' + idx + '">' +
-          innerHtml + '</button>';
+        return '<button type="button" class="magic-die lit pending-die' + (d.touched ? ' touched' : '') + (isPlayerDie ? ' player-yellow' : '') + '" style="border-color:' + borderHex + '" data-a="cycleDieBiome" data-didx="' + idx + '">' + innerHtml + '</button>';
       }
-      return '<div class="magic-die lit' + (isPlayerDie ? ' player-yellow' : '') + '" style="border-color:' + borderHex + '">' +
-        innerHtml + '</div>';
+      return '<div class="magic-die lit' + (isPlayerDie ? ' player-yellow' : '') + '" style="border-color:' + borderHex + '">' + innerHtml + '</div>';
     }
-
     var parchmentHtml = '<button type="button" class="parchment-btn" data-a="goTab" data-tab="mappa" aria-label="' + UI.esc(UI.t("worldMapTitle")) + '">' +
-      '<div class="parchment-svg-wrap">' + ICONS.parchmentSvg() +
-      '<span class="parchment-label">' + UI.esc(UI.t("mapScroll")) + '</span>' +
+      '<div class="parchment-svg-wrap">' + ICONS.parchmentSvg() + '<span class="parchment-label">' + UI.esc(UI.t("mapScroll")) + '</span>' +
       '</div></button>';
-
-    var magicGridHtml = '<div class="magic-grid">' +
-      magicDieCell(0) + magicDieCell(1) + magicDieCell(2) +
-      magicDieCell(3) + parchmentHtml + magicDieCell(4) +
-      '</div>';
-
+    var magicGridHtml = '<div class="magic-grid">' + magicDieCell(0) + magicDieCell(1) + magicDieCell(2) + magicDieCell(3) + parchmentHtml + magicDieCell(4) + '</div>';
     var lc = (st.lastCombo && typeof st.lastCombo === "object") ? st.lastCombo : { key: "nessuna", sapGain: 0 };
     var comboMap = dict.comboLabels || {};
     var comboTitle = comboMap[lc.key] || String(lc.key || "nessuna");
@@ -548,34 +667,25 @@ var RENDER = {
       '<span>' + UI.esc(comboTitle) + '</span>' +
       '<span>+' + UI.fmt(gainVal) + ' ' + UI.esc(UI.t("sap")) + '</span>' +
       '</div>';
-
     var rawPaw = (typeof st.pawCharges !== "boolean") ? Number(st.pawCharges) : NaN;
     var pawMax = (typeof CONFIG.RULES.maxPawCharges === "number" && isFinite(CONFIG.RULES.maxPawCharges) && CONFIG.RULES.maxPawCharges >= 0) ? Math.floor(CONFIG.RULES.maxPawCharges) : 5;
     var pawNow = isFinite(rawPaw) ? SIM.clamp(Math.floor(rawPaw), 0, pawMax) : pawMax;
     var pawRem = SIM.getPawNextRechargeRemSec(st);
     var centerControlHtml = "";
     if (vs.holding) {
-      var handLbl = pawNow > 0
-        ? (UI.t("rollDiceFree") + "\n(" + UI.t("pawShort") + " " + pawNow + "/" + pawMax + ")")
-        : (UI.t("pawRecharging") + "\n(" + pawRem + "s)");
+      var handLbl = pawNow > 0 ? (UI.t("rollDiceFree") + "\n(" + UI.t("pawShort") + " " + pawNow + "/" + pawMax + ")") : (UI.t("pawRecharging") + "\n(" + pawRem + "s)");
       centerControlHtml = '<div class="hand-roll-row">' +
         '<button type="button" class="hand-dice-btn holding" data-a="toggleHold">' + UI.esc(UI.t("leaveDice")) + '</button>' +
-        '<button type="button" class="hand-dice-btn" data-a="rollFreeHand"' + (pawNow > 0 ? '' : ' disabled') + '>' +
-        UI.esc(handLbl) + '</button>' +
+        '<button type="button" class="hand-dice-btn" data-a="rollFreeHand"' + (pawNow > 0 ? '' : ' disabled') + '>' + UI.esc(handLbl) + '</button>' +
         '</div>';
     } else {
-      var holdLbl = pawNow < pawMax
-        ? (UI.t("takeDice") + "\n(" + UI.t("pawShort") + " " + pawNow + "/" + pawMax + " · " + pawRem + "s)")
-        : (UI.t("takeDice") + "\n(" + UI.t("pawShort") + " " + pawNow + "/" + pawMax + ")");
+      var holdLbl = pawNow < pawMax ? (UI.t("takeDice") + "\n(" + UI.t("pawShort") + " " + pawNow + "/" + pawMax + " · " + pawRem + "s)") : (UI.t("takeDice") + "\n(" + UI.t("pawShort") + " " + pawNow + "/" + pawMax + ")");
       centerControlHtml = '<button type="button" class="hand-dice-btn" data-a="toggleHold">' + UI.esc(holdLbl) + '</button>';
     }
-
     var actionTrioHtml = '<div class="action-trio">' +
-      '<button type="button" class="round-mini-btn' + (vs.wheelReady ? ' ready' : '') + '" data-a="openWheelPanel"' + (vs.wheelReady ? '' : ' disabled') + '>' +
-      ICONS.echo(18) + '<span>' + UI.esc(UI.t("wheelBtn")) + '</span></button>' +
+      '<button type="button" class="round-mini-btn' + (vs.wheelReady ? ' ready' : '') + '" data-a="openWheelPanel"' + (vs.wheelReady ? '' : ' disabled') + '>' + ICONS.echo(18) + '<span>' + UI.esc(UI.t("wheelBtn")) + '</span></button>' +
       centerControlHtml +
       '</div>';
-
     var logs = Array.isArray(st.worldLog) ? st.worldLog.slice(0, 3) : [];
     var linesHtml = "";
     for (var l = 0; l < 3; l++) {
@@ -588,27 +698,21 @@ var RENDER = {
         linesHtml += '<div class="chronicle-line"><strong>' + UI.t("yearShort") + ' ' + safeYr + ':</strong> ' + UI.esc(txt) + '</div>';
       }
     }
-
     var worldAnimalsCount = SIM.getWorldPop(st);
     var yearNow = SIM.getYears(st);
     var worldBannerHtml = '<div class="world-banner-box">' +
       '<div class="world-banner-main">' + UI.esc(UI.t("worldAnimalsBanner")) + ' ' + worldAnimalsCount + '</div>' +
       '<div class="world-banner-era">' + UI.esc(UI.t("eraUpper")) + ' - ' + UI.esc(UI.t("yearUpper")) + ' ' + yearNow + '</div>' +
       '</div>';
-
     var showOnboard = !U.onboardDismissed && (SIM.getYears(st) < 8) && (SIM.getWorldPop(st) < 6);
-    var onboardHtml = showOnboard
-      ? ('<div class="biome-species-box"><strong>' + UI.esc(UI.t("onboardTipTitle")) + '</strong>' +
-         '<p class="sub-label">' + UI.esc(UI.t("onboardTipBody")) + '</p>' +
-         '<div class="onboard-actions"><button type="button" class="btn wood" data-a="dismissOnboarding">' + UI.esc(UI.t("onboardDismissBtn")) + '</button></div></div>')
-      : '';
+    var onboardHtml = showOnboard ? ('<div class="biome-species-box"><strong>' + UI.esc(UI.t("onboardTipTitle")) + '</strong>' +
+      '<p class="sub-label">' + UI.esc(UI.t("onboardTipBody")) + '</p>' +
+      '<div class="onboard-actions"><button type="button" class="btn wood" data-a="dismissOnboarding">' + UI.esc(UI.t("onboardDismissBtn")) + '</button></div></div>') : '';
     return '<section class="home-stage" aria-label="' + UI.esc(UI.t("navHome")) + '">' +
       onboardHtml + shelfHtml + kaosActsHtml + countdownHtml + moodLineHtml + magicGridHtml + comboBarHtml + actionTrioHtml +
       '<div class="chronicle-3" aria-label="' + UI.esc(UI.t("chronicleAria")) + '">' + linesHtml + '</div>' +
-      worldBannerHtml +
-      '</section>';
+      worldBannerHtml + '</section>';
   },
-
   modalHtml: function() {
     if (!U.modalMode) return "";
     var st = S && typeof S === "object" ? S : {};
@@ -685,35 +789,30 @@ var RENDER = {
     }
     return "";
   },
-
   statsViewHtml: function() {
     var st = S && typeof S === "object" ? S : {};
     var dict = I18N[U.lang] || I18N.it;
     var comboMap = dict.comboLabels || {};
     var handList = Array.isArray(st.handRollHistory) ? st.handRollHistory.slice(0, 50) : [];
-    var handRows = handList.length === 0
-      ? '<div class="war-log-line">—</div>'
-      : handList.map(function(h, idx) {
-          if (!h || typeof h !== "object") return '<div class="war-log-line">#' + (idx + 1) + ' · —</div>';
-          var rawYr = (typeof h.yr !== "boolean") ? Number(h.yr) : 0;
-          var safeYr = isFinite(rawYr) && rawYr >= 0 ? Math.floor(rawYr) : 0;
-          var rawSap = (typeof h.sap !== "boolean") ? Number(h.sap) : 0;
-          var safeSap = isFinite(rawSap) && rawSap > 0 ? Math.round(rawSap) : 0;
-          return '<div class="war-log-line">#' + (idx + 1) + ' · ' + UI.t("yearShort") + ' ' + safeYr + ' · +' + UI.fmt(safeSap) + ' ' + UI.t("sap") + '</div>';
-        }).join("");
+    var handRows = handList.length === 0 ? '<div class="war-log-line">—</div>' : handList.map(function(h, idx) {
+      if (!h || typeof h !== "object") return '<div class="war-log-line">#' + (idx + 1) + ' · —</div>';
+      var rawYr = (typeof h.yr !== "boolean") ? Number(h.yr) : 0;
+      var safeYr = isFinite(rawYr) && rawYr >= 0 ? Math.floor(rawYr) : 0;
+      var rawSap = (typeof h.sap !== "boolean") ? Number(h.sap) : 0;
+      var safeSap = isFinite(rawSap) && rawSap > 0 ? Math.round(rawSap) : 0;
+      return '<div class="war-log-line">#' + (idx + 1) + ' · ' + UI.t("yearShort") + ' ' + safeYr + ' · +' + UI.fmt(safeSap) + ' ' + UI.t("sap") + '</div>';
+    }).join("");
     var autoList = Array.isArray(st.autoRollHistory) ? st.autoRollHistory.slice(0, 50) : [];
-    var autoRows = autoList.length === 0
-      ? '<div class="war-log-line">—</div>'
-      : autoList.map(function(a, idx) {
-          if (!a || typeof a !== "object") return '<div class="war-log-line">#' + (idx + 1) + ' · —</div>';
-          var cKey = String(a.combo || "nessuna");
-          var cLbl = comboMap[cKey] || cKey;
-          var rawYrA = (typeof a.yr !== "boolean") ? Number(a.yr) : 0;
-          var safeYrA = isFinite(rawYrA) && rawYrA >= 0 ? Math.floor(rawYrA) : 0;
-          var rawSapA = (typeof a.sap !== "boolean") ? Number(a.sap) : 0;
-          var safeSapA = isFinite(rawSapA) && rawSapA > 0 ? Math.round(rawSapA) : 0;
-          return '<div class="war-log-line">#' + (idx + 1) + ' · ' + UI.t("yearShort") + ' ' + safeYrA + ' · ' + UI.esc(cLbl) + ' (+' + UI.fmt(safeSapA) + ')</div>';
-        }).join("");
+    var autoRows = autoList.length === 0 ? '<div class="war-log-line">—</div>' : autoList.map(function(a, idx) {
+      if (!a || typeof a !== "object") return '<div class="war-log-line">#' + (idx + 1) + ' · —</div>';
+      var cKey = String(a.combo || "nessuna");
+      var cLbl = comboMap[cKey] || cKey;
+      var rawYrA = (typeof a.yr !== "boolean") ? Number(a.yr) : 0;
+      var safeYrA = isFinite(rawYrA) && rawYrA >= 0 ? Math.floor(rawYrA) : 0;
+      var rawSapA = (typeof a.sap !== "boolean") ? Number(a.sap) : 0;
+      var safeSapA = isFinite(rawSapA) && rawSapA > 0 ? Math.round(rawSapA) : 0;
+      return '<div class="war-log-line">#' + (idx + 1) + ' · ' + UI.t("yearShort") + ' ' + safeYrA + ' · ' + UI.esc(cLbl) + ' (+' + UI.fmt(safeSapA) + ')</div>';
+    }).join("");
     var tel = (st.telemetry && typeof st.telemetry === "object") ? st.telemetry : {};
     var totalsHtml = '<div class="biome-species-box"><strong>' + UI.esc(UI.t("allTimeTotalsTitle")) + '</strong>' +
       '<div class="stat-row"><span>' + UI.esc(UI.t("totalSapLabel")) + '</span><strong>' + UI.fmt(st.totalSap || 0) + '</strong></div>' +
@@ -723,12 +822,10 @@ var RENDER = {
       '<div class="stat-row"><span>' + UI.esc(UI.t("totalCyclesLabel")) + '</span><strong>' + UI.fmt(tel.cyclesCompleted || 0) + '</strong></div>' +
       '<div class="stat-row"><span>' + UI.esc(UI.t("totalRollsLabel")) + '</span><strong>' + UI.fmt(tel.totalRolls || 0) + '</strong></div>' +
       '</div>';
-    return '<section class="card"><div class="card-hd"><h1 class="card-title">' + UI.esc(UI.t("statsCardTitle")) + '</h1></div>' +
-      totalsHtml +
+    return '<section class="card"><div class="card-hd"><h1 class="card-title">' + UI.esc(UI.t("statsCardTitle")) + '</h1></div>' + totalsHtml +
       '<div class="war-chronicle" style="max-height:200px"><strong>' + UI.esc(UI.t("last50AutoTitle")) + '</strong>' + autoRows + '</div>' +
       '<div class="war-chronicle" style="max-height:200px"><strong>' + UI.esc(UI.t("last50Title")) + '</strong>' + handRows + '</div></section>';
   },
-
   bookViewHtml: function() {
     var st = S && typeof S === "object" ? S : {};
     var cfgBiomes = Array.isArray(CONFIG.BIOMES) ? CONFIG.BIOMES : [];
@@ -749,17 +846,13 @@ var RENDER = {
         var seen = !!discMap[String(bDef.id || "") + "_" + String(spDef.id || "")];
         if (seen) {
           var spLabel = U.lang === "en" ? String(spDef.en || spDef.it || "") : String(spDef.it || spDef.en || "");
-          spGridHtml += '<div class="book-sp-chip seen" style="border-color:' + borderHex + '">' +
-            ICONS.animalArt(k, 24) +
-            '<div><div>' + UI.esc(spLabel) + '</div><div class="book-sp-sub">' + UI.esc(bName) + '</div></div></div>';
+          spGridHtml += '<div class="book-sp-chip seen" style="border-color:' + borderHex + '">' + ICONS.animalArt(k, 24) + '<div><div>' + UI.esc(spLabel) + '</div><div class="book-sp-sub">' + UI.esc(bName) + '</div></div></div>';
         } else {
-          spGridHtml += '<div class="book-sp-chip unseen">' +
-            '<span>?</span><div><div>???</div><div class="book-sp-sub">' + UI.esc(bName) + '</div></div></div>';
+          spGridHtml += '<div class="book-sp-chip unseen">' + '<span>?</span><div><div>???</div><div class="book-sp-sub">' + UI.esc(bName) + '</div></div></div>';
         }
       }
     }
     spGridHtml += '</div>';
-
     var mHist = Array.isArray(st.monarchHistory) ? st.monarchHistory : [];
     var mHtml = "";
     if (mHist.length === 0) {
@@ -782,11 +875,9 @@ var RENDER = {
         var stLbl = m.alive ? UI.t("bookRulingTag") : UI.t("bookPastTag");
         var rawMYr = (typeof m.year !== "boolean") ? Number(m.year) : 0;
         var safeMYr = isFinite(rawMYr) && rawMYr >= 0 ? Math.floor(rawMYr) : 0;
-        mHtml += '<div class="war-log-line"><strong>' + UI.esc(String(m.name || "")) + '</strong> (' + UI.esc(spLbl) + ' · ' + UI.esc(bLbl) + ') · ' +
-          UI.esc(trLbl) + ' · ' + UI.t("yearShort") + ' ' + safeMYr + ' · <em>' + UI.esc(stLbl) + '</em></div>';
+        mHtml += '<div class="war-log-line"><strong>' + UI.esc(String(m.name || "")) + '</strong> (' + UI.esc(spLbl) + ' · ' + UI.esc(bLbl) + ') · ' + UI.esc(trLbl) + ' · ' + UI.t("yearShort") + ' ' + safeMYr + ' · <em>' + UI.esc(stLbl) + '</em></div>';
       }
     }
-
     var houses = SIM.getTopHouses(st);
     var hHtml = "";
     if (!Array.isArray(houses) || houses.length === 0) {
@@ -812,28 +903,26 @@ var RENDER = {
           '<strong>' + safeHCyc + ' ' + UI.esc(UI.t("completedCycles").toLowerCase()) + ' · ' + safeHLiv + ' ' + UI.esc(UI.t("bookLivingShort")) + '</strong></div>';
       }
     }
-
     var logs = Array.isArray(st.worldLog) ? st.worldLog : [];
-    var logRows = logs.length === 0
-      ? '<div class="war-log-line">—</div>'
-      : logs.map(function(ev) {
-          if (!ev || typeof ev !== "object") return '<div class="war-log-line">—</div>';
-          var rawEvYr = (typeof ev.yr !== "boolean") ? Number(ev.yr) : 0;
-          var safeEvYr = isFinite(rawEvYr) && rawEvYr >= 0 ? Math.floor(rawEvYr) : 0;
-          var evTxt = U.lang === "en" ? (ev.en || ev.it || "") : (ev.it || ev.en || "");
-          return '<div class="war-log-line"><strong>' + UI.t("yearShort") + ' ' + safeEvYr + ':</strong> ' + UI.esc(evTxt) + '</div>';
-        }).join("");
-
+    var logRows = logs.length === 0 ? '<div class="war-log-line">—</div>' : logs.map(function(ev) {
+      if (!ev || typeof ev !== "object") return '<div class="war-log-line">—</div>';
+      var rawEvYr = (typeof ev.yr !== "boolean") ? Number(ev.yr) : 0;
+      var safeEvYr = isFinite(rawEvYr) && rawEvYr >= 0 ? Math.floor(rawEvYr) : 0;
+      var evTxt = U.lang === "en" ? (ev.en || ev.it || "") : (ev.it || ev.en || "");
+      return '<div class="war-log-line"><strong>' + UI.t("yearShort") + ' ' + safeEvYr + ':</strong> ' + UI.esc(evTxt) + '</div>';
+    }).join("");
     return '<section class="card">' +
       '<div class="card-hd"><h1 class="card-title">' + UI.esc(UI.t("bookCardTitle")) + '</h1><span class="sub-label">' + UI.t("yearShort") + ' ' + SIM.getYears(st) + '</span></div>' +
-      '<h2 class="section-subhd">' + UI.esc(UI.t("bookSpeciesTitle")) + ' (' + discCount + '/' + (totalSpCount || 25) + ')</h2>' + spGridHtml +
+      '<h2 class="section-subhd">' + UI.esc(UI.t("bookSpeciesTitle")) + ' (' + discCount + '/' + (totalSpCount || 25) + ')</h2>' +
+      spGridHtml +
       '<h2 class="section-subhd">' + UI.esc(UI.t("bookMonarchsTitle")) + '</h2>' +
       '<div class="war-chronicle" style="max-height:148px">' + mHtml + '</div>' +
-      '<h2 class="section-subhd">' + UI.esc(UI.t("bookHousesTitle")) + '</h2>' + hHtml +
-      '<h2 class="section-subhd">' + UI.esc(UI.t("bookChronicleTitle")) + '</h2>' + '<div class="war-chronicle" style="max-height:176px">' + logRows + '</div>' +
+      '<h2 class="section-subhd">' + UI.esc(UI.t("bookHousesTitle")) + '</h2>' +
+      hHtml +
+      '<h2 class="section-subhd">' + UI.esc(UI.t("bookChronicleTitle")) + '</h2>' +
+      '<div class="war-chronicle" style="max-height:176px">' + logRows + '</div>' +
       '</section>';
   },
-
   mappaViewHtml: function() {
     var st = S && typeof S === "object" ? S : {};
     var biomesArr = Array.isArray(st.biomes) ? st.biomes : [];
@@ -857,17 +946,16 @@ var RENDER = {
     return '<section class="card"><div class="card-hd"><h1 class="card-title">' + UI.esc(UI.t("worldMapTitle")) + '</h1><span class="sub-label" id="map-world-pop">' + SIM.getWorldPop(st) + '/' + maxWorldPop + '</span></div>' +
       '<div class="world-html-grid">' + btns + '</div></section>';
   },
-
   biomeSpeciesSummaryHtml: function(bDef, bState) {
     if (!bDef || typeof bDef !== "object" || !Array.isArray(bDef.species) || !bState || typeof bState !== "object" || !Array.isArray(bState.species)) {
       return "";
     }
     var stageMeta = [
       { key: "cucciolo", lbl: UI.t("stageCub"), color: "#22c55e" },
-      { key: "giovane",  lbl: UI.t("stageYoung"), color: "#38bdf8" },
-      { key: "adulto",   lbl: UI.t("stageAdult"), color: "#eab308" },
-      { key: "anziano",  lbl: UI.t("stageElder"), color: "#f97316" },
-      { key: "morente",  lbl: UI.t("stageDying"), color: "#ef4444" }
+      { key: "giovane", lbl: UI.t("stageYoung"), color: "#38bdf8" },
+      { key: "adulto", lbl: UI.t("stageAdult"), color: "#eab308" },
+      { key: "anziano", lbl: UI.t("stageElder"), color: "#f97316" },
+      { key: "morente", lbl: UI.t("stageDying"), color: "#ef4444" }
     ];
     var blocks = "";
     for (var k = 0; k < bDef.species.length; k++) {
@@ -894,7 +982,6 @@ var RENDER = {
     }
     return blocks ? ('<div class="world-html-grid">' + blocks + '</div>') : '';
   },
-
   biomaViewHtml: function() {
     var st = S && typeof S === "object" ? S : {};
     var cfgBiomes = Array.isArray(CONFIG.BIOMES) && CONFIG.BIOMES.length > 0 ? CONFIG.BIOMES : [];
@@ -931,8 +1018,8 @@ var RENDER = {
       var tMeta = SIM.getTraitMeta(king.ind.trait);
       var tTitle = U.lang === "en" ? String(tMeta.enN || tMeta.itN || "") : String(tMeta.itN || tMeta.enN || "");
       var tDesc = U.lang === "en" ? String(tMeta.enD || tMeta.itD || "") : String(tMeta.itD || tMeta.enD || "");
-      kingHtml = '<div class="monarch-majestic-box"><div class="monarch-left">' +
-        ICONS.animalArt(kIdx, 48) + '<div class="monarch-majestic-text"><span class="monarch-majestic-name">' + UI.esc(String(king.ind.name || "")) + '</span>' +
+      kingHtml = '<div class="monarch-majestic-box"><div class="monarch-left">' + ICONS.animalArt(kIdx, 48) +
+        '<div class="monarch-majestic-text"><span class="monarch-majestic-name">' + UI.esc(String(king.ind.name || "")) + '</span>' +
         '<span class="monarch-house-two-lines"><span>' + UI.esc(UI.t("houseLine1")) + ' ' + UI.esc(pluralHouse) + '</span></span>' +
         '<span class="monarch-trait-pill">' + UI.esc(tTitle + ": " + tDesc) + '</span></div></div>' +
         '<span class="tag-pill">' + ICONS.crown(16) + ' ' + UI.esc(UI.t("monarchBadge")) + '</span></div>';
@@ -992,28 +1079,26 @@ var RENDER = {
     var rawWD = (typeof bState.warDeaths !== "boolean") ? Number(bState.warDeaths) : 0;
     var safeWD = isFinite(rawWD) && rawWD > 0 ? Math.floor(rawWD) : 0;
     var canBless = SIM.canUseKeeperPower(st, "bless_biome", bIdx);
-    var canHeal  = SIM.canUseKeeperPower(st, "heal_biome", bIdx);
+    var canHeal = SIM.canUseKeeperPower(st, "heal_biome", bIdx);
     var canFront = SIM.canUseKeeperPower(st, "front_shift", bIdx);
-    var frontBtnText = (st.activeWar && (st.activeWar.atkIdx === bIdx || st.activeWar.defIdx === bIdx))
-      ? (U.lang === "en" ? "Calm Front (5 Echo)" : "Calma Fronte (5 Eco)")
-      : (U.lang === "en" ? "Stir Front (5 Echo)" : "Stimola Fronte (5 Eco)");
+    var frontBtnText = (st.activeWar && (st.activeWar.atkIdx === bIdx || st.activeWar.defIdx === bIdx)) ?
+      (U.lang === "en" ? "Calm Front (5 Echo)" : "Calma Fronte (5 Eco)") :
+      (U.lang === "en" ? "Stir Front (5 Echo)" : "Stimola Fronte (5 Eco)");
     var keeperPowersHtml = '<div class="biome-species-box"><strong>' + UI.esc(UI.t("keeperPowersTitle")) + '</strong>' +
       '<div class="onboard-actions">' +
       '<button type="button" class="btn wood" data-a="useKeeperPower" data-pwr="bless_biome"' + (canBless ? '' : ' disabled') + '>' + ICONS.echo(16) + '<span>' + UI.esc(UI.t("powerBlessLbl")) + ' (6)</span></button>' +
       '<button type="button" class="btn primary" data-a="useKeeperPower" data-pwr="heal_biome"' + (canHeal ? '' : ' disabled') + '>' + ICONS.ash(16) + '<span>' + UI.esc(UI.t("powerHealLbl")) + ' (5)</span></button>' +
       '<button type="button" class="btn danger" data-a="useKeeperPower" data-pwr="front_shift"' + (canFront ? '' : ' disabled') + '>' + ICONS.sword(16) + '<span>' + UI.esc(frontBtnText) + '</span></button>' +
       '</div></div>';
-    return '<section class="card">' + pickerHtml + '<div class="card-hd"><h1 class="card-title">' + UI.esc(biomeTitle) + ' <span class="sub-label" id="biome-free-dens">' + UI.esc(densLabel) + '</span></h1><span class="sub-label">' + UI.esc(UI.t("biomeForce")) + ': <strong>' + bStats.totalAdultForce + '</strong></span></div>' +
+    return '<section class="card">' + pickerHtml +
+      '<div class="card-hd"><h1 class="card-title">' + UI.esc(biomeTitle) + ' <span class="sub-label" id="biome-free-dens">' + UI.esc(densLabel) + '</span></h1><span class="sub-label">' + UI.esc(UI.t("biomeForce")) + ': <strong>' + bStats.totalAdultForce + '</strong></span></div>' +
       '<div class="kingdom-strip">' + kingHtml + '</div>' +
       '<div class="stat-row"><span>' + UI.esc(UI.t("avgBiomeHealth")) + '</span><strong>' + bStats.avgHp + '</strong></div>' +
       '<div class="stat-row"><span>' + UI.esc(UI.t("avgAge")) + '</span><strong>' + (bStats.count > 0 ? (bStats.avgAge + ' ' + UI.t("yearsUnit")) : '—') + '</strong></div>' +
       '<div class="stat-row"><span>' + UI.esc(UI.t("completedCycles")) + '</span><strong>' + bStats.cycles + '</strong></div>' +
       '<div class="stat-row"><span>' + UI.esc(UI.t("warDeaths")) + '</span><strong>' + safeWD + '</strong></div>' +
-      keeperPowersHtml +
-      this.biomeSpeciesSummaryHtml(bDef, bState) +
-      speciesHtml + '</section>';
+      keeperPowersHtml + this.biomeSpeciesSummaryHtml(bDef, bState) + speciesHtml + '</section>';
   },
-
   guerreViewHtml: function() {
     var st = S && typeof S === "object" ? S : {};
     var cfgBiomes = Array.isArray(CONFIG.BIOMES) && CONFIG.BIOMES.length > 0 ? CONFIG.BIOMES : [];
@@ -1037,13 +1122,10 @@ var RENDER = {
       pickerHtml += '<button type="button" class="biome-chip' + (p === bIdx ? ' active' : '') + '" data-a="selectBiome" data-bidx="' + p + '">' + UI.esc(bpLbl) + '</button>';
     }
     pickerHtml += '</div>';
-
     var peaceRem = SIM.getPeaceRemSec(st);
     var canPeace = SIM.canSendPeaceGifts(st);
     var peaceCost = (typeof CONFIG.RULES.peaceCostSap === "number" && isFinite(CONFIG.RULES.peaceCostSap)) ? CONFIG.RULES.peaceCostSap : 180;
-    var peaceBtnHtml = '<button type="button" class="btn wood full" data-a="sendPeaceGifts"' + (canPeace ? '' : ' disabled') + '>' +
-      ICONS.heart(18) + '<span>' + UI.esc(UI.t("peaceBtn")) + ' (' + peaceCost + ' ' + UI.esc(UI.t("sap")) + ')</span></button>';
-
+    var peaceBtnHtml = '<button type="button" class="btn wood full" data-a="sendPeaceGifts"' + (canPeace ? '' : ' disabled') + '>' + ICONS.heart(18) + '<span>' + UI.esc(UI.t("peaceBtn")) + ' (' + peaceCost + ' ' + UI.esc(UI.t("sap")) + ')</span></button>';
     var activeHtml = "";
     var aw = (st.activeWar && typeof st.activeWar === "object") ? st.activeWar : null;
     if (aw) {
@@ -1059,11 +1141,8 @@ var RENDER = {
       activeHtml = '<div class="war-front-box"><div class="war-front-hd"><span>' + ICONS.sword(18) + ' ' + UI.esc(vsTxt) + '</span><span>' + UI.esc(UI.t("roundLabel")) + ' <span id="war-round-num">' + safeRnd + '</span></span></div>' + peaceBtnHtml + '</div>';
     } else {
       activeHtml = '<div class="stat-row"><span>' + UI.esc(UI.t("warNone")) + '</span><strong id="war-total-deaths">' + UI.esc(UI.t("warDeaths")) + ': ' + totalWarDeaths + '</strong></div>' +
-        (peaceRem > 0
-          ? '<div class="stat-row"><span>' + UI.esc(UI.t("peaceActiveLabel")) + '</span><strong id="war-peace-rem">' + UI.fmtMinSec(peaceRem) + '</strong></div>'
-          : peaceBtnHtml);
+        (peaceRem > 0 ? '<div class="stat-row"><span>' + UI.esc(UI.t("peaceActiveLabel")) + '</span><strong id="war-peace-rem">' + UI.fmtMinSec(peaceRem) + '</strong></div>' : peaceBtnHtml);
     }
-
     var targetsHtml = '<div class="war-grid">';
     for (var d = 0; d < cfgBiomes.length; d++) {
       if (d === bIdx) continue;
@@ -1086,7 +1165,6 @@ var RENDER = {
     var atkTitle = U.lang === "en" ? String(atkDef.enName || atkDef.itName || "") : String(atkDef.itName || atkDef.enName || "");
     return '<section class="card">' + pickerHtml + '<div class="card-hd"><h1 class="card-title">' + UI.esc(UI.t("warsCardTitle")) + '</h1><span class="sub-label">' + UI.esc(atkTitle) + ': <strong>' + atkStats.totalAdultForce + '</strong></span></div><p class="sub-label">' + UI.esc(UI.t("warRuleHint")) + '</p>' + activeHtml + targetsHtml + '<div class="war-chronicle"><strong>' + UI.esc(UI.t("warChronicleTitle")) + '</strong>' + logRows + '</div></section>';
   },
-
   sviluppoViewHtml: function() {
     var st = S && typeof S === "object" ? S : {};
     var listHtml = "", upgs = (CONFIG.ERA && Array.isArray(CONFIG.ERA.upgrades)) ? CONFIG.ERA.upgrades : [];
@@ -1117,7 +1195,6 @@ var RENDER = {
     }
     return '<section class="card"><div class="card-hd"><h1 class="card-title">' + UI.esc(UI.t("growthCardTitle")) + '</h1><span class="sub-label">0–999 ' + UI.t("yearsUnit") + '</span></div>' + listHtml + ritualsHtml + '</section>';
   },
-
   opzioniViewHtml: function() {
     var speedHtml = "";
     if (U.devMode) {
@@ -1128,8 +1205,7 @@ var RENDER = {
         '<button type="button" class="btn' + (U.speed === 5 ? ' primary' : '') + '" data-a="setSpeed" data-v="5">' + UI.esc(UI.t("speed5x")) + '</button></div>';
     } else {
       var isPaused = U.speed === 0;
-      speedHtml = '<button type="button" class="btn full' + (isPaused ? ' primary' : '') + '" data-a="setSpeed" data-v="' + (isPaused ? '1' : '0') + '">' +
-        UI.esc(isPaused ? UI.t("resumeBtn") : UI.t("pauseBtn")) + '</button>';
+      speedHtml = '<button type="button" class="btn full' + (isPaused ? ' primary' : '') + '" data-a="setSpeed" data-v="' + (isPaused ? '1' : '0') + '">' + UI.esc(isPaused ? UI.t("resumeBtn") : UI.t("pauseBtn")) + '</button>';
     }
     return '<section class="card"><div class="card-hd"><h1 class="card-title">' + UI.esc(UI.t("optionsCardTitle")) + '</h1>' +
       '<button type="button" class="ver-tap-btn" data-a="tapVersion">' + UI.esc(String(CONFIG.GAME_VERSION || "")) + '</button></div>' +
@@ -1139,7 +1215,6 @@ var RENDER = {
       '<button type="button" class="btn" data-a="toggleLang">' + UI.esc(UI.t("langBtn")) + '</button>' +
       '<button type="button" class="btn" data-a="resetWorld">' + UI.esc(UI.t("newWorldBtn")) + '</button></div></section>';
   },
-
   lightTick: function() {
     if (!S || typeof S !== "object") return;
     var st = S;
@@ -1148,11 +1223,9 @@ var RENDER = {
     var maxBiomePop = (typeof CONFIG.RULES.maxPerBiome === "number" && isFinite(CONFIG.RULES.maxPerBiome)) ? CONFIG.RULES.maxPerBiome : 50;
     var maxWorldPop = (typeof CONFIG.RULES.maxWorldPop === "number" && isFinite(CONFIG.RULES.maxWorldPop)) ? CONFIG.RULES.maxWorldPop : 250;
     var pawMax = (typeof CONFIG.RULES.maxPawCharges === "number" && isFinite(CONFIG.RULES.maxPawCharges) && CONFIG.RULES.maxPawCharges >= 0) ? Math.floor(CONFIG.RULES.maxPawCharges) : 5;
-
     var yrNow = SIM.getYears(st);
     var eraLabelNow = yrNow >= 1000 ? UI.t("eraCompletedName") : UI.t("eraName");
-    var eraTxt = eraLabelNow + " · " + UI.t("yearShort") + " " + yrNow +
-      (U.speed === 0 ? (" · " + UI.t("pausedTag")) : (U.speed === 5 ? " · 5x" : ""));
+    var eraTxt = eraLabelNow + " · " + UI.t("yearShort") + " " + yrNow + (U.speed === 0 ? (" · " + UI.t("pausedTag")) : (U.speed === 5 ? " · 5x" : ""));
     if (U._lastEraTxt !== eraTxt) {
       U._lastEraTxt = eraTxt;
       var eraEl = document.getElementById("hdr-era");
@@ -1182,7 +1255,6 @@ var RENDER = {
       var lifeEl = document.getElementById("pill-life");
       if (lifeEl) lifeEl.innerHTML = ICONS.paw(15) + " " + lifeVal;
     }
-
     if (U.tab === "kaos") {
       var vs = this.getKaosVisualState();
       if (vs.phaseKey !== U.lastVisualPhase) {
@@ -1193,13 +1265,15 @@ var RENDER = {
       }
       var rightLbl = vs.hasPending ? (Math.ceil(vs.pendingRem) + "s") : (Math.ceil(vs.rem) + "s");
       var pct = vs.pct;
-      if (!vs.hasPending && vs.holding) { pct = 0; rightLbl = "∞"; }
+      if (!vs.hasPending && vs.holding) {
+        pct = 0;
+        rightLbl = "∞";
+      }
       var remTxt = document.getElementById("roll-rem-txt"), remBar = document.getElementById("roll-rem-bar");
       if (remTxt) remTxt.textContent = rightLbl;
       if (remBar) remBar.style.width = pct + "%";
       var pendSecEl = document.getElementById("pending-rem-sec");
       if (pendSecEl && vs.hasPending) pendSecEl.textContent = Math.ceil(vs.pendingRem) + "s";
-
       var petCd = SIM.getPetCooldownRemSec(st);
       var petBtn = document.getElementById("btn-pet-kaos");
       if (petBtn) {
@@ -1214,7 +1288,6 @@ var RENDER = {
         var playSp = playBtn.querySelector("span");
         if (playSp) playSp.textContent = playCd > 0 ? (UI.t("playBtn") + " (" + playCd + "s)") : UI.t("playBtn");
       }
-
       var rawPaw = (typeof st.pawCharges !== "boolean") ? Number(st.pawCharges) : NaN;
       var pawNow = isFinite(rawPaw) ? SIM.clamp(Math.floor(rawPaw), 0, pawMax) : pawMax;
       var pawRem = SIM.getPawNextRechargeRemSec(st);
@@ -1222,20 +1295,12 @@ var RENDER = {
         var handBtn = document.querySelector('[data-a="rollFreeHand"]');
         if (handBtn) {
           handBtn.disabled = pawNow <= 0;
-          handBtn.textContent = pawNow > 0
-            ? (UI.t("rollDiceFree") + "
-(" + UI.t("pawShort") + " " + pawNow + "/" + pawMax + ")")
-            : (UI.t("pawRecharging") + "
-(" + pawRem + "s)");
+          handBtn.textContent = pawNow > 0 ? (UI.t("rollDiceFree") + "\n(" + UI.t("pawShort") + " " + pawNow + "/" + pawMax + ")") : (UI.t("pawRecharging") + "\n(" + pawRem + "s)");
         }
       } else {
         var holdBtn = document.querySelector('[data-a="toggleHold"]');
         if (holdBtn) {
-          holdBtn.textContent = pawNow < pawMax
-            ? (UI.t("takeDice") + "
-(" + UI.t("pawShort") + " " + pawNow + "/" + pawMax + " · " + pawRem + "s)")
-            : (UI.t("takeDice") + "
-(" + UI.t("pawShort") + " " + pawNow + "/" + pawMax + ")");
+          holdBtn.textContent = pawNow < pawMax ? (UI.t("takeDice") + "\n(" + UI.t("pawShort") + " " + pawNow + "/" + pawMax + " · " + pawRem + "s)") : (UI.t("takeDice") + "\n(" + UI.t("pawShort") + " " + pawNow + "/" + pawMax + ")");
         }
       }
     } else if (U.tab === "book") {
@@ -1271,6 +1336,11 @@ var RENDER = {
       }
       var mainEl = document.getElementById("app-main");
       if (mainEl) {
+        var pwrBtns = mainEl.querySelectorAll('[data-a="useKeeperPower"]');
+        for (var pb = 0; pb < pwrBtns.length; pb++) {
+          var pAttr = pwrBtns[pb].getAttribute("data-pwr");
+          if (pAttr) pwrBtns[pb].disabled = !SIM.canUseKeeperPower(st, pAttr, bIdx);
+        }
         var bStats = SIM.getBiomeStats(bState);
         var bDef = cfgBiomes[bIdx] || cfgBiomes[0] || { freeDensIt: "tane libere", freeDensEn: "free dens" };
         var freeEl = document.getElementById("biome-free-dens");
@@ -1351,7 +1421,6 @@ var RENDER = {
       }
     }
   },
-
   full: function() {
     if (!S) return;
     if (S.pendingEraFinaleModal && !U.modalMode) U.modalMode = "eraFinale";
@@ -1359,15 +1428,14 @@ var RENDER = {
     if (resWrap) resWrap.setAttribute("aria-label", UI.t("resBarLabel"));
     var navWrap = document.getElementById("bottom-nav-wrap");
     if (navWrap) navWrap.setAttribute("aria-label", UI.t("navLabel"));
-
     var tabs = [
-      { id: "tab-book",     ico: ICONS.openBook(22),       v: "book",     lbl: UI.t("navBook") },
-      { id: "tab-sviluppo", ico: ICONS.arrowUp(22),        v: "sviluppo", lbl: UI.t("navUpgrade") },
-      { id: "tab-bioma",    ico: ICONS.biomesIcon(22),     v: "bioma",    lbl: UI.t("navBiomes") },
-      { id: "tab-kaos",     ico: ICONS.paw(22),            v: "kaos",     lbl: UI.t("navHome") },
-      { id: "tab-guerre",   ico: ICONS.sword(22),          v: "guerre",   lbl: UI.t("navWars") },
-      { id: "tab-stats",    ico: ICONS.rankedListIcon(22), v: "stats",    lbl: UI.t("navStats") },
-      { id: "tab-opzioni",  ico: ICONS.wrench(22),         v: "opzioni",  lbl: UI.t("navOptions") }
+      { id: "tab-book", ico: ICONS.openBook(22), v: "book", lbl: UI.t("navBook") },
+      { id: "tab-sviluppo", ico: ICONS.arrowUp(22), v: "sviluppo", lbl: UI.t("navUpgrade") },
+      { id: "tab-bioma", ico: ICONS.biomesIcon(22), v: "bioma", lbl: UI.t("navBiomes") },
+      { id: "tab-kaos", ico: ICONS.paw(22), v: "kaos", lbl: UI.t("navHome") },
+      { id: "tab-guerre", ico: ICONS.sword(22), v: "guerre", lbl: UI.t("navWars") },
+      { id: "tab-stats", ico: ICONS.rankedListIcon(22), v: "stats", lbl: UI.t("navStats") },
+      { id: "tab-opzioni", ico: ICONS.wrench(22), v: "opzioni", lbl: UI.t("navOptions") }
     ];
     for (var i = 0; i < tabs.length; i++) {
       var el = document.getElementById(tabs[i].id);
@@ -1408,7 +1476,6 @@ var RENDER = {
     this.lightTick();
   }
 };
-
 function handleAction(action, el) {
   if (action === "dismissOnboarding") {
     U.onboardDismissed = true;
@@ -1449,8 +1516,6 @@ function handleAction(action, el) {
   } else if (action === "spinWheelDirect") {
     if (S.wheel && !S.wheel.resolved) {
       SIM.resolveWheelEvent(S);
-      S.wheel = null;
-      U.modalMode = null;
       UI.toast(UI.t("wheelTriggeredToast"));
     }
   } else if (action === "closeModal") {
@@ -1478,7 +1543,8 @@ function handleAction(action, el) {
         var def = upgs[i], lvl = SIM.getUpgLvl(S, def.id), uCost = SIM.getUpgCost(def, lvl);
         var pool = def.currency === "ash" ? S.ash : S.echo;
         if (lvl < def.max && pool >= uCost) {
-          if (def.currency === "ash") S.ash -= uCost; else S.echo -= uCost;
+          if (def.currency === "ash") S.ash -= uCost;
+          else S.echo -= uCost;
           S.upgrades[def.id] = lvl + 1;
           S.telemetry.upgradesBought++;
           UI.toast(UI.t("toastUpgrade"));
@@ -1527,18 +1593,16 @@ function handleAction(action, el) {
   SAVE.write();
   RENDER.full();
 }
-
 function bootstrap() {
   var brandIco = document.getElementById("brand-ico");
   if (brandIco) brandIco.innerHTML = ICONS.paw(18);
   var loaded = SAVE.read();
   S = loaded || SIM.createFreshState();
   document.documentElement.lang = U.lang;
-
   if (loaded && loaded._loadedSavedAtMs) {
     var elapsedSec = Math.floor((Date.now() - loaded._loadedSavedAtMs) / 1000);
     delete loaded._loadedSavedAtMs;
-    if (elapsedSec >= CONFIG.RULES.minOfflineSec) {
+    if (U.speed > 0 && elapsedSec >= CONFIG.RULES.minOfflineSec) {
       var summary = SIM.applyOfflineElapsed(S, elapsedSec);
       if (summary) {
         U.offlineSummary = summary;
@@ -1549,19 +1613,17 @@ function bootstrap() {
   } else if (loaded) {
     delete loaded._loadedSavedAtMs;
   }
-
   if (SAVE._migratedNotice) {
     SAVE.write();
     UI.toast(UI.t("saveMigratedToast"));
     SAVE._migratedNotice = false;
   }
   RENDER.full();
-
   setInterval(function() {
     if (!S || document.hidden) return;
     RENDER.lightTick();
   }, 250);
-
+  var saveTickAcc = 0;
   setInterval(function() {
     if (!S || document.hidden || U.speed <= 0) return;
     var steps = U.speed === 5 ? 5 : 1, structural = false;
@@ -1570,10 +1632,13 @@ function bootstrap() {
     }
     if (structural) RENDER.full();
     else RENDER.lightTick();
-    if (Math.floor(S.t) % 10 === 0) SAVE.write();
+    saveTickAcc++;
+    if (saveTickAcc >= 10) {
+      saveTickAcc = 0;
+      SAVE.write();
+    }
   }, 1000);
 }
-
 function onInteract(ev) {
   var node = ev.target && ev.target.nodeType === 3 ? ev.target.parentNode : ev.target;
   var btn = node && node.closest ? node.closest("[data-a], [data-tab]") : null;
@@ -1582,7 +1647,6 @@ function onInteract(ev) {
   var act = btn.getAttribute("data-a") || (btn.hasAttribute("data-tab") ? "goTab" : "");
   if (act) handleAction(act, btn);
 }
-
 document.addEventListener("click", onInteract);
 var _lastHiddenAtMs = 0;
 function checkResumeElapsed(elapsedSec) {
