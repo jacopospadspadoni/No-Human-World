@@ -1,100 +1,38 @@
 "use strict";
 var I18N = {
   it: {
-    yearShort: "Anno",
-    navHome: "Scatola",
-    navBiomes: "Biomi",
-    navMap: "Mappa",
-    navUpgrade: "Sviluppo",
-    navOptions: "Ciclo",
-    gaugeKaos: "Kaos",
-    gaugeSerenity: "Serenità",
-    gaugeFreedom: "Libertà",
-    gaugeMemory: "Tendenza",
-    attLabel: "Attenzione",
-    sapLabel: "Linfa",
-    echoLabel: "Eco",
-    ashLabel: "Cenere",
-    petBtn: "Accarezza",
-    playBtn: "Gioca",
-    treatBtn: "Croccantino",
-    journalTitle: "Giornale della Scatola",
-    culpritPrefix: "Motivo",
-    confirmBirths: "Accogli nascite",
-    rerollDiceBtn: "Rilancia liberi",
-    summonSelectedBiomeBtn: "Chiama nel bioma scelto",
-    holdBadge: "Bloccato",
-    tapDieHint: "Tocca per bloccare · Rilancia i liberi",
-    capriceBannerTitle: "Un capriccio agita la scatola",
-    letCapriceRunBtn: "Lascia fare",
-    distractCapriceBtn: "Distrai",
-    sprayCapriceBtn: "Spruzzino",
-    eraGoalPrefix: "Obiettivo Era",
-    eraGoalReady: "Obiettivo compiuto",
-    eraGoalPending: "Obiettivo in corso",
-    openNextEraBtn: "Apri la nuova Era",
-    openFinaleBtn: "Concludi il ciclo delle 5 Ere",
-    eraPactTitle: "Patto d'Era",
-    eraPactHint: "Scegli 1 Patto d'Era attivo fino a fine ciclo:",
-    memoriesTitle: "Ricordi di Prestigio",
-    noMemoriesYet: "Nessun Ricordo sbloccato ancora.",
-    mapTitle: "Mappa dei Confini e Patti",
-    slotsLabel: "Territori",
-    pactsTitle: "Patti spontanei",
-    noPacts: "Nessun patto attivo tra i biomi.",
-    pactFragile: "Patto fragile",
-    pactTruce: "Tregua e scambio",
-    pactSupport: "Patto di sostegno",
-    peaceBtn: "Stringi tregua",
-    peaceBoughtToast: "Tregua stretta sui fronti.",
-    monarchTitle: "Monarca del Bioma",
-    noMonarch: "Trono vacante · Sussurra a un candidato",
-    monarchRole: "Monarca",
-    inhabitantRole: "Abitante",
-    virtueLabel: "Virtù",
-    viceLabel: "Vizio",
-    stageLabel: "Fase",
-    originLabel: "Bioma",
-    vitalityGauge: "Vigore",
-    prophetTag: "Profeta",
-    dissidentTag: "Dissidente",
-    championTag: "Campione",
-    inhabitantsTitle: "Abitanti (tocca per osservare)",
-    freedomNote: "Il libero arbitrio guida gli animali: puoi solo osservare.",
-    climateSerene: "Sereno",
-    climateUnrest: "Inquieto",
-    climateTurmoil: "In fermento",
-    ritualsTitle: "Rituali del Custode",
-    ritualDoneToast: "Rituale compiuto.",
-    readyUpgradeBadge: "Risorse pronte",
-    monetizationTitle: "Ritmo e Campioni Speciali",
-    monetizationDesc: "Zero pubblicità e zero cosmetici puri: puoi accelerare il tempo per scoprire più mondi o chiamare un Campione speciale.",
-    buyX2: "Velocità x2 (5 €)",
-    buyX5: "Velocità x5 (10 €)",
-    activeTag: "Attivo",
-    speedUpdatedToast: "Velocità aggiornata",
-    buyChampion: "Campione Speciale 500a (1 €)",
-    championReadyToast: "Campione speciale pronto per entrare con Kaos!",
-    languageLabel: "Lingua",
-    newCycleBtn: "Nuovo Ciclo con Prestigio",
+    yearShort: "Anno", navHome: "Scatola", navBiomes: "Biomi", navMap: "Mappa", navUpgrade: "Sviluppo", navOptions: "Ciclo",
+    gaugeKaos: "Kaos", gaugeSerenity: "Serenità", gaugeFreedom: "Libertà", gaugeMemory: "Tendenza",
+    attLabel: "Attenzione", sapLabel: "Linfa", echoLabel: "Eco", ashLabel: "Cenere",
+    petBtn: "Accarezza", playBtn: "Gioca", treatBtn: "Croccantino",
+    journalTitle: "Giornale della Scatola", culpritPrefix: "Motivo",
+    confirmBirths: "Accogli nascite", rerollDiceBtn: "Rilancia liberi", summonSelectedBiomeBtn: "Chiama nel bioma scelto",
+    holdBadge: "Bloccato", tapDieHint: "Tocca per bloccare · Rilancia i liberi",
+    capriceBannerTitle: "Un capriccio agita la scatola", letCapriceRunBtn: "Lascia fare", distractCapriceBtn: "Distrai", sprayCapriceBtn: "Spruzzino",
+    eraGoalPrefix: "Obiettivo Era", eraGoalReady: "Obiettivo compiuto", eraGoalPending: "Obiettivo in corso",
+    openNextEraBtn: "Apri la nuova Era", openFinaleBtn: "Concludi il ciclo delle 5 Ere",
+    eraPactTitle: "Patto d'Era", eraPactHint: "Scegli 1 Patto d'Era attivo fino a fine ciclo:",
+    memoriesTitle: "Ricordi di Prestigio", noMemoriesYet: "Nessun Ricordo sbloccato ancora.",
+    mapTitle: "Mappa dei Confini e Patti", slotsLabel: "Territori", pactsTitle: "Patti spontanei",
+    noPacts: "Nessun patto attivo tra i biomi.", pactFragile: "Patto fragile", pactTruce: "Tregua e scambio", pactSupport: "Patto di sostegno",
+    peaceBtn: "Stringi tregua", peaceBoughtToast: "Tregua stretta sui fronti.",
+    monarchTitle: "Monarca del Bioma", noMonarch: "Trono vacante · Sussurra a un candidato",
+    monarchRole: "Monarca", inhabitantRole: "Abitante", virtueLabel: "Virtù", viceLabel: "Vizio", stageLabel: "Fase", originLabel: "Bioma", vitalityGauge: "Vigore",
+    prophetTag: "Profeta", dissidentTag: "Dissidente", championTag: "Campione",
+    inhabitantsTitle: "Abitanti (tocca per osservare)", freedomNote: "Il libero arbitrio guida gli animali: puoi solo osservare.",
+    climateSerene: "Sereno", climateUnrest: "Inquieto", climateTurmoil: "In fermento",
+    ritualsTitle: "Rituali del Custode", ritualDoneToast: "Rituale compiuto.", readyUpgradeBadge: "Risorse pronte",
+    monetizationTitle: "Ritmo e Campioni Speciali", monetizationDesc: "Zero pubblicità e zero cosmetici puri: puoi accelerare il tempo per scoprire più mondi o chiamare un Campione speciale.",
+    buyX2: "Velocità x2 (5 €)", buyX5: "Velocità x5 (10 €)", activeTag: "Attivo", speedUpdatedToast: "Velocità aggiornata",
+    buyChampion: "Campione Speciale 500a (1 €)", championReadyToast: "Campione speciale pronto per entrare con Kaos!",
+    languageLabel: "Lingua", newCycleBtn: "Nuovo Ciclo con Prestigio",
     newCycleConfirm: "Sei a metà del ciclo prima del finale: vuoi davvero avviare un nuovo ciclo?",
-    newCycleToast: "Nuovo ciclo avviato!",
-    continuePostFinale: "Continua nella coda post-finale",
-    absenceTitle: "Mentre eri distratto...",
-    absenceHint: "Scegli fino a 2 nodi da sistemare; il resto evolve da solo.",
-    mendBtn: "Sistema",
-    mendedBtn: "Sistemato",
-    closeBtn: "Chiudi",
-    petBubble: "Kaos socchiude gli occhi viola e fa le fusa.",
-    playBubble: "Kaos scatta dietro l'ombra e si carica di energia.",
-    usedToolBubble: "Usato",
-    birthsDoneToast: "Nuovi abitanti nella scatola!",
-    noBirthsToast: "Nessuna nascita possibile ora",
-    stageCub: "Cucciolo",
-    stageYoung: "Giovane",
-    stageAdult: "Adulto",
-    stageElder: "Anziano",
-    stageDying: "Morente",
+    newCycleToast: "Nuovo ciclo avviato!", continuePostFinale: "Continua nella coda post-finale",
+    absenceTitle: "Mentre eri distratto...", absenceHint: "Scegli fino a 2 nodi da sistemare; il resto evolve da solo.",
+    mendBtn: "Sistema", mendedBtn: "Sistemato", closeBtn: "Chiudi",
+    petBubble: "Kaos socchiude gli occhi viola e fa le fusa.", playBubble: "Kaos scatta dietro l'ombra e si carica di energia.",
+    usedToolBubble: "Usato", birthsDoneToast: "Nuovi abitanti nella scatola!", noBirthsToast: "Nessuna nascita possibile ora",
+    stageCub: "Cucciolo", stageYoung: "Giovane", stageAdult: "Adulto", stageElder: "Anziano", stageDying: "Morente",
     quirkGeneric: "Annusa l'aria della scatola cercando un angolo tranquillo.",
     quirkFierce: "Tiene il muso alto come chi non arretra davanti a nessuno.",
     quirkWise: "Osserva i movimenti delle zampe prima di muoversi.",
@@ -104,100 +42,38 @@ var I18N = {
     storyObserver: "Segue il suo istinto nella scatola senza mai ricevere ordini dalla Mano."
   },
   en: {
-    yearShort: "Year",
-    navHome: "Box",
-    navBiomes: "Biomes",
-    navMap: "Map",
-    navUpgrade: "Growth",
-    navOptions: "Cycle",
-    gaugeKaos: "Kaos",
-    gaugeSerenity: "Serenity",
-    gaugeFreedom: "Freedom",
-    gaugeMemory: "Trend",
-    attLabel: "Attention",
-    sapLabel: "Sap",
-    echoLabel: "Echo",
-    ashLabel: "Ash",
-    petBtn: "Pet",
-    playBtn: "Play",
-    treatBtn: "Treat",
-    journalTitle: "Box Gazette",
-    culpritPrefix: "Cause",
-    confirmBirths: "Welcome births",
-    rerollDiceBtn: "Reroll free",
-    summonSelectedBiomeBtn: "Summon to selected biome",
-    holdBadge: "Held",
-    tapDieHint: "Tap to hold · Reroll free dice",
-    capriceBannerTitle: "A whim stirs the box",
-    letCapriceRunBtn: "Let it be",
-    distractCapriceBtn: "Distract",
-    sprayCapriceBtn: "Spray",
-    eraGoalPrefix: "Era Goal",
-    eraGoalReady: "Goal complete",
-    eraGoalPending: "Goal in progress",
-    openNextEraBtn: "Open next Era",
-    openFinaleBtn: "Conclude 5 Eras cycle",
-    eraPactTitle: "Era Pact",
-    eraPactHint: "Choose 1 Era Pact active through cycle end:",
-    memoriesTitle: "Prestige Memories",
-    noMemoriesYet: "No Memories unlocked yet.",
-    mapTitle: "Borders & Pacts Map",
-    slotsLabel: "Territories",
-    pactsTitle: "Spontaneous pacts",
-    noPacts: "No active pacts between biomes.",
-    pactFragile: "Fragile pact",
-    pactTruce: "Truce & trade",
-    pactSupport: "Support pact",
-    peaceBtn: "Make truce",
-    peaceBoughtToast: "Truce struck across fronts.",
-    monarchTitle: "Biome Monarch",
-    noMonarch: "Vacant throne · Whisper to a candidate",
-    monarchRole: "Monarch",
-    inhabitantRole: "Inhabitant",
-    virtueLabel: "Virtue",
-    viceLabel: "Vice",
-    stageLabel: "Stage",
-    originLabel: "Biome",
-    vitalityGauge: "Vigor",
-    prophetTag: "Prophet",
-    dissidentTag: "Dissident",
-    championTag: "Champion",
-    inhabitantsTitle: "Inhabitants (tap to inspect)",
-    freedomNote: "Free will guides animals: you can only observe.",
-    climateSerene: "Serene",
-    climateUnrest: "Restless",
-    climateTurmoil: "In turmoil",
-    ritualsTitle: "Keeper Rituals",
-    ritualDoneToast: "Ritual performed.",
-    readyUpgradeBadge: "Ready to upgrade",
-    monetizationTitle: "Pace & Special Champions",
-    monetizationDesc: "Zero ads and zero pure cosmetics: speed up time to explore more worlds or summon a Special Champion.",
-    buyX2: "Speed x2 (€5)",
-    buyX5: "Speed x5 (€10)",
-    activeTag: "Active",
-    speedUpdatedToast: "Speed updated",
-    buyChampion: "Special Champion 500y (€1)",
-    championReadyToast: "Special Champion ready to enter with Kaos!",
-    languageLabel: "Language",
-    newCycleBtn: "New Cycle with Prestige",
+    yearShort: "Year", navHome: "Box", navBiomes: "Biomes", navMap: "Map", navUpgrade: "Growth", navOptions: "Cycle",
+    gaugeKaos: "Kaos", gaugeSerenity: "Serenity", gaugeFreedom: "Freedom", gaugeMemory: "Trend",
+    attLabel: "Attention", sapLabel: "Sap", echoLabel: "Echo", ashLabel: "Ash",
+    petBtn: "Pet", playBtn: "Play", treatBtn: "Treat",
+    journalTitle: "Box Gazette", culpritPrefix: "Cause",
+    confirmBirths: "Welcome births", rerollDiceBtn: "Reroll free", summonSelectedBiomeBtn: "Summon to selected biome",
+    holdBadge: "Held", tapDieHint: "Tap to hold · Reroll free dice",
+    capriceBannerTitle: "A whim stirs the box", letCapriceRunBtn: "Let it be", distractCapriceBtn: "Distract", sprayCapriceBtn: "Spray",
+    eraGoalPrefix: "Era Goal", eraGoalReady: "Goal complete", eraGoalPending: "Goal in progress",
+    openNextEraBtn: "Open next Era", openFinaleBtn: "Conclude 5 Eras cycle",
+    eraPactTitle: "Era Pact", eraPactHint: "Choose 1 Era Pact active through cycle end:",
+    memoriesTitle: "Prestige Memories", noMemoriesYet: "No Memories unlocked yet.",
+    mapTitle: "Borders & Pacts Map", slotsLabel: "Territories", pactsTitle: "Spontaneous pacts",
+    noPacts: "No active pacts between biomes.", pactFragile: "Fragile pact", pactTruce: "Truce & trade", pactSupport: "Support pact",
+    peaceBtn: "Make truce", peaceBoughtToast: "Truce struck across fronts.",
+    monarchTitle: "Biome Monarch", noMonarch: "Vacant throne · Whisper to a candidate",
+    monarchRole: "Monarch", inhabitantRole: "Inhabitant", virtueLabel: "Virtue", viceLabel: "Vice", stageLabel: "Stage", originLabel: "Biome", vitalityGauge: "Vigor",
+    prophetTag: "Prophet", dissidentTag: "Dissident", championTag: "Champion",
+    inhabitantsTitle: "Inhabitants (tap to inspect)", freedomNote: "Free will guides animals: you can only observe.",
+    climateSerene: "Serene", climateUnrest: "Restless", climateTurmoil: "In turmoil",
+    ritualsTitle: "Keeper Rituals", ritualDoneToast: "Ritual performed.", readyUpgradeBadge: "Ready to upgrade",
+    monetizationTitle: "Pace & Special Champions", monetizationDesc: "Zero ads and zero pure cosmetics: speed up time to explore more worlds or summon a Special Champion.",
+    buyX2: "Speed x2 (€5)", buyX5: "Speed x5 (€10)", activeTag: "Active", speedUpdatedToast: "Speed updated",
+    buyChampion: "Special Champion 500y (€1)", championReadyToast: "Special Champion ready to enter with Kaos!",
+    languageLabel: "Language", newCycleBtn: "New Cycle with Prestige",
     newCycleConfirm: "You are mid-cycle before the ending: start a new cycle anyway?",
-    newCycleToast: "New cycle started!",
-    continuePostFinale: "Continue in post-finale tail",
-    absenceTitle: "While you were away...",
-    absenceHint: "Pick up to 2 knots to mend; the rest evolves on its own.",
-    mendBtn: "Mend",
-    mendedBtn: "Mended",
-    closeBtn: "Close",
-    petBubble: "Kaos half-closes his purple eyes and purrs.",
-    playBubble: "Kaos darts after the shadow and charges with energy.",
-    usedToolBubble: "Used",
-    birthsDoneToast: "New inhabitants in the box!",
-    noBirthsToast: "No births possible right now",
-    stageCub: "Cub",
-    stageYoung: "Young",
-    stageAdult: "Adult",
-    stageElder: "Elder",
-    stageDying: "Dying",
+    newCycleToast: "New cycle started!", continuePostFinale: "Continue in post-finale tail",
+    absenceTitle: "While you were away...", absenceHint: "Pick up to 2 knots to mend; the rest evolves on its own.",
+    mendBtn: "Mend", mendedBtn: "Mended", closeBtn: "Close",
+    petBubble: "Kaos half-closes his purple eyes and purrs.", playBubble: "Kaos darts after the shadow and charges with energy.",
+    usedToolBubble: "Used", birthsDoneToast: "New inhabitants in the box!", noBirthsToast: "No births possible right now",
+    stageCub: "Cub", stageYoung: "Young", stageAdult: "Adult", stageElder: "Elder", stageDying: "Dying",
     quirkGeneric: "Sniffs the air of the box looking for a quiet corner.",
     quirkFierce: "Holds its chin high like one who backs down from no one.",
     quirkWise: "Watches the movement of paws before taking a step.",
@@ -211,39 +87,23 @@ var I18N = {
 var BIOME_BORDER_HEX = ["#22c55e", "#f59e0b", "#38bdf8", "#cbd5e1", "#a3e635"];
 
 var ICONS = {
-  paw: function(sz) { return NHW_ART.navIcon("kaos", sz || 20); },
-  biomesIcon: function(sz) { return NHW_ART.navIcon("bioma", sz || 20); },
-  mapIcon: function(sz) { return NHW_ART.navIcon("mappa", sz || 20); },
-  arrowUp: function(sz) { return NHW_ART.navIcon("sviluppo", sz || 20); },
-  crown: function(sz) { return NHW_ART.navIcon("opzioni", sz || 20); },
-  roleCrown: function(sz) { return NHW_ART.roleIcon("monarch", sz || 16); },
-  heart: function(sz) { return NHW_ART.kaosActionIcon("pet", sz || 18); },
-  echo: function(sz) { return NHW_ART.kaosActionIcon("play", sz || 18); },
-  treat: function(sz) { return NHW_ART.kaosActionIcon("treat", sz || 18); },
-  resource: function(kind, sz) { return NHW_ART.resourceIcon(kind, sz || 16); },
-  biome: function(bIdx, sz) { return NHW_ART.biomeIcon(bIdx, sz || 16); },
-  weather: function(st, sz) { return NHW_ART.weatherIcon(st, sz || 16); },
-  tool: function(tid, sz) { return NHW_ART.toolIcon(tid, sz || 18); },
-  dice: function(kind, sz) { return NHW_ART.diceActionIcon(kind, sz || 16); },
-  role: function(r, sz) { return NHW_ART.roleIcon(r, sz || 14); },
-  war: function(sz) { return NHW_ART.warIcon(sz || 16); },
-  truce: function(sz) { return NHW_ART.truceIcon(sz || 16); },
-  pact: function(k, sz) { return NHW_ART.pactIcon(k, sz || 16); },
-  catFaceActive: function(sz) {
-    return NHW_ART.svg24(
-      '<path d="M12 4c.8 0 1.6.1 2.3.3L19 2l-.6 6.2c.9 1.2 1.6 2.6 1.6 4.2 0 4.5-3.6 7.6-8 7.6s-8-3.1-8-7.6c0-1.6.7-3 1.6-4.2L5 2l4.7 2.3C10.4 4.1 11.2 4 12 4Z" fill="#090d16" stroke="#f8fafc"/>' +
-      '<circle cx="9" cy="13" r="1.4" fill="#c084fc" stroke="none"/><circle cx="15" cy="13" r="1.4" fill="#c084fc" stroke="none"/>', sz || 26
-    );
+  svgWrap: function(inner, size) {
+    var sz = size || 20;
+    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
   },
-  parchmentSvg: function() {
-    return '<svg viewBox="0 0 120 74" width="100%" height="66" preserveAspectRatio="none" aria-hidden="true">' +
-      '<rect x="10" y="8" width="100" height="58" rx="6" fill="#f3e5ab" stroke="#92400e" stroke-width="2.5"/>' +
-      '<rect x="6" y="4" width="108" height="9" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2"/>' +
-      '<rect x="6" y="61" width="108" height="9" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2"/>' +
-      '</svg>';
-  },
-  animalArt: function(speciesIdx, sz, biomeIdx) {
-    return NHW_ART.speciesIcon(biomeIdx || 0, speciesIdx || 0, sz || 26);
+  paw: function(sz) { return this.svgWrap('<circle cx="12" cy="14" r="4"/><circle cx="7" cy="9" r="1.5"/><circle cx="10.5" cy="7" r="1.5"/><circle cx="14" cy="7" r="1.5"/><circle cx="17" cy="9" r="1.5"/>', sz); },
+  biomesIcon: function(sz) { return this.svgWrap('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>', sz); },
+  mapIcon: function(sz) { return this.svgWrap('<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>', sz); },
+  arrowUp: function(sz) { return this.svgWrap('<polyline points="18 15 12 9 6 15"/><line x1="12" y1="9" x2="12" y2="20"/>', sz); },
+  crown: function(sz) { return this.svgWrap('<path d="M3 18h18l-2-11-5 5-2-7-2 7-5-5-2 11z"/>', sz); },
+  heart: function(sz) { return this.svgWrap('<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>', sz); },
+  echo: function(sz) { return this.svgWrap('<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="10"/>', sz); },
+  catFaceActive: function(sz) { return this.svgWrap('<polygon points="6,9 5,4 10,7"/><polygon points="18,9 19,4 14,7"/><circle cx="12" cy="13" r="6"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="12" r="1"/>', sz); },
+  parchmentSvg: function() { return this.mapIcon(22); },
+  animalArt: function(speciesIdx, sz) {
+    var s = sz || 24;
+    var r = 4 + (speciesIdx || 0);
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="' + r + '"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="12" r="1"/></svg>';
   }
 };
 
@@ -263,28 +123,16 @@ var READ_STATE = {
   },
   getSceneAttrs: function(st, selBiomeIdx) {
     var mood = SIM.getKaosMoodMeta(st);
-    var climates = Array.isArray(st && st.biomes)
-      ? st.biomes.map(function(b) { return b.climateStatus || "sereno"; }).join(",")
-      : "sereno,sereno,sereno,sereno,sereno";
+    var climates = Array.isArray(st && st.biomes) ? st.biomes.map(function(b) { return b.climateStatus || "sereno"; }).join(",") : "sereno,sereno,sereno,sereno,sereno";
     var war = st && st.activeWar ? (st.activeWar.atkIdx + "-" + st.activeWar.defIdx) : "none";
     var caprice = st && st.pendingCaprice ? String(st.pendingCaprice.biomeIdx || 0) : "none";
-    return {
-      mood: mood.id,
-      selectedBiome: String(SIM.clamp(selBiomeIdx || 0, 0, CONFIG.BIOMES.length - 1)),
-      climates: climates,
-      war: war,
-      caprice: caprice
-    };
+    return { mood: mood.id, selectedBiome: String(SIM.clamp(selBiomeIdx || 0, 0, CONFIG.BIOMES.length - 1)), climates: climates, war: war, caprice: caprice };
   }
 };
 
 var UI = {
   t: function(k) { var d = I18N[U.lang] || I18N.it; return d[k] !== undefined ? d[k] : k; },
-  esc: function(str) {
-    return String(str == null ? "" : str).replace(/[&<>"']/g, function(c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  },
+  esc: function(str) { return String(str == null ? "" : str).replace(/[&<>"']/g, function(c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); },
   toast: function(msg) {
     var el = document.getElementById("toast");
     if (!el) return;
@@ -320,7 +168,7 @@ var UI = {
   },
   roleTag: function(ind, bState) {
     if (!ind) return "";
-    if (ind.isChampion) return " " + this.t("championTag");
+    if (ind.isChampion) return " ★ " + this.t("championTag");
     if (ind.id === bState.dissidentId || ind.specialRole === "dissident") return " · " + this.t("dissidentTag");
     if (ind.id === bState.prophetId || ind.specialRole === "prophet") return " · " + this.t("prophetTag");
     return "";
@@ -331,12 +179,7 @@ var SAVE = {
   write: function() {
     try {
       if (!S) return;
-      localStorage.setItem(CONFIG.SAVE_KEY, JSON.stringify({
-        schemaVersion: CONFIG.SCHEMA_VERSION,
-        savedAtMs: Date.now(),
-        S: S,
-        prefs: { lang: U.lang, biomeIdx: U.selectedBiomeIdx }
-      }));
+      localStorage.setItem(CONFIG.SAVE_KEY, JSON.stringify({ schemaVersion: CONFIG.SCHEMA_VERSION, savedAtMs: Date.now(), S: S, prefs: { lang: U.lang, biomeIdx: U.selectedBiomeIdx } }));
     } catch (e) {}
   },
   read: function() {
@@ -373,13 +216,12 @@ var RENDER = {
     var deg = -72 + norm * 144;
     el.style.transform = "rotate(" + deg.toFixed(1) + "deg)";
   },
-  fillPill: function(elId, kind, label, val0to100, displayVal) {
+  fillPill: function(elId, label, val0to100, displayVal) {
     var el = document.getElementById(elId);
     if (!el) return;
     var pct = SIM.clamp(Math.round(val0to100 || 0), 0, 100);
     el.style.setProperty("--fill", pct + "%");
-    el.setAttribute("aria-label", label + ": " + (displayVal !== undefined ? displayVal : pct));
-    el.innerHTML = ICONS.resource(kind, 15) + '<span>' + UI.esc(label + ": " + (displayVal !== undefined ? displayVal : pct)) + '</span>';
+    el.textContent = label + ": " + (displayVal !== undefined ? displayVal : pct);
   },
   syncScene: function() {
     if (!S) return;
@@ -400,27 +242,19 @@ var RENDER = {
       var eraTxt = U.lang === "en" ? era.enN : era.itN;
       eraEl.textContent = eraTxt + " · " + UI.t("yearShort") + " " + SIM.getYears(S);
     }
-
-    var gk = document.getElementById("lbl-gauge-kaos");
-    if (gk) gk.textContent = UI.t("gaugeKaos");
-    var gs = document.getElementById("lbl-gauge-serenity");
-    if (gs) gs.textContent = UI.t("gaugeSerenity");
-    var gf = document.getElementById("lbl-gauge-freedom");
-    if (gf) gf.textContent = UI.t("gaugeFreedom");
-    var gm = document.getElementById("lbl-gauge-memory");
-    if (gm) gm.textContent = UI.t("gaugeMemory");
-
+    var gk = document.getElementById("lbl-gauge-kaos"); if (gk) gk.textContent = UI.t("gaugeKaos");
+    var gs = document.getElementById("lbl-gauge-serenity"); if (gs) gs.textContent = UI.t("gaugeSerenity");
+    var gf = document.getElementById("lbl-gauge-freedom"); if (gf) gf.textContent = UI.t("gaugeFreedom");
+    var gm = document.getElementById("lbl-gauge-memory"); if (gm) gm.textContent = UI.t("gaugeMemory");
     this.setNeedle("needle-kaos", S.kaosSerenity);
     this.setNeedle("needle-serenity", S.worldSerenity);
     this.setNeedle("needle-freedom", S.worldFreedom);
     var trend = SIM.getProjectedFinaleTrend(S);
     this.setNeedle("needle-memory", trend.needleVal);
-
-    this.fillPill("pill-att", "attention", UI.t("attLabel"), S.attention, Math.round(S.attention || 0));
-    this.fillPill("pill-sap", "sap", UI.t("sapLabel"), SIM.clamp((S.sap || 0) / 5, 0, 100), Math.round(S.sap || 0));
-    this.fillPill("pill-echo", "echo", UI.t("echoLabel"), SIM.clamp((S.echo || 0) * 3, 0, 100), Math.round(S.echo || 0));
-    this.fillPill("pill-ash", "ash", UI.t("ashLabel"), SIM.clamp((S.ash || 0) * 4, 0, 100), Math.round(S.ash || 0));
-
+    this.fillPill("pill-att", UI.t("attLabel"), S.attention, Math.round(S.attention || 0));
+    this.fillPill("pill-sap", UI.t("sapLabel"), SIM.clamp((S.sap || 0) / 5, 0, 100), Math.round(S.sap || 0));
+    this.fillPill("pill-echo", UI.t("echoLabel"), SIM.clamp((S.echo || 0) * 3, 0, 100), Math.round(S.echo || 0));
+    this.fillPill("pill-ash", UI.t("ashLabel"), SIM.clamp((S.ash || 0) * 4, 0, 100), Math.round(S.ash || 0));
     var dtFill = document.getElementById("dice-timer-fill");
     if (dtFill && S.pendingDice) {
       var rMs = Math.max(0, (S.pendingDice.expiresAtMs || 0) - Date.now());
@@ -472,43 +306,44 @@ var RENDER = {
     var curYr = SIM.getYears(S);
     var bIdx = SIM.clamp(U.selectedBiomeIdx || 0, 0, CONFIG.BIOMES.length - 1);
 
-    var kaosHtml =
-      (U.bubbleMsg ? '<div class="speech-bubble">' + UI.esc(U.bubbleMsg) + '</div>' : '') +
-      '<div class="kaos-shelf">' +
-        '<div class="cat-track"><div class="cat-slot ' + catCls + '">' + ICONS.catFaceActive(26) + '</div></div>' +
-        '<div class="kaos-mood-box"><div class="kaos-mood-title">Kaos · ' + UI.esc(moodTitle) + '</div><div class="kaos-mood-sub">' + UI.esc(UI.t("eraGoalPrefix") + ": " + goalTxt + " · " + (goalDone ? UI.t("eraGoalReady") : UI.t("eraGoalPending"))) + '</div></div>' +
+    var kaosHtml = '<div class="kaos-card">' +
+      (U.bubbleMsg ? '<div class="bubble">' + UI.esc(U.bubbleMsg) + '</div>' : '') +
+      '<div class="kaos-head">' +
+        '<div class="kaos-avatar ' + catCls + '">' + ICONS.catFaceActive(24) + '</div>' +
+        '<div><div class="kaos-title">Kaos · ' + UI.esc(moodTitle) + '</div>' +
+        '<div class="kaos-sub">' + UI.esc(UI.t("eraGoalPrefix") + ": " + goalTxt + " · " + (goalDone ? UI.t("eraGoalReady") : UI.t("eraGoalPending"))) + '</div></div>' +
       '</div>' +
-      ((!S.postFinaleMode && goalDone) ? ('<button type="button" class="btn primary full" data-a="openNextEra">' + UI.esc(eraIdx < CONFIG.ERAS.length - 1 ? UI.t("openNextEraBtn") : UI.t("openFinaleBtn")) + '</button>') : '') +
-      '<div class="kaos-actions-row">' +
-        '<button type="button" class="kaos-act-btn" data-a="petKaos"' + (petCd > 0 ? ' disabled' : '') + '>' + ICONS.heart(18) + '<span>' + UI.esc(UI.t("petBtn")) + '</span></button>' +
-        '<button type="button" class="kaos-act-btn play" data-a="playKaos"' + (playCd > 0 ? ' disabled' : '') + '>' + ICONS.echo(18) + '<span>' + UI.esc(UI.t("playBtn")) + '</span></button>' +
-        '<button type="button" class="kaos-act-btn treat" data-a="useTool" data-tid="croccantino"' + ((S.attention || 0) < 14 ? ' disabled' : '') + '>' + ICONS.treat(18) + '<span>' + UI.esc(UI.t("treatBtn")) + '</span></button>' +
-      '</div>';
+      ((!S.postFinaleMode && goalDone) ? '<button class="btn btn-primary" style="width:100%;margin-bottom:8px" data-a="openNextEra">' + UI.esc(eraIdx < CONFIG.ERAS.length - 1 ? UI.t("openNextEraBtn") : UI.t("openFinaleBtn")) + '</button>' : '') +
+      '<div class="act-row">' +
+        '<button class="kaos-act-btn" data-a="petKaos"' + (petCd > 0 ? ' disabled' : '') + '>' + ICONS.heart(16) + '<span>' + UI.esc(UI.t("petBtn")) + '</span></button>' +
+        '<button class="kaos-act-btn" data-a="playKaos"' + (playCd > 0 ? ' disabled' : '') + '>' + ICONS.echo(16) + '<span>' + UI.esc(UI.t("playBtn")) + '</span></button>' +
+        '<button class="kaos-act-btn" data-a="useTool" data-tid="croccantino"' + ((S.attention || 0) < 14 ? ' disabled' : '') + '>' + ICONS.paw(16) + '<span>' + UI.esc(UI.t("treatBtn")) + '</span></button>' +
+      '</div></div>';
 
     var capriceHtml = "";
     if (S.pendingCaprice) {
       var cBiome = CONFIG.BIOMES[S.pendingCaprice.biomeIdx] || CONFIG.BIOMES[0];
       var cBiomeLbl = U.lang === "en" ? cBiome.enName : cBiome.itName;
-      capriceHtml = '<div class="biome-species-box"><span>' + ICONS.biome(S.pendingCaprice.biomeIdx, 16) + ' <strong>' + UI.esc(UI.t("capriceBannerTitle")) + '</strong> · ' + UI.esc(cBiomeLbl) + '</span>' +
-        '<div class="onboard-actions">' +
-          '<button type="button" class="btn" data-a="letCapriceRun">' + UI.esc(UI.t("letCapriceRunBtn")) + '</button>' +
-          '<button type="button" class="btn wood" data-a="useTool" data-tid="croccantino"' + ((S.attention || 0) < 14 ? ' disabled' : '') + '>' + ICONS.treat(16) + ' ' + UI.esc(UI.t("distractCapriceBtn")) + '</button>' +
-          '<button type="button" class="btn primary" data-a="useTool" data-tid="spruzzino"' + (((S.attention || 0) < 25 || (S.echo || 0) < 2 || (S.ash || 0) < 1) ? ' disabled' : '') + '>' + ICONS.tool("spruzzino", 16) + ' ' + UI.esc(UI.t("sprayCapriceBtn")) + '</button>' +
+      var canTreat = (S.attention || 0) >= 14;
+      var canSpray = (S.attention || 0) >= 25 && (S.echo || 0) >= 2 && (S.ash || 0) >= 1;
+      capriceHtml = '<div class="caprice-banner">' +
+        '<div style="font-weight:800;margin-bottom:6px">' + UI.esc(UI.t("capriceBannerTitle")) + ' · ' + UI.esc(cBiomeLbl) + '</div>' +
+        '<div class="act-row">' +
+          '<button class="btn" data-a="letCapriceRun">' + UI.esc(UI.t("letCapriceRunBtn")) + '</button>' +
+          '<button class="btn" data-a="useTool" data-tid="croccantino"' + (!canTreat ? ' disabled' : '') + '>' + UI.esc(UI.t("distractCapriceBtn")) + '</button>' +
+          '<button class="btn" data-a="useTool" data-tid="spruzzino"' + (!canSpray ? ' disabled' : '') + '>' + UI.esc(UI.t("sprayCapriceBtn")) + '</button>' +
         '</div></div>';
     }
 
-    var picker = '<div class="biome-picker">';
+    var picker = '<div class="biome-strip">';
     for (var p = 0; p < CONFIG.BIOMES.length; p++) {
       var lbl = U.lang === "en" ? CONFIG.BIOMES[p].enName : CONFIG.BIOMES[p].itName;
-      var cSt = S.biomes[p] ? S.biomes[p].climateStatus : "sereno";
-      var cTxt = UI.climateText(cSt);
-      picker += '<button type="button" class="biome-chip' + (p === bIdx ? ' active' : '') + '" data-a="selectBiome" data-bidx="' + p + '">' +
-        ICONS.biome(p, 15) + ' <span>' + UI.esc(lbl) + '</span> ' + ICONS.weather(cSt, 14) +
-        '<span class="sr-only" aria-label="' + UI.esc(cTxt) + '"></span></button>';
+      var cTxt = UI.climateText(S.biomes[p] ? S.biomes[p].climateStatus : "sereno");
+      picker += '<button class="biome-chip' + (p === bIdx ? ' active' : '') + '" data-a="selectBiome" data-bidx="' + p + '">' + UI.esc(lbl) + ' · ' + UI.esc(cTxt) + '</button>';
     }
     picker += '</div>';
 
-    var toolsHtml = '<div class="tools-strip">';
+    var toolsHtml = '<div class="tools-grid">';
     for (var t = 0; t < CONFIG.DOMESTIC_TOOLS.length; t++) {
       var tl = CONFIG.DOMESTIC_TOOLS[t];
       if (tl.id === "croccantino") continue;
@@ -516,15 +351,11 @@ var RENDER = {
       if (tl.id === "spruzzino" && eraIdx < 2) continue;
       var canUse = (S.attention || 0) >= tl.attCost && (S.echo || 0) >= tl.ecoCost && (S.ash || 0) >= tl.ashCost;
       var tName = U.lang === "en" ? tl.enN : tl.itN;
-      var tDesc = U.lang === "en" ? tl.enD : tl.itD;
       var costs = [UI.t("attLabel").slice(0, 3) + " " + tl.attCost];
       if (tl.ecoCost > 0) costs.push(UI.t("echoLabel").slice(0, 3) + " " + tl.ecoCost);
       if (tl.ashCost > 0) costs.push(UI.t("ashLabel").slice(0, 3) + " " + tl.ashCost);
-      toolsHtml += '<button type="button" class="tool-btn" title="' + UI.esc(tDesc) + '" aria-label="' + UI.esc(tName + ": " + tDesc) + '" data-a="useTool" data-tid="' + tl.id + '"' + (canUse ? '' : ' disabled') + '>' +
-        ICONS.tool(tl.id, 18) +
-        '<span>' + UI.esc(tName) + '</span>' +
-        '<span class="tool-meta">' + UI.esc(costs.join(" · ")) + '</span>' +
-        '</button>';
+      toolsHtml += '<button class="tool-btn" data-a="useTool" data-tid="' + tl.id + '"' + (!canUse ? ' disabled' : '') + '>' +
+        '<span>' + UI.esc(tName) + '</span><span class="tool-cost">' + UI.esc(costs.join(" · ")) + '</span></button>';
     }
     toolsHtml += '</div>';
 
@@ -535,32 +366,31 @@ var RENDER = {
       var nameWA = U.lang === "en" ? wA.enName : wA.itName;
       var nameWD = U.lang === "en" ? wD.enName : wD.itName;
       var pCost = CONFIG.RULES.peaceCostSap || 85;
-      warHtml = '<div class="stat-row"><span>' + ICONS.war(16) + ' <strong>' + UI.esc(nameWA) + ' vs ' + UI.esc(nameWD) + '</strong></span>' +
-        '<button type="button" class="btn wood" data-a="buyPeace"' + ((S.sap || 0) < pCost ? ' disabled' : '') + '>' + ICONS.truce(16) + ' ' + UI.esc(UI.t("peaceBtn")) + ' (' + pCost + ' ' + UI.esc(UI.t("sapLabel")) + ')</button></div>';
+      warHtml = '<div class="war-banner" style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+        '<strong>' + UI.esc(nameWA) + ' vs ' + UI.esc(nameWD) + '</strong>' +
+        '<button class="btn btn-danger" data-a="buyPeace"' + ((S.sap || 0) < pCost ? ' disabled' : '') + '>' + UI.esc(UI.t("peaceBtn")) + ' (' + pCost + ' ' + UI.esc(UI.t("sapLabel")) + ')</button></div>';
     }
 
     var hasPending = !!(S.pendingDice && Array.isArray(S.pendingDice.dice));
     var rolled = Array.isArray(S.lastRoll) ? S.lastRoll : [];
     function dieCell(idx) {
       var d = rolled[idx];
-      if (!d) return '<div class="magic-die"><span>D' + (idx + 1) + '</span></div>';
+      if (!d) return '<div class="die-cell">D' + (idx + 1) + '</div>';
       var bDef = CONFIG.BIOMES[d.biomeIdx] || CONFIG.BIOMES[0];
       var spDef = bDef.species[d.spIdx] || bDef.species[0];
       var spName = U.lang === "en" ? spDef.en : spDef.it;
       var bName = U.lang === "en" ? bDef.enName : bDef.itName;
       var hex = BIOME_BORDER_HEX[d.biomeIdx] || "#22c55e";
-      var holdTag = d.held ? (' ' + UI.t("holdBadge")) : '';
-      var pinHtml = d.held ? ICONS.dice("pin", 13) : '';
-      var inner = ICONS.animalArt(d.spIdx, 26, d.biomeIdx) +
-        '<span class="magic-die-name">' + UI.esc(spName) + pinHtml + UI.esc(holdTag) + '</span>' +
-        '<span class="magic-die-biome">' + ICONS.biome(d.biomeIdx, 12) + ' ' + UI.esc(bName) + '</span>';
+      var holdTag = d.held ? (' · ' + UI.t("holdBadge")) : '';
+      var inner = ICONS.animalArt(d.spIdx, 22) + '<div class="die-sp">' + UI.esc(spName) + holdTag + '</div><div class="die-bm">' + UI.esc(bName) + '</div>';
       if (hasPending) {
-        return '<button type="button" class="magic-die lit pending-die" style="border-color:' + hex + '" data-a="toggleHoldDie" data-idx="' + idx + '">' + inner + '</button>';
+        return '<button class="die-btn' + (d.held ? ' held' : '') + '" style="border-color:' + hex + '" data-a="toggleHoldDie" data-idx="' + idx + '">' + inner + '</button>';
       }
-      return '<div class="magic-die lit" style="border-color:' + hex + '">' + inner + '</div>';
+      return '<div class="die-cell" style="border-color:' + hex + '">' + inner + '</div>';
     }
-    var mapBtn = '<button type="button" class="parchment-btn" data-a="goTab" data-tab="mappa"><div class="parchment-svg-wrap">' + ICONS.parchmentSvg() + '<span class="parchment-label">' + UI.esc(UI.t("navMap")) + '</span></div></button>';
-    var diceHtml = '<div class="magic-grid">' + dieCell(0) + dieCell(1) + dieCell(2) + dieCell(3) + mapBtn + dieCell(4) + '</div>';
+
+    var mapBtn = '<button class="die-btn" data-tab="mappa">' + ICONS.parchmentSvg() + '<span class="die-sp">' + UI.esc(UI.t("navMap")) + '</span></button>';
+    var diceHtml = '<div class="panel-box"><div class="dice-grid">' + dieCell(0) + dieCell(1) + dieCell(2) + dieCell(3) + mapBtn + dieCell(4) + '</div>';
     if (hasPending) {
       var rerollCost = SIM.getRerollCost(S, S.pendingDice);
       var canReroll = SIM.canRerollPendingDice(S);
@@ -568,34 +398,32 @@ var RENDER = {
       var remMs = Math.max(0, (S.pendingDice.expiresAtMs || 0) - Date.now());
       var totalMs = Math.max(1000, (CONFIG.RULES.diceChoiceSec || 8) * 1000);
       var ratio = SIM.clamp(remMs / totalMs, 0, 1);
-      diceHtml += '<div class="biome-species-box">' +
-        '<div class="dice-timer-bar" aria-hidden="true"><div class="dice-timer-fill" id="dice-timer-fill" style="transform:scaleX(' + ratio.toFixed(3) + ')"></div></div>' +
-        '<span class="sub-label">' + UI.esc(UI.t("tapDieHint")) + '</span>' +
-        '<div class="onboard-actions">' +
-          '<button type="button" class="btn" data-a="rerollDice"' + (canReroll ? '' : ' disabled') + '>' + ICONS.dice("reroll", 16) + ' ' + UI.esc(UI.t("rerollDiceBtn")) + ' (' + rerollCost + ')</button>' +
-          '<button type="button" class="btn" data-a="summonSelectedBiome"' + (canSummon ? '' : ' disabled') + '>' + ICONS.dice("summon", 16) + ' ' + UI.esc(UI.t("summonSelectedBiomeBtn")) + ' (' + (CONFIG.RULES.summonSelectedBiomeAttCost || 6) + ')</button>' +
+      diceHtml += '<div class="dice-bar">' +
+        '<div class="dice-timer"><div id="dice-timer-fill" class="dice-timer-fill" style="transform:scaleX(' + ratio.toFixed(3) + ')"></div></div>' +
+        '<div style="font-size:11px;color:var(--text-secondary)">' + UI.esc(UI.t("tapDieHint")) + '</div>' +
+        '<div class="dice-actions">' +
+          '<button class="btn" data-a="rerollDice"' + (!canReroll ? ' disabled' : '') + '>' + UI.esc(UI.t("rerollDiceBtn")) + ' (' + rerollCost + ')</button>' +
+          '<button class="btn" data-a="summonSelectedBiome"' + (!canSummon ? ' disabled' : '') + '>' + UI.esc(UI.t("summonSelectedBiomeBtn")) + ' (' + (CONFIG.RULES.summonSelectedBiomeAttCost || 6) + ')</button>' +
         '</div>' +
-        '<button type="button" class="btn wood full" data-a="confirmDice">' + ICONS.dice("welcome", 16) + ' ' + UI.esc(UI.t("confirmBirths")) + '</button>' +
+        '<button class="btn btn-primary" data-a="confirmDice">' + UI.esc(UI.t("confirmBirths")) + '</button>' +
       '</div>';
     }
+    diceHtml += '</div>';
 
     var visNews = SIM.getVisibleJournalEntries(S, 6);
     var newsItems = visNews.map(function(j) {
       var head = U.lang === "en" ? j.en : j.it;
       var culp = U.lang === "en" ? (j.culpritEn || j.culpritIt) : j.culpritIt;
-      return '<article class="news-item tone-' + (j.tone || "ironic") + '">' +
-        '<div class="news-meta">' + UI.t("yearShort") + ' ' + j.yr + ' · ' + UI.t("culpritPrefix") + ': ' + UI.esc(culp) + '</div>' +
-        '<div class="news-head">' + UI.esc(head) + '</div>' +
-        '</article>';
+      return '<div class="news-item"><div class="news-meta">' + UI.t("yearShort") + ' ' + j.yr + ' · ' + UI.t("culpritPrefix") + ': ' + UI.esc(culp) + '</div><div class="news-head">' + UI.esc(head) + '</div></div>';
     }).join("");
-    var journalHtml = '<div class="journal-box"><div class="journal-hd"><span>' + UI.esc(UI.t("journalTitle")) + '</span></div>' + newsItems + '</div>';
-    var footerHtml = '<div class="world-banner-box"><div class="world-banner-main">' + UI.esc(eraTitle) + '</div><div class="world-banner-era">' + UI.t("yearShort") + ' ' + curYr + '</div></div>';
+    var journalHtml = '<div class="journal-box"><div style="font-weight:800;margin-bottom:4px">' + UI.esc(UI.t("journalTitle")) + '</div>' + newsItems + '</div>';
+    var footerHtml = '<div class="era-footer" style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary)"><span>' + UI.esc(eraTitle) + '</span><span>' + UI.t("yearShort") + ' ' + curYr + '</span></div>';
 
     var climSig = S.biomes.map(function(b) { return b.climateStatus || "sereno"; }).join(",");
     return [
       { id: "hb-kaos", key: [U.lang, mood.id, petCd > 0 ? 1 : 0, playCd > 0 ? 1 : 0, (S.attention || 0) >= 14 ? 1 : 0, goalDone ? 1 : 0, U.bubbleMsg].join("|"), html: kaosHtml },
       { id: "hb-caprice", key: [U.lang, S.pendingCaprice ? S.pendingCaprice.biomeIdx : -1, (S.attention || 0) >= 14 ? 1 : 0, ((S.attention || 0) >= 25 && (S.echo || 0) >= 2 && (S.ash || 0) >= 1) ? 1 : 0].join("|"), html: capriceHtml },
-      { id: "hb-biomes-tools", key: [U.lang, bIdx, climSig, eraIdx, (S.attention || 0) >= 16 ? 1 : 0, (S.echo || 0) >= 2 ? 1 : 0, (S.ash || 0) >= 2 ? 1 : 0, S.activeWar ? S.activeWar.atkIdx + "-" + S.activeWar.defIdx : "none", (S.sap || 0) >= 85 ? 1 : 0].join("|"), html: picker + toolsHtml + warHtml },
+      { id: "hb-biomes-tools", key: [U.lang, bIdx, climSig, eraIdx, (S.attention || 0) >= 16 ? 1 : 0, (S.echo || 0) >= 2 ? 1 : 0, (S.ash || 0) >= 2 ? 1 : 0, S.activeWar ? S.activeWar.atkIdx + "-" + S.activeWar.defIdx : "none", (S.sap || 0) >= 85 ? 1 : 0].join("|"), html: '<div class="panel-box">' + picker + toolsHtml + warHtml + '</div>' },
       { id: "hb-dice", key: [U.lang, hasPending ? 1 : 0, hasPending ? S.pendingDice.rerollsUsed : 0, bIdx, rolled.map(function(d) { return d.spIdx + ":" + d.biomeIdx + ":" + (d.held ? 1 : 0); }).join(",")].join("|"), html: diceHtml },
       { id: "hb-journal", key: [U.lang, visNews.length > 0 ? visNews[0].id : "none", S.journal.length].join("|"), html: journalHtml },
       { id: "hb-footer", key: [U.lang, era.id, curYr].join("|"), html: footerHtml }
@@ -606,19 +434,17 @@ var RENDER = {
     var bDef = CONFIG.BIOMES[bIdx];
     var bState = S.biomes[bIdx];
     var eraIdx = S.eraIdx || 0;
-
-    var picker = '<div class="biome-picker">';
+    var picker = '<div class="biome-strip">';
     for (var p = 0; p < CONFIG.BIOMES.length; p++) {
       var lbl = U.lang === "en" ? CONFIG.BIOMES[p].enName : CONFIG.BIOMES[p].itName;
-      picker += '<button type="button" class="biome-chip' + (p === bIdx ? ' active' : '') + '" data-a="selectBiome" data-bidx="' + p + '">' + ICONS.biome(p, 15) + ' ' + UI.esc(lbl) + '</button>';
+      picker += '<button class="biome-chip' + (p === bIdx ? ' active' : '') + '" data-a="selectBiome" data-bidx="' + p + '">' + UI.esc(lbl) + '</button>';
     }
     picker += '</div>';
-
     var climStatus = bState.climateStatus || "sereno";
     var climLabel = UI.climateText(climStatus);
     var slots = bState.slots || CONFIG.RULES.baseBiomeSlots;
-    var dots = '<div class="slot-dots">';
-    for (var s = 0; s < slots; s++) dots += '<span class="slot-dot' + (s >= CONFIG.RULES.baseBiomeSlots ? ' annexed' : '') + '"></span>';
+    var dots = '<div class="slots-dots">';
+    for (var s = 0; s < slots; s++) dots += '<span class="slot-dot"></span>';
     dots += '</div>';
 
     var kingHtml = "";
@@ -628,29 +454,24 @@ var RENDER = {
       if (king && king.ind) {
         var vM = SIM.getVirtueMeta(king.ind.virtue);
         var xM = SIM.getViceMeta(king.ind.vice);
-        kingHtml = '<div class="kingdom-strip"><strong>' + ICONS.roleCrown(16) + ' ' + UI.esc(king.ind.name) + '</strong>' +
-          '<div class="sub-label">' + UI.esc(U.lang === "en" ? vM.enN : vM.itN) + ' · ' + UI.esc(U.lang === "en" ? xM.enN : xM.itN) + '</div></div>';
+        kingHtml = '<div class="panel-box"><div class="sec-hdr"><span>' + ICONS.crown(16) + ' ' + UI.esc(king.ind.name) + '</span><span>' + UI.esc(UI.t("monarchRole")) + '</span></div>' +
+          '<div style="font-size:12px;color:var(--text-secondary);margin-top:4px">' + UI.esc(U.lang === "en" ? vM.enN : vM.itN) + ' · ' + UI.esc(U.lang === "en" ? xM.enN : xM.itN) + '</div></div>';
       } else if (cands.length === 0) {
-        kingHtml = '<div class="kingdom-strip"><span class="sub-label">' + UI.esc(UI.t("noMonarch")) + '</span></div>';
+        kingHtml = '<div class="panel-box" style="font-size:12px;color:var(--text-secondary)">' + UI.esc(UI.t("noMonarch")) + '</div>';
       } else {
-        var cols = '<div class="cand-three-col">';
+        var cols = '<div class="cands-grid">';
         for (var c = 0; c < cands.length; c++) {
           var cd = cands[c];
           var cv = SIM.getVirtueMeta(cd.virtue);
           var cx = SIM.getViceMeta(cd.vice);
-          cols += '<button type="button" class="cand-slot-btn" data-a="electKing" data-id="' + UI.esc(cd.id) + '">' +
-            ICONS.animalArt(cd.k, 22, bIdx) +
-            '<strong>' + UI.esc(cd.name) + '</strong>' +
-            '<span>' + UI.esc(U.lang === "en" ? cv.enN : cv.itN) + '</span>' +
-            '<span>' + UI.esc(U.lang === "en" ? cx.enN : cx.itN) + '</span>' +
-            '</button>';
+          cols += '<button class="cand-card" data-a="electKing" data-id="' + UI.esc(cd.id) + '"><strong>' + UI.esc(cd.name) + '</strong><span>' + UI.esc(U.lang === "en" ? cv.enN : cv.itN) + '</span><span style="color:var(--text-secondary);font-size:10px">' + UI.esc(U.lang === "en" ? cx.enN : cx.itN) + '</span></button>';
         }
         cols += '</div>';
-        kingHtml = '<div class="kingdom-strip"><span class="sub-label">' + UI.esc(UI.t("noMonarch")) + '</span>' + cols + '</div>';
+        kingHtml = '<div class="panel-box"><div style="font-size:12px;font-weight:700">' + UI.esc(UI.t("noMonarch")) + '</div>' + cols + '</div>';
       }
     }
 
-    var chips = '<div class="animal-chip-grid">';
+    var chips = '<div class="chips-wrap">';
     var popSig = [];
     for (var k = 0; k < bState.species.length; k++) {
       var spDef = bDef.species[k];
@@ -659,21 +480,15 @@ var RENDER = {
         var ind = inds[i];
         popSig.push(ind.id + ":" + (ind.isKing ? 1 : 0) + ":" + (ind.isChampion ? 1 : 0) + ":" + (ind.specialRole || ""));
         var badge = UI.roleTag(ind, bState);
-        var roleIco = ind.isChampion ? ICONS.role("champion", 14) : (ind.isKing ? ICONS.role("monarch", 14) : (ind.specialRole ? ICONS.role(ind.specialRole, 14) : ""));
-        chips += '<button type="button" class="animal-chip-btn' + (ind.isChampion ? ' champion' : '') + '" data-a="inspectAnimal" data-bidx="' + bIdx + '" data-sp="' + k + '" data-id="' + UI.esc(ind.id) + '">' +
-          ICONS.animalArt(k, 18, bIdx) +
-          '<span>' + UI.esc(ind.name) + ' (' + UI.esc(U.lang === "en" ? spDef.en : spDef.it) + ')' + UI.esc(badge) + '</span>' +
-          roleIco +
-          '</button>';
+        chips += '<button class="ind-chip" data-a="inspectAnimal" data-bidx="' + bIdx + '" data-sp="' + k + '" data-id="' + UI.esc(ind.id) + '">' + UI.esc(ind.name) + ' (' + UI.esc(U.lang === "en" ? spDef.en : spDef.it) + ')' + UI.esc(badge) + '</button>';
       }
     }
     chips += '</div>';
-
     var bTitle = U.lang === "en" ? bDef.enName : bDef.itName;
-    var headHtml = picker + '<div class="card-hd"><h1 class="card-title">' + ICONS.biome(bIdx, 18) + ' ' + UI.esc(bTitle) + ' · ' + UI.esc(bDef.capital) + '</h1><span class="climate-pill climate-' + climStatus + '">' + ICONS.weather(climStatus, 15) + ' ' + UI.esc(climLabel) + '</span></div>' +
-      (eraIdx >= 3 ? ('<div class="stat-row"><span>' + UI.esc(UI.t("slotsLabel")) + '</span>' + dots + '</div>') : '');
-    var popHtml = '<div class="biome-species-box"><strong>' + UI.esc(UI.t("inhabitantsTitle")) + '</strong>' + chips + '<span class="sub-label">' + UI.esc(UI.t("freedomNote")) + '</span></div>';
-
+    var headHtml = '<div class="panel-box">' + picker +
+      '<div class="sec-hdr" style="margin-top:8px"><span>' + UI.esc(bTitle) + ' · ' + UI.esc(bDef.capital) + '</span><span style="font-size:12px;color:var(--clr-amber-hi)">' + UI.esc(climLabel) + '</span></div>' +
+      (eraIdx >= 3 ? ('<div style="margin-top:6px;font-size:11px;color:var(--text-secondary)">' + UI.esc(UI.t("slotsLabel")) + dots + '</div>') : '') + '</div>';
+    var popHtml = '<div class="panel-box"><div style="font-weight:800">' + UI.esc(UI.t("inhabitantsTitle")) + '</div>' + chips + '<div style="font-size:11px;color:var(--text-secondary)">' + UI.esc(UI.t("freedomNote")) + '</div></div>';
     return [
       { id: "bb-head", key: [U.lang, bIdx, climStatus, slots, eraIdx].join("|"), html: headHtml },
       { id: "bb-king", key: [U.lang, bIdx, eraIdx, cands.map(function(x) { return x.id; }).join(",")].join("|"), html: kingHtml },
@@ -687,35 +502,28 @@ var RENDER = {
       var bDef = CONFIG.BIOMES[b];
       var bSt = S.biomes[b];
       var slots = bSt.slots || CONFIG.RULES.baseBiomeSlots;
-      var climSt = bSt.climateStatus || "sereno";
-      mapSig.push(b + ":" + slots + ":" + climSt);
-      var dots = '<span class="slot-dots">';
-      for (var s = 0; s < slots; s++) dots += '<span class="slot-dot' + (s >= CONFIG.RULES.baseBiomeSlots ? ' annexed' : '') + '"></span>';
-      dots += '</span>';
-      var climTxt = UI.climateText(climSt);
-      rows += '<button type="button" class="btn full" style="justify-content:space-between;border-color:' + BIOME_BORDER_HEX[b] + '" data-a="openBiome" data-bidx="' + b + '">' +
-        '<span>' + ICONS.biome(b, 16) + ' <strong>' + UI.esc(U.lang === "en" ? bDef.enName : bDef.itName) + '</strong> · ' + ICONS.weather(climSt, 15) + ' ' + UI.esc(climTxt) + '</span>' +
-        dots +
-      '</button>';
+      mapSig.push(b + ":" + slots + ":" + (bSt.climateStatus || "sereno"));
+      var dots = '<div class="slots-dots">';
+      for (var s = 0; s < slots; s++) dots += '<span class="slot-dot"></span>';
+      dots += '</div>';
+      var climTxt = UI.climateText(bSt.climateStatus || "sereno");
+      rows += '<div class="map-row" data-a="openBiome" data-bidx="' + b + '" style="cursor:pointer"><div><strong>' + UI.esc(U.lang === "en" ? bDef.enName : bDef.itName) + '</strong> · ' + UI.esc(climTxt) + '</div>' + dots + '</div>';
     }
-    var pacts = (S.pacts && S.pacts.length > 0)
-      ? S.pacts.map(function(p) {
-          var a = CONFIG.BIOMES[p.a], b = CONFIG.BIOMES[p.b];
-          return '<div class="stat-row"><span>' + ICONS.biome(p.a, 14) + ' ' + UI.esc(U.lang === "en" ? a.enName : a.itName) + ' ' + ICONS.pact(p.kind, 16) + ' ' + ICONS.biome(p.b, 14) + ' ' + UI.esc(U.lang === "en" ? b.enName : b.itName) + '</span><strong>' + UI.esc(UI.pactText(p.kind)) + '</strong></div>';
-        }).join("")
-      : '<p class="sub-label">' + UI.esc(UI.t("noPacts")) + '</p>';
+    var pacts = (S.pacts && S.pacts.length > 0) ? S.pacts.map(function(p) {
+      var a = CONFIG.BIOMES[p.a], b = CONFIG.BIOMES[p.b];
+      return '<div class="pact-row"><span>' + UI.esc(U.lang === "en" ? a.enName : a.itName) + ' ⇄ ' + UI.esc(U.lang === "en" ? b.enName : b.itName) + '</span><strong>' + UI.esc(UI.pactText(p.kind)) + '</strong></div>';
+    }).join("") : '<div style="font-size:12px;color:var(--text-secondary);margin-top:4px">' + UI.esc(UI.t("noPacts")) + '</div>';
     var pactSig = (S.pacts || []).map(function(p) { return p.a + "-" + p.b + ":" + p.kind; }).join(",");
-
     return [
-      { id: "mb-title", key: U.lang, html: '<div class="card-hd"><h1 class="card-title">' + UI.esc(UI.t("mapTitle")) + '</h1></div>' },
-      { id: "mb-biomes", key: U.lang + "|" + mapSig.join(","), html: rows },
-      { id: "mb-pacts", key: U.lang + "|" + pactSig, html: '<div class="biome-species-box"><strong>' + UI.esc(UI.t("pactsTitle")) + '</strong>' + pacts + '</div>' }
+      { id: "mb-title", key: U.lang, html: '<div class="panel-box"><div class="sec-hdr"><span>' + UI.esc(UI.t("mapTitle")) + '</span></div></div>' },
+      { id: "mb-biomes", key: U.lang + "|" + mapSig.join(","), html: '<div class="panel-box">' + rows + '</div>' },
+      { id: "mb-pacts", key: U.lang + "|" + pactSig, html: '<div class="panel-box"><div style="font-weight:800">' + UI.esc(UI.t("pactsTitle")) + '</div>' + pacts + '</div>' }
     ];
   },
   sviluppoBlocks: function() {
     var hasReady = SIM.hasAnyAffordableUpgrade(S);
-    var readyBadge = hasReady ? ('<span class="climate-pill climate-sereno">' + UI.esc(UI.t("readyUpgradeBadge")) + '</span>') : '';
-    var upgHtml = '<div class="card-hd"><h1 class="card-title">' + UI.esc(UI.t("navUpgrade")) + '</h1>' + readyBadge + '</div>';
+    var readyBadge = hasReady ? '<span style="font-size:11px;color:var(--clr-amber-hi)">' + UI.esc(UI.t("readyUpgradeBadge")) + '</span>' : '';
+    var upgHtml = '<div class="panel-box"><div class="sec-hdr"><span>' + UI.esc(UI.t("navUpgrade")) + '</span>' + readyBadge + '</div>';
     var upgSig = [];
     var upgs = CONFIG.ERA.upgrades;
     for (var i = 0; i < upgs.length; i++) {
@@ -726,13 +534,12 @@ var RENDER = {
       var can = lvl < u.max && pool >= cost;
       upgSig.push(u.id + ":" + lvl + ":" + (can ? 1 : 0));
       var curLabel = u.currency === "ash" ? UI.t("ashLabel") : UI.t("echoLabel");
-      upgHtml += '<div class="biome-species-box"><div class="card-hd"><strong>' + UI.esc(U.lang === "en" ? u.enN : u.itN) + '</strong><span class="sub-label">Lv.' + lvl + '/' + u.max + '</span></div>' +
-        '<p class="sub-label">' + UI.esc(U.lang === "en" ? u.enD : u.itD) + '</p>' +
-        '<button type="button" class="btn ' + (u.currency === "ash" ? 'primary' : 'wood') + ' full" data-a="buyUpg" data-id="' + u.id + '"' + (can ? '' : ' disabled') + '>' +
-        ICONS.resource(u.currency, 16) + ' ' + UI.esc(curLabel) + ' · ' + cost + '</button></div>';
+      upgHtml += '<div class="upg-row"><div><strong>' + UI.esc(U.lang === "en" ? u.enN : u.itN) + '</strong> <span style="font-size:11px;color:var(--text-secondary)">Lv.' + lvl + '/' + u.max + '</span><div style="font-size:11px;color:var(--text-secondary)">' + UI.esc(U.lang === "en" ? u.enD : u.itD) + '</div></div>' +
+        '<button class="btn" data-a="buyUpg" data-id="' + u.id + '"' + (!can ? ' disabled' : '') + '>' + UI.esc(curLabel) + ' · ' + cost + '</button></div>';
     }
+    upgHtml += '</div>';
 
-    var ritHtml = '<div class="card-hd"><strong>' + UI.esc(UI.t("ritualsTitle")) + '</strong></div>';
+    var ritHtml = '<div class="panel-box"><div style="font-weight:800">' + UI.esc(UI.t("ritualsTitle")) + '</div>';
     var ritSig = [];
     var rituals = CONFIG.ERA.rituals || [];
     for (var r = 0; r < rituals.length; r++) {
@@ -741,12 +548,10 @@ var RENDER = {
       var rCan = rPool >= rd.cost;
       ritSig.push(rd.id + ":" + (rCan ? 1 : 0));
       var rCurLabel = rd.currency === "ash" ? UI.t("ashLabel") : UI.t("echoLabel");
-      ritHtml += '<div class="biome-species-box"><div class="card-hd"><strong>' + UI.esc(U.lang === "en" ? rd.enN : rd.itN) + '</strong></div>' +
-        '<p class="sub-label">' + UI.esc(U.lang === "en" ? rd.enD : rd.itD) + '</p>' +
-        '<button type="button" class="btn primary full" data-a="performRitual" data-id="' + rd.id + '"' + (rCan ? '' : ' disabled') + '>' +
-        ICONS.resource(rd.currency, 16) + ' ' + UI.esc(rCurLabel) + ' · ' + rd.cost + '</button></div>';
+      ritHtml += '<div class="upg-row"><div><strong>' + UI.esc(U.lang === "en" ? rd.enN : rd.itN) + '</strong><div style="font-size:11px;color:var(--text-secondary)">' + UI.esc(U.lang === "en" ? rd.enD : rd.itD) + '</div></div>' +
+        '<button class="btn" data-a="performRitual" data-id="' + rd.id + '"' + (!rCan ? ' disabled' : '') + '>' + UI.esc(rCurLabel) + ' · ' + rd.cost + '</button></div>';
     }
-
+    ritHtml += '</div>';
     return [
       { id: "sb-upgs", key: U.lang + "|" + upgSig.join(","), html: upgHtml },
       { id: "sb-rituals", key: U.lang + "|" + ritSig.join(","), html: ritHtml }
@@ -754,43 +559,33 @@ var RENDER = {
   },
   opzioniBlocks: function() {
     var p = S.purchases || {};
-    var finaleBox = S.completedCycleFinale
-      ? '<div class="biome-species-box"><strong>' + UI.esc(U.lang === "en" ? S.completedCycleFinale.enN : S.completedCycleFinale.itN) + '</strong><p class="sub-label">' + UI.esc(U.lang === "en" ? S.completedCycleFinale.enD : S.completedCycleFinale.itD) + '</p></div>'
-      : '';
-
+    var finaleBox = S.completedCycleFinale ? '<div class="upg-row" style="flex-direction:column;align-items:flex-start"><strong>' + UI.esc(U.lang === "en" ? S.completedCycleFinale.enN : S.completedCycleFinale.itN) + '</strong><span style="font-size:11px;color:var(--text-secondary)">' + UI.esc(U.lang === "en" ? S.completedCycleFinale.enD : S.completedCycleFinale.itD) + '</span></div>' : '';
     var memIds = Array.isArray(S.unlockedMemories) ? S.unlockedMemories : [];
-    var memHtml = '<div class="biome-species-box"><strong>' + UI.esc(UI.t("memoriesTitle")) + '</strong>';
+    var memHtml = '<div style="margin-top:8px"><strong>' + UI.esc(UI.t("memoriesTitle")) + '</strong>';
     if (memIds.length === 0) {
-      memHtml += '<span class="sub-label">' + UI.esc(UI.t("noMemoriesYet")) + '</span>';
+      memHtml += '<div style="font-size:11px;color:var(--text-secondary)">' + UI.esc(UI.t("noMemoriesYet")) + '</div>';
     } else {
       for (var m = 0; m < memIds.length; m++) {
         var fDef = CONFIG.FINALES.find(function(x) { return x.id === memIds[m]; });
-        if (fDef) {
-          memHtml += '<div class="stat-row"><span><strong>' + UI.esc(U.lang === "en" ? fDef.enN : fDef.itN) + '</strong></span><span class="sub-label">' + UI.esc(U.lang === "en" ? fDef.enMemory : fDef.itMemory) + '</span></div>';
-        }
+        if (fDef) memHtml += '<div class="upg-row" style="flex-direction:column;align-items:flex-start"><strong>' + UI.esc(U.lang === "en" ? fDef.enN : fDef.itN) + '</strong><span style="font-size:11px;color:var(--text-secondary)">' + UI.esc(U.lang === "en" ? fDef.enMemory : fDef.itMemory) + '</span></div>';
       }
     }
     memHtml += '</div>';
 
-    var shopHtml =
-      '<div class="card-hd"><h1 class="card-title">' + UI.esc(UI.t("monetizationTitle")) + '</h1><span class="sub-label">' + UI.esc(CONFIG.GAME_VERSION) + '</span></div>' +
-      finaleBox +
-      memHtml +
-      '<div class="biome-species-box"><p class="sub-label">' + UI.esc(UI.t("monetizationDesc")) + '</p>' +
-        '<div class="onboard-actions">' +
-          '<button type="button" class="btn' + (p.speedX2 ? ' wood' : ' primary') + '" data-a="buySpeed" data-pack="x2"' + (p.speedX2 ? ' disabled' : '') + '>' + UI.esc(p.speedX2 ? (UI.t("buyX2") + " · " + UI.t("activeTag")) : UI.t("buyX2")) + '</button>' +
-          '<button type="button" class="btn' + (p.speedX5 ? ' wood' : ' primary') + '" data-a="buySpeed" data-pack="x5"' + (p.speedX5 ? ' disabled' : '') + '>' + UI.esc(p.speedX5 ? (UI.t("buyX5") + " · " + UI.t("activeTag")) : UI.t("buyX5")) + '</button>' +
-        '</div>' +
-        '<button type="button" class="btn primary full" data-a="buyChampion">' + ICONS.role("champion", 16) + ' ' + UI.esc(UI.t("buyChampion")) + '</button>' +
+    var shopHtml = '<div class="panel-box">' +
+      '<div class="sec-hdr"><span>' + UI.esc(UI.t("monetizationTitle")) + '</span><span style="font-size:10px;color:var(--text-secondary)">' + UI.esc(CONFIG.GAME_VERSION) + '</span></div>' +
+      finaleBox + memHtml +
+      '<p style="font-size:12px;color:var(--text-secondary);margin:8px 0">' + UI.esc(UI.t("monetizationDesc")) + '</p>' +
+      '<div class="dice-actions">' +
+        '<button class="btn" data-a="buySpeed" data-pack="x2">' + UI.esc(p.speedX2 ? (UI.t("buyX2") + " · " + UI.t("activeTag")) : UI.t("buyX2")) + '</button>' +
+        '<button class="btn" data-a="buySpeed" data-pack="x5">' + UI.esc(p.speedX5 ? (UI.t("buyX5") + " · " + UI.t("activeTag")) : UI.t("buyX5")) + '</button>' +
       '</div>' +
-      '<div class="onboard-actions">' +
-        '<button type="button" class="btn" data-a="toggleLang">' + UI.esc(UI.t("languageLabel")) + ': ' + U.lang.toUpperCase() + '</button>' +
-        '<button type="button" class="btn wood" data-a="newCycle">' + ICONS.crown(16) + ' ' + UI.esc(UI.t("newCycleBtn")) + '</button>' +
-      '</div>';
-
-    return [
-      { id: "ob-main", key: [U.lang, S.completedCycleFinale ? S.completedCycleFinale.id : "", memIds.join(","), p.speedX2 ? 1 : 0, p.speedX5 ? 1 : 0].join("|"), html: shopHtml }
-    ];
+      '<button class="btn" style="width:100%;margin-top:6px" data-a="buyChampion">' + UI.esc(UI.t("buyChampion")) + '</button>' +
+      '<div class="dice-actions" style="margin-top:8px">' +
+        '<button class="btn" data-a="toggleLang">' + UI.esc(UI.t("languageLabel")) + ': ' + U.lang.toUpperCase() + '</button>' +
+        '<button class="btn btn-primary" data-a="newCycle">' + UI.esc(UI.t("newCycleBtn")) + '</button>' +
+      '</div></div>';
+    return [{ id: "ob-main", key: [U.lang, S.completedCycleFinale ? S.completedCycleFinale.id : "", memIds.join(","), p.speedX2 ? 1 : 0, p.speedX5 ? 1 : 0].join("|"), html: shopHtml }];
   },
   getModalStateKey: function() {
     if (S.pendingAbsence) return "abs_" + S.pendingAbsence.resolvedIds.join(",");
@@ -804,23 +599,20 @@ var RENDER = {
       var ab = S.pendingAbsence;
       var cards = ab.problems.map(function(pr) {
         var done = ab.resolvedIds.indexOf(pr.id) !== -1;
-        return '<div class="biome-species-box"><strong>' + UI.esc(U.lang === "en" ? pr.enT : pr.itT) + '</strong>' +
-          '<p class="sub-label">' + UI.esc(U.lang === "en" ? pr.enD : pr.itD) + '</p>' +
-          '<button type="button" class="btn ' + (done ? 'wood' : 'primary') + ' full" data-a="resolveAbsence" data-pid="' + pr.id + '"' + (done ? ' disabled' : '') + '>' + UI.esc(done ? UI.t("mendedBtn") : UI.t("mendBtn")) + '</button></div>';
+        return '<div class="upg-row"><div><strong>' + UI.esc(U.lang === "en" ? pr.enT : pr.itT) + '</strong><div style="font-size:11px;color:var(--text-secondary)">' + UI.esc(U.lang === "en" ? pr.enD : pr.itD) + '</div></div>' +
+          '<button class="btn" data-a="resolveAbsence" data-pid="' + pr.id + '"' + (done ? ' disabled' : '') + '>' + UI.esc(done ? UI.t("mendedBtn") : UI.t("mendBtn")) + '</button></div>';
       }).join("");
-      return '<div class="modal-backdrop" data-backdrop="1"><div class="modal-card" role="dialog" aria-modal="true"><h2 class="card-title">' + UI.esc(UI.t("absenceTitle")) + '</h2><p class="sub-label">' + UI.esc(UI.t("absenceHint")) + '</p>' + cards + '<button type="button" class="btn full" data-a="closeAbsence">' + UI.esc(UI.t("closeBtn")) + '</button></div></div>';
+      return '<div class="modal-backdrop"><div class="modal-card"><div style="font-weight:800">' + UI.esc(UI.t("absenceTitle")) + '</div><div style="font-size:12px;color:var(--text-secondary)">' + UI.esc(UI.t("absenceHint")) + '</div>' + cards + '<button class="btn" data-a="closeAbsence">' + UI.esc(UI.t("closeBtn")) + '</button></div></div>';
     }
     if (S.pendingEraFinaleModal && S.completedCycleFinale) {
       var f = S.completedCycleFinale;
-      return '<div class="modal-backdrop" data-backdrop="1"><div class="modal-card" role="dialog" aria-modal="true"><h2 class="card-title">' + UI.esc(U.lang === "en" ? f.enN : f.itN) + '</h2><p class="sub-label">' + UI.esc(U.lang === "en" ? f.enD : f.itD) + '</p><p class="sub-label"><strong>' + UI.esc(U.lang === "en" ? f.enMemory : f.itMemory) + '</strong></p><button type="button" class="btn wood full" data-a="closeFinaleModal">' + UI.esc(UI.t("continuePostFinale")) + '</button><button type="button" class="btn primary full" data-a="newCycle">' + UI.esc(UI.t("newCycleBtn")) + '</button></div></div>';
+      return '<div class="modal-backdrop"><div class="modal-card"><div style="font-weight:800">' + UI.esc(U.lang === "en" ? f.enN : f.itN) + '</div><div style="font-size:12px">' + UI.esc(U.lang === "en" ? f.enD : f.itD) + '</div><strong>' + UI.esc(U.lang === "en" ? f.enMemory : f.itMemory) + '</strong><button class="btn" data-a="closeFinaleModal">' + UI.esc(UI.t("continuePostFinale")) + '</button><button class="btn btn-primary" data-a="newCycle">' + UI.esc(UI.t("newCycleBtn")) + '</button></div></div>';
     }
     if (Array.isArray(S.pendingEraPactChoices) && S.pendingEraPactChoices.length > 0) {
       var pCards = S.pendingEraPactChoices.map(function(pc) {
-        return '<div class="biome-species-box"><strong>' + ICONS.pact("pact_truce", 16) + ' ' + UI.esc(U.lang === "en" ? pc.enN : pc.itN) + '</strong>' +
-          '<p class="sub-label">' + UI.esc(U.lang === "en" ? pc.enD : pc.itD) + '</p>' +
-          '<button type="button" class="btn primary full" data-a="chooseEraPact" data-pid="' + pc.id + '">' + UI.esc(UI.t("eraPactTitle")) + '</button></div>';
+        return '<div class="upg-row"><div><strong>' + UI.esc(U.lang === "en" ? pc.enN : pc.itN) + '</strong><div style="font-size:11px;color:var(--text-secondary)">' + UI.esc(U.lang === "en" ? pc.enD : pc.itD) + '</div></div><button class="btn btn-primary" data-a="chooseEraPact" data-pid="' + pc.id + '">' + UI.esc(UI.t("eraPactTitle")) + '</button></div>';
       }).join("");
-      return '<div class="modal-backdrop" data-backdrop="1"><div class="modal-card" role="dialog" aria-modal="true"><h2 class="card-title">' + UI.esc(UI.t("eraPactTitle")) + '</h2><p class="sub-label">' + UI.esc(UI.t("eraPactHint")) + '</p>' + pCards + '</div></div>';
+      return '<div class="modal-backdrop"><div class="modal-card"><div style="font-weight:800">' + UI.esc(UI.t("eraPactTitle")) + '</div><div style="font-size:12px;color:var(--text-secondary)">' + UI.esc(UI.t("eraPactHint")) + '</div>' + pCards + '</div></div>';
     }
     if (U.inspectedAnimal) {
       var ia = U.inspectedAnimal;
@@ -829,33 +621,17 @@ var RENDER = {
       var bInspIdx = SIM.clamp(U.inspectedBiomeIdx || 0, 0, CONFIG.BIOMES.length - 1);
       var bInsp = (S.biomes && S.biomes[bInspIdx]) || {};
       var bDefInsp = CONFIG.BIOMES[bInspIdx] || CONFIG.BIOMES[0];
-      var spIdxInsp = 0;
-      for (var sk = 0; sk < (bInsp.species || []).length; sk++) {
-        if ((bInsp.species[sk].individuals || []).some(function(x) { return x.id === ia.id; })) { spIdxInsp = sk; break; }
-      }
-      var roleTxt = ia.isChampion
-        ? UI.t("championTag")
-        : (ia.isKing
-          ? UI.t("monarchRole")
-          : (ia.id === bInsp.dissidentId || ia.specialRole === "dissident"
-            ? UI.t("dissidentTag")
-            : (ia.id === bInsp.prophetId || ia.specialRole === "prophet" ? UI.t("prophetTag") : UI.t("inhabitantRole"))));
-      var vigPct = SIM.clamp(Math.round(((ia.hp || 10) / Math.max(1, ia.maxHp || 10)) * 100), 10, 100);
-      var vigDeg = (-72 + (vigPct / 100) * 144).toFixed(1);
-      var story = (Array.isArray(ia.history) && ia.history.length > 0)
-        ? (U.lang === "en" ? ia.history[0].en : ia.history[0].it)
-        : (ia.kills > 0 ? UI.t("storyFighter") : UI.t("storyObserver"));
-
-      return '<div class="modal-backdrop" data-backdrop="1"><div class="modal-card" role="dialog" aria-modal="true">' +
-        '<div class="card-hd"><h2 class="card-title">' + ICONS.animalArt(spIdxInsp, 28, bInspIdx) + ' ' + UI.esc(ia.name) + '</h2><span class="climate-pill climate-sereno">' + UI.esc(roleTxt) + '</span></div>' +
-        '<div class="gauge-pill"><div class="gauge-track"><div class="gauge-needle" style="transform:rotate(' + vigDeg + 'deg)"></div><div class="gauge-hub"></div></div><span class="gauge-cap">' + UI.esc(UI.t("vitalityGauge")) + '</span></div>' +
-        '<div class="stat-row"><span>' + UI.esc(UI.t("originLabel")) + '</span><strong>' + ICONS.biome(bInspIdx, 15) + ' ' + UI.esc(U.lang === "en" ? bDefInsp.enName : bDefInsp.itName) + '</strong></div>' +
-        '<div class="stat-row"><span>' + UI.esc(UI.t("stageLabel")) + '</span><strong>' + UI.esc(UI.stageText(ia.stage)) + '</strong></div>' +
-        '<div class="stat-row"><span>' + UI.esc(UI.t("virtueLabel")) + '</span><strong>' + UI.esc(U.lang === "en" ? vMeta.enN : vMeta.itN) + '</strong></div>' +
-        '<div class="stat-row"><span>' + UI.esc(UI.t("viceLabel")) + '</span><strong>' + UI.esc(U.lang === "en" ? xMeta.enN : xMeta.itN) + '</strong></div>' +
-        '<p class="sub-label">' + UI.esc(UI.quirkText(ia)) + '</p>' +
-        '<div class="speech-bubble">' + UI.esc(story) + '</div>' +
-        '<button type="button" class="btn full" data-a="closeInspect">' + UI.esc(UI.t("closeBtn")) + '</button>' +
+      var roleTxt = ia.isChampion ? UI.t("championTag") : (ia.isKing ? UI.t("monarchRole") : (ia.id === bInsp.dissidentId || ia.specialRole === "dissident" ? UI.t("dissidentTag") : (ia.id === bInsp.prophetId || ia.specialRole === "prophet" ? UI.t("prophetTag") : UI.t("inhabitantRole"))));
+      var story = (Array.isArray(ia.history) && ia.history.length > 0) ? (U.lang === "en" ? ia.history[0].en : ia.history[0].it) : (ia.kills > 0 ? UI.t("storyFighter") : UI.t("storyObserver"));
+      return '<div class="modal-backdrop" data-backdrop="1"><div class="modal-card">' +
+        '<div class="sec-hdr"><span>' + UI.esc(ia.name) + '</span><span style="font-size:12px;color:var(--clr-amber-hi)">' + UI.esc(roleTxt) + '</span></div>' +
+        '<div class="kv-row"><span>' + UI.esc(UI.t("originLabel")) + '</span><strong>' + UI.esc(U.lang === "en" ? bDefInsp.enName : bDefInsp.itName) + '</strong></div>' +
+        '<div class="kv-row"><span>' + UI.esc(UI.t("stageLabel")) + '</span><strong>' + UI.esc(UI.stageText(ia.stage)) + '</strong></div>' +
+        '<div class="kv-row"><span>' + UI.esc(UI.t("virtueLabel")) + '</span><strong>' + UI.esc(U.lang === "en" ? vMeta.enN : vMeta.itN) + '</strong></div>' +
+        '<div class="kv-row"><span>' + UI.esc(UI.t("viceLabel")) + '</span><strong>' + UI.esc(U.lang === "en" ? xMeta.enN : xMeta.itN) + '</strong></div>' +
+        '<div style="font-size:12px;color:var(--text-secondary)">' + UI.esc(UI.quirkText(ia)) + '</div>' +
+        '<div style="font-size:12px">' + UI.esc(story) + '</div>' +
+        '<button class="btn" data-a="closeInspect">' + UI.esc(UI.t("closeBtn")) + '</button>' +
       '</div></div>';
     }
     return "";
@@ -865,11 +641,11 @@ var RENDER = {
     var isAutoTick = !!(opts && opts.autoTick);
     var prevScroll = window.scrollY || 0;
     var tabs = [
-      { id: "tab-kaos", ico: ICONS.paw(20), v: "kaos", lbl: UI.t("navHome") },
-      { id: "tab-bioma", ico: ICONS.biomesIcon(20), v: "bioma", lbl: UI.t("navBiomes") },
-      { id: "tab-mappa", ico: ICONS.mapIcon(20), v: "mappa", lbl: UI.t("navMap") },
-      { id: "tab-sviluppo", ico: ICONS.arrowUp(20), v: "sviluppo", lbl: UI.t("navUpgrade") },
-      { id: "tab-opzioni", ico: ICONS.crown(20), v: "opzioni", lbl: UI.t("navOptions") }
+      { id: "tab-kaos", ico: ICONS.paw(18), v: "kaos", lbl: UI.t("navHome") },
+      { id: "tab-bioma", ico: ICONS.biomesIcon(18), v: "bioma", lbl: UI.t("navBiomes") },
+      { id: "tab-mappa", ico: ICONS.mapIcon(18), v: "mappa", lbl: UI.t("navMap") },
+      { id: "tab-sviluppo", ico: ICONS.arrowUp(18), v: "sviluppo", lbl: UI.t("navUpgrade") },
+      { id: "tab-opzioni", ico: ICONS.crown(18), v: "opzioni", lbl: UI.t("navOptions") }
     ];
     for (var i = 0; i < tabs.length; i++) {
       var el = document.getElementById(tabs[i].id);
@@ -922,59 +698,38 @@ var RENDER = {
       U.lastModalKey = nextModalKey;
     }
     this.lightTick();
-    var actChip = document.querySelector(".biome-chip.active");
-    if (actChip && actChip.scrollIntoView && !isAutoTick) {
-      actChip.scrollIntoView({ inline: "nearest", block: "nearest" });
-    }
     if (isAutoTick && prevScroll > 0) window.scrollTo(0, prevScroll);
   }
 };
 
 function handleAction(act, el) {
-  if (act === "goTab") {
-    U.tab = el.getAttribute("data-tab") || "kaos";
-    if (S) S.activeTab = U.tab;
-  } else if (act === "selectBiome" || act === "openBiome") {
+  if (act === "goTab") { U.tab = el.getAttribute("data-tab") || "kaos"; if (S) S.activeTab = U.tab; }
+  else if (act === "selectBiome" || act === "openBiome") {
     U.selectedBiomeIdx = SIM.clamp(Number(el.getAttribute("data-bidx") || 0), 0, CONFIG.BIOMES.length - 1);
-    if (act === "openBiome") {
-      U.tab = "bioma";
-      if (S) S.activeTab = "bioma";
-    }
-  } else if (act === "openNextEra") {
-    SIM.openNextEra(S);
-  } else if (act === "chooseEraPact") {
-    SIM.chooseEraPact(S, el.getAttribute("data-pid"));
-  } else if (act === "petKaos") {
-    if (SIM.petKaos(S)) U.bubbleMsg = UI.t("petBubble");
-  } else if (act === "playKaos") {
-    if (SIM.playWithKaos(S)) U.bubbleMsg = UI.t("playBubble");
-  } else if (act === "letCapriceRun") {
-    SIM.letCapriceRunCourse(S);
-  } else if (act === "useTool") {
+    if (act === "openBiome") { U.tab = "bioma"; if (S) S.activeTab = "bioma"; }
+  } else if (act === "openNextEra") { SIM.openNextEra(S); }
+  else if (act === "chooseEraPact") { SIM.chooseEraPact(S, el.getAttribute("data-pid")); }
+  else if (act === "petKaos") { if (SIM.petKaos(S)) U.bubbleMsg = UI.t("petBubble"); }
+  else if (act === "playKaos") { if (SIM.playWithKaos(S)) U.bubbleMsg = UI.t("playBubble"); }
+  else if (act === "letCapriceRun") { SIM.letCapriceRunCourse(S); }
+  else if (act === "useTool") {
     var bIdx = U.selectedBiomeIdx || 0;
     var bDef = CONFIG.BIOMES[bIdx] || CONFIG.BIOMES[0];
     var res = SIM.applyDomesticTool(S, el.getAttribute("data-tid"), bIdx);
     if (res.ok) {
       var tLabel = U.lang === "en" ? res.tool.enN : res.tool.itN;
       var bLabel = U.lang === "en" ? bDef.enName : bDef.itName;
-      U.bubbleMsg = res.tool.target === "kaos"
-        ? (UI.t("usedToolBubble") + " " + tLabel + ".")
-        : (UI.t("usedToolBubble") + " " + tLabel + " (" + bLabel + ").");
+      U.bubbleMsg = res.tool.target === "kaos" ? (UI.t("usedToolBubble") + " " + tLabel + ".") : (UI.t("usedToolBubble") + " " + tLabel + " (" + bLabel + ").");
     }
-  } else if (act === "buyPeace") {
-    if (SIM.buyPeace(S)) UI.toast(UI.t("peaceBoughtToast"));
-  } else if (act === "toggleHoldDie") {
-    SIM.toggleHoldDie(S, Number(el.getAttribute("data-idx") || 0));
-  } else if (act === "rerollDice") {
-    SIM.rerollUnlockedDice(S);
-  } else if (act === "summonSelectedBiome") {
-    SIM.summonAllToBiome(S, U.selectedBiomeIdx || 0);
-  } else if (act === "confirmDice") {
+  } else if (act === "buyPeace") { if (SIM.buyPeace(S)) UI.toast(UI.t("peaceBoughtToast")); }
+  else if (act === "toggleHoldDie") { SIM.toggleHoldDie(S, Number(el.getAttribute("data-idx") || 0)); }
+  else if (act === "rerollDice") { SIM.rerollUnlockedDice(S); }
+  else if (act === "summonSelectedBiome") { SIM.summonAllToBiome(S, U.selectedBiomeIdx || 0); }
+  else if (act === "confirmDice") {
     var born = SIM.resolvePendingDice(S);
     UI.toast(born > 0 ? UI.t("birthsDoneToast") : UI.t("noBirthsToast"));
-  } else if (act === "electKing") {
-    SIM.electKing(S.biomes[U.selectedBiomeIdx || 0], el.getAttribute("data-id"), S);
-  } else if (act === "inspectAnimal") {
+  } else if (act === "electKing") { SIM.electKing(S.biomes[U.selectedBiomeIdx || 0], el.getAttribute("data-id"), S); }
+  else if (act === "inspectAnimal") {
     var bI = Number(el.getAttribute("data-bidx") || 0);
     var spI = Number(el.getAttribute("data-sp") || 0);
     var idA = el.getAttribute("data-id");
@@ -983,14 +738,11 @@ function handleAction(act, el) {
     var spObj = bObj && bObj.species && bObj.species[spI];
     var inds = (spObj && spObj.individuals) ? spObj.individuals : [];
     for (var i = 0; i < inds.length; i++) if (inds[i].id === idA) { U.inspectedAnimal = inds[i]; break; }
-  } else if (act === "closeInspect") {
-    U.inspectedAnimal = null;
-  } else if (act === "buyUpg") {
+  } else if (act === "closeInspect") { U.inspectedAnimal = null; }
+  else if (act === "buyUpg") {
     var uid = el.getAttribute("data-id");
     var upg = null;
-    for (var u = 0; u < CONFIG.ERA.upgrades.length; u++) {
-      if (CONFIG.ERA.upgrades[u].id === uid) { upg = CONFIG.ERA.upgrades[u]; break; }
-    }
+    for (var u = 0; u < CONFIG.ERA.upgrades.length; u++) { if (CONFIG.ERA.upgrades[u].id === uid) { upg = CONFIG.ERA.upgrades[u]; break; } }
     if (upg) {
       var lvl = SIM.getUpgLvl(S, uid);
       var cost = SIM.getUpgCost(upg, lvl);
@@ -1000,23 +752,14 @@ function handleAction(act, el) {
         S.upgrades[uid] = lvl + 1;
       }
     }
-  } else if (act === "performRitual") {
-    if (SIM.performRitual(S, el.getAttribute("data-id"))) UI.toast(UI.t("ritualDoneToast"));
-  } else if (act === "buySpeed") {
-    SIM.buySpeedPack(S, el.getAttribute("data-pack"));
-    UI.toast(UI.t("speedUpdatedToast") + " (x" + SIM.getSpeedMultiplier(S) + ")");
-  } else if (act === "buyChampion") {
-    SIM.buySpecialChampionPack(S);
-    UI.toast(UI.t("championReadyToast"));
-  } else if (act === "resolveAbsence") {
-    SIM.resolveAbsenceChoice(S, el.getAttribute("data-pid"));
-  } else if (act === "closeAbsence") {
-    S.pendingAbsence = null;
-  } else if (act === "closeFinaleModal") {
-    S.pendingEraFinaleModal = false;
-  } else if (act === "toggleLang") {
-    U.lang = U.lang === "it" ? "en" : "it";
-  } else if (act === "newCycle") {
+  } else if (act === "performRitual") { if (SIM.performRitual(S, el.getAttribute("data-id"))) UI.toast(UI.t("ritualDoneToast")); }
+  else if (act === "buySpeed") { SIM.buySpeedPack(S, el.getAttribute("data-pack")); UI.toast(UI.t("speedUpdatedToast") + " (x" + SIM.getSpeedMultiplier(S) + ")"); }
+  else if (act === "buyChampion") { SIM.buySpecialChampionPack(S); UI.toast(UI.t("championReadyToast")); }
+  else if (act === "resolveAbsence") { SIM.resolveAbsenceChoice(S, el.getAttribute("data-pid")); }
+  else if (act === "closeAbsence") { S.pendingAbsence = null; }
+  else if (act === "closeFinaleModal") { S.pendingEraFinaleModal = false; }
+  else if (act === "toggleLang") { U.lang = U.lang === "it" ? "en" : "it"; }
+  else if (act === "newCycle") {
     if (S && !S.postFinaleMode && typeof window.confirm === "function") {
       if (!window.confirm(UI.t("newCycleConfirm"))) return;
     }
@@ -1027,10 +770,7 @@ function handleAction(act, el) {
     S.prestige = keptPrestige;
     S.unlockedMemories = keptMemories;
     S.purchases = keptPurchases;
-    U.tab = "kaos";
-    U.bubbleMsg = "";
-    U.inspectedAnimal = null;
-    U.lastModalKey = "";
+    U.tab = "kaos"; U.bubbleMsg = ""; U.inspectedAnimal = null; U.lastModalKey = "";
     UI.toast(UI.t("newCycleToast"));
   }
   SAVE.write();
@@ -1079,15 +819,7 @@ function bootstrap() {
       needFull = true;
     }
     if (needFull) {
-      var activeEl = document.activeElement;
-      var activeAct = activeEl && activeEl.getAttribute ? activeEl.getAttribute("data-a") : null;
-      var activeIdx = activeEl && activeEl.getAttribute ? activeEl.getAttribute("data-idx") : null;
       RENDER.full({ autoTick: true });
-      if (activeAct) {
-        var sel = '[data-a="' + activeAct + '"]' + (activeIdx !== null ? '[data-idx="' + activeIdx + '"]' : '');
-        var restored = document.querySelector(sel);
-        if (restored && restored.focus) restored.focus();
-      }
     } else {
       RENDER.lightTick();
     }
@@ -1098,10 +830,7 @@ function bootstrap() {
 document.addEventListener("click", function(ev) {
   var node = ev.target && ev.target.nodeType === 3 ? ev.target.parentNode : ev.target;
   if (node && node.getAttribute && node.getAttribute("data-backdrop") === "1") {
-    if (U.inspectedAnimal) {
-      U.inspectedAnimal = null;
-      RENDER.full({ autoTick: false });
-    }
+    if (U.inspectedAnimal) { U.inspectedAnimal = null; RENDER.full({ autoTick: false }); }
     return;
   }
   var btn = node && node.closest ? node.closest("[data-a], [data-tab]") : null;
@@ -1112,10 +841,7 @@ document.addEventListener("click", function(ev) {
 });
 
 document.addEventListener("keydown", function(ev) {
-  if (ev.key === "Escape" && U.inspectedAnimal) {
-    U.inspectedAnimal = null;
-    RENDER.full({ autoTick: false });
-  }
+  if (ev.key === "Escape" && U.inspectedAnimal) { U.inspectedAnimal = null; RENDER.full({ autoTick: false }); }
 });
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootstrap);

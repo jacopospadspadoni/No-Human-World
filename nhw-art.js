@@ -1,6 +1,6 @@
 "use strict";
 var NHW_ART = {
-  version: 4,
+  version: 2,
   syncSceneHost: function(hostEl, attrs) {
     if (!hostEl || !attrs) return;
     if (hostEl.getAttribute("data-mood") !== attrs.mood) hostEl.setAttribute("data-mood", attrs.mood);
@@ -9,327 +9,44 @@ var NHW_ART = {
     if (hostEl.getAttribute("data-war") !== attrs.war) hostEl.setAttribute("data-war", attrs.war);
     if (hostEl.getAttribute("data-caprice") !== attrs.caprice) hostEl.setAttribute("data-caprice", attrs.caprice);
   },
-
-  svg24: function(inner, sz, opts) {
+  sampleSpeciesSvg: function(sz) {
     var s = sz || 24;
-    var o = opts || {};
-    var stroke = o.stroke || "currentColor";
-    var fill = o.fill || "none";
-    var sw = o.sw || 2;
-    return '<svg class="nhw-ico" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="6"/><polygon points="7,9 6,4 10,7"/><polygon points="17,9 18,4 14,7"/></svg>';
   },
-
-  resourceIcon: function(kind, sz) {
-    var s = sz || 18;
-    if (kind === "attention" || kind === "att") {
-      return this.svg24(
-        '<path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6z" fill="#fbbf24" stroke="#090d16"/>' +
-        '<circle cx="12" cy="12" r="3" fill="#090d16" stroke="none"/>' +
-        '<circle cx="13" cy="11" r="1" fill="#f8fafc" stroke="none"/>', s
-      );
-    }
-    if (kind === "sap") {
-      return this.svg24(
-        '<path d="M12 3C12 3 6 10.2 6 14.5a6 6 0 0 0 12 0C18 10.2 12 3 12 3z" fill="#38bdf8" stroke="#090d16"/>' +
-        '<path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" stroke="#e0f2fe" stroke-width="1.8"/>', s
-      );
-    }
-    if (kind === "echo") {
-      return this.svg24(
-        '<circle cx="12" cy="12" r="2.2" fill="#c084fc" stroke="#090d16"/>' +
-        '<circle cx="12" cy="12" r="6" stroke="#c084fc"/>' +
-        '<circle cx="12" cy="12" r="9.5" stroke="#c084fc" stroke-dasharray="3 2"/>', s
-      );
-    }
-    return this.svg24(
-      '<path d="M12 3c2 3.2 5 5.4 5 9.5a5 5 0 0 1-10 0c0-2.1 1.1-4 2.4-5.4.3 1.5 1.3 2.4 2.6 2.4-1-2.2-.6-4.4 0-6.5z" fill="#d9623b" stroke="#090d16"/>' +
-      '<ellipse cx="12" cy="19.5" rx="6.5" ry="1.8" fill="#fdba74" stroke="#090d16" stroke-width="1.5"/>', s
-    );
+  sampleToolSvg: function(sz) {
+    var s = sz || 24;
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-2-2 2.2-2.2z"/></svg>';
   },
-
-  biomeIcon: function(biomeIdx, sz) {
-    var s = sz || 20;
-    if (biomeIdx === 0) {
-      return this.svg24(
-        '<polygon points="12,3 6,11 10,11 5,17 19,17 14,11 18,11" fill="#22c55e" stroke="#090d16"/>' +
-        '<rect x="10.5" y="17" width="3" height="4" fill="#8a5a2b" stroke="#090d16"/>', s
-      );
-    }
-    if (biomeIdx === 1) {
-      return this.svg24(
-        '<path d="M4 10c1.5-3.5 14.5-3.5 16 0H4z" fill="#eab308" stroke="#090d16"/>' +
-        '<path d="M12 10v10M12 14l-3.5-4M12 13l3.5-3" stroke="#8a5a2b" stroke-width="2.2"/>' +
-        '<line x1="7" y1="20" x2="17" y2="20" stroke="#090d16"/>', s
-      );
-    }
-    if (biomeIdx === 2) {
-      return this.svg24(
-        '<path d="M3 14c2.5-3.5 5.5-3.5 8 0s5.5 3.5 10-1c-.5 4.5-4 7-9 7-4.5 0-7.5-2.2-9-6z" fill="#38bdf8" stroke="#090d16"/>' +
-        '<path d="M4 9c2.5-2.5 5-2.5 7.5 0S16.5 11.5 20 8.5" stroke="#bae6fd" stroke-width="2"/>', s
-      );
-    }
-    if (biomeIdx === 3) {
-      return this.svg24(
-        '<polygon points="3,20 11,5 19,20" fill="#94a3b8" stroke="#090d16"/>' +
-        '<polygon points="11,5 8.5,10 11,9 13.5,10" fill="#f8fafc" stroke="#090d16" stroke-width="1.4"/>' +
-        '<polygon points="13,20 17,11 21,20" fill="#cbd5e1" stroke="#090d16"/>', s
-      );
-    }
-    return this.svg24(
-      '<path d="M7 20c0-5-1.5-8.5-3-11M12 20c0-6.5.5-11 0-15M17 20c0-5 1.5-8.5 3-11M9.5 20c-.5-4-1.5-6.5-2.5-8M14.5 20c.5-4 1.5-6.5 2.5-8" stroke="#a3e635" stroke-width="2.2"/>' +
-      '<line x1="5" y1="20" x2="19" y2="20" stroke="#090d16"/>', s
-    );
+  sampleResourceSvg: function(sz) {
+    var s = sz || 24;
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3C8 8 6 11 6 14a6 6 0 0 0 12 0c0-3-2-6-6-11z"/></svg>';
   },
-
-  weatherIcon: function(status, sz) {
-    var s = sz || 18;
-    if (status === "fermento") {
-      return this.svg24(
-        '<path d="M6.5 15h11a3.5 3.5 0 0 0 .4-6.98A5 5 0 0 0 8.2 6.8 4 4 0 0 0 6.5 15z" fill="#ef4444" stroke="#090d16"/>' +
-        '<polyline points="13,12 10.5,16.5 13.5,16.5 11.5,21" stroke="#fbbf24" stroke-width="2.2"/>', s
-      );
-    }
-    if (status === "inquieto") {
-      return this.svg24(
-        '<path d="M6.5 17h11a4 4 0 0 0 .4-7.98A5.5 5.5 0 0 0 7.4 7.6 4.5 4.5 0 0 0 6.5 17z" fill="#eab308" stroke="#090d16"/>', s
-      );
-    }
-    return this.svg24(
-      '<circle cx="12" cy="12" r="4.5" fill="#22c55e" stroke="#090d16"/>' +
-      '<path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke="#22c55e" stroke-width="2"/>', s
-    );
-  },
-
-  kaosActionIcon: function(kind, sz) {
-    var s = sz || 20;
-    if (kind === "pet") {
-      return this.svg24(
-        '<path d="M7 12V6.5a1.2 1.2 0 0 1 2.4 0V11M9.4 11V5.2a1.2 1.2 0 0 1 2.4 0V11M11.8 11V5.8a1.2 1.2 0 0 1 2.4 0V11M14.2 11V7.5a1.2 1.2 0 0 1 2.4 0V14a5 5 0 0 1-5 5h-1.8a5 5 0 0 1-4.3-2.5L4 14a1.3 1.3 0 0 1 2.1-1.4L7 13.5" fill="#f3e5ab" stroke="#090d16"/>', s
-      );
-    }
-    if (kind === "play") {
-      return this.svg24(
-        '<circle cx="11" cy="12" r="7" fill="#fbbf24" stroke="#090d16"/>' +
-        '<path d="M6 9c3.5 1 6.5 3.5 8.5 7M7.5 16c2.5-3 5.5-5.5 9.5-6.5M16.5 16.5c2 1.5 3.5 1 4.5-.5" stroke="#090d16" stroke-width="1.7"/>', s
-      );
-    }
-    return this.svg24(
-      '<polygon points="12,4 19,10 16,19 8,19 5,10" fill="#c9955c" stroke="#090d16"/>' +
-      '<circle cx="10" cy="12" r="1" fill="#090d16" stroke="none"/><circle cx="14" cy="13" r="1" fill="#090d16" stroke="none"/>', s
-    );
-  },
-
-  toolIcon: function(toolId, sz) {
-    var s = sz || 20;
-    if (toolId === "croccantino") return this.kaosActionIcon("treat", s);
-    if (toolId === "nastro") {
-      return this.svg24(
-        '<circle cx="11" cy="12" r="7" fill="#f3e5ab" stroke="#090d16"/>' +
-        '<circle cx="11" cy="12" r="3" fill="#8a5a2b" stroke="#090d16"/>' +
-        '<path d="M16 16h5v3h-7" fill="#f3e5ab" stroke="#090d16"/>', s
-      );
-    }
-    if (toolId === "coperta") {
-      return this.svg24(
-        '<rect x="4" y="6" width="16" height="5" rx="2" fill="#38bdf8" stroke="#090d16"/>' +
-        '<rect x="4" y="11" width="16" height="5" rx="2" fill="#c084fc" stroke="#090d16"/>' +
-        '<path d="M6 16v3M10 16v3M14 16v3M18 16v3" stroke="#cbd5e1" stroke-width="1.8"/>', s
-      );
-    }
-    if (toolId === "laser") {
-      return this.svg24(
-        '<rect x="3" y="10" width="11" height="4" rx="1.5" fill="#94a3b8" stroke="#090d16"/>' +
-        '<line x1="14" y1="12" x2="21" y2="12" stroke="#ef4444" stroke-width="2.4"/>' +
-        '<circle cx="20" cy="12" r="1.5" fill="#ef4444" stroke="none"/>', s
-      );
-    }
-    return this.svg24(
-      '<path d="M9 9h6l1.5 11h-9L9 9z" fill="#38bdf8" stroke="#090d16"/>' +
-      '<path d="M8 6h8M12 6v3M15 7l3 2" stroke="#090d16"/>' +
-      '<circle cx="19.5" cy="5.5" r="1" fill="#38bdf8" stroke="none"/><circle cx="21" cy="8" r="1" fill="#38bdf8" stroke="none"/>', s
-    );
-  },
-
-  diceActionIcon: function(kind, sz) {
-    var s = sz || 18;
-    if (kind === "reroll") {
-      return this.svg24(
-        '<path d="M4 11a8 8 0 0 1 13.7-5.6L20 8M20 4v4h-4" stroke="currentColor"/>' +
-        '<path d="M20 13a8 8 0 0 1-13.7 5.6L4 16M4 20v-4h4" stroke="currentColor"/>', s
-      );
-    }
-    if (kind === "summon") {
-      return this.svg24(
-        '<path d="M5 12h10M11 8l4 4-4 4" stroke="currentColor"/>' +
-        '<circle cx="18.5" cy="12" r="2.5" fill="#fbbf24" stroke="#090d16"/>', s
-      );
-    }
-    if (kind === "pin") {
-      return this.svg24(
-        '<path d="M9 4h6l-1 5 3 3v2H7v-2l3-3-1-5z" fill="#fbbf24" stroke="#090d16"/>' +
-        '<line x1="12" y1="14" x2="12" y2="21" stroke="#090d16"/>', s
-      );
-    }
-    return this.svg24(
-      '<polyline points="4,13 9,18 19,6" stroke="currentColor" stroke-width="2.4"/>' +
-      '<circle cx="17" cy="16" r="1.4" fill="currentColor" stroke="none"/><circle cx="20" cy="18" r="1.4" fill="currentColor" stroke="none"/>', s
-    );
-  },
-
-  roleIcon: function(role, sz) {
-    var s = sz || 16;
-    if (role === "monarch" || role === "king") {
-      return this.svg24('<polygon points="3,18 5,7 9.5,12 12,6 14.5,12 19,7 21,18" fill="#fbbf24" stroke="#090d16"/>', s);
-    }
-    if (role === "champion") {
-      return this.svg24('<polygon points="12,3 14.8,8.8 21,9.6 16.5,14 17.6,20.2 12,17.2 6.4,20.2 7.5,14 3,9.6 9.2,8.8" fill="#fbbf24" stroke="#090d16"/>', s);
-    }
-    if (role === "prophet") {
-      return this.svg24('<ellipse cx="12" cy="7" rx="6.5" ry="2.5" stroke="#c084fc" stroke-width="2.2"/><circle cx="12" cy="15" r="4" fill="#f3e5ab" stroke="#090d16"/>', s);
-    }
-    return this.svg24('<line x1="6" y1="4" x2="6" y2="21" stroke="currentColor"/><polygon points="6,5 19,8 6,12" fill="#ef4444" stroke="#090d16"/>', s);
-  },
-
-  navIcon: function(tab, sz) {
-    var s = sz || 20;
-    if (tab === "kaos") {
-      return this.svg24(
-        '<polygon points="4,9 12,5 20,9 20,19 12,22 4,19" fill="#c9955c" stroke="#090d16"/>' +
-        '<polyline points="4,9 12,13 20,9" stroke="#090d16"/><line x1="12" y1="13" x2="12" y2="22" stroke="#090d16"/>' +
-        '<polyline points="2,7 4,9 7,6" stroke="#8a5a2b"/><polyline points="22,7 20,9 17,6" stroke="#8a5a2b"/>', s
-      );
-    }
-    if (tab === "bioma") {
-      return this.biomeIcon(0, s);
-    }
-    if (tab === "mappa") {
-      return this.svg24('<polygon points="2,6 9,3 15,6 22,3 22,18 15,21 9,18 2,21" fill="#f3e5ab" stroke="#090d16"/><line x1="9" y1="3" x2="9" y2="18" stroke="#8a5a2b"/><line x1="15" y1="6" x2="15" y2="21" stroke="#8a5a2b"/>', s);
-    }
-    if (tab === "sviluppo") {
-      return this.svg24('<line x1="12" y1="19" x2="12" y2="5" stroke="currentColor" stroke-width="2.4"/><polyline points="6,11 12,5 18,11" stroke="currentColor" stroke-width="2.4"/>', s);
-    }
-    return this.svg24('<path d="M4 12a8 8 0 1 1 2.3 5.7" stroke="currentColor" stroke-width="2.2"/><polyline points="4,19 4,14 9,14" stroke="currentColor" stroke-width="2.2"/>', s);
-  },
-
-  warIcon: function(sz) {
-    return this.svg24('<path d="M5 19L19 5M15 5h4v4M19 19L5 5M9 5H5v4" stroke="#ef4444" stroke-width="2.2"/>', sz || 18);
-  },
-  truceIcon: function(sz) {
-    return this.svg24('<path d="M4 12c3-3 5 3 8 0s5-3 8 0v4c-3-3-5 3-8 0s-5-3-8 0z" fill="#f8fafc" stroke="#090d16"/>', sz || 18);
-  },
-  pactIcon: function(kind, sz) {
-    var s = sz || 18;
-    if (kind === "pact_fragile") {
-      return this.svg24('<line x1="3" y1="12" x2="21" y2="12" stroke="#eab308" stroke-width="2.4" stroke-dasharray="3 3"/>', s);
-    }
-    if (kind === "pact_support") {
-      return this.svg24('<line x1="3" y1="9.5" x2="21" y2="9.5" stroke="#fbbf24" stroke-width="2.4"/><line x1="3" y1="14.5" x2="21" y2="14.5" stroke="#fbbf24" stroke-width="2.4"/>', s);
-    }
-    return this.truceIcon(s);
-  },
-
-  speciesIcon: function(biomeIdx, speciesIdx, sz) {
-    var s = sz || 26;
-    var b = Number(biomeIdx || 0);
-    var k = Number(speciesIdx || 0);
-    var table = [
-      [
-        '<circle cx="12" cy="13" r="6" fill="#c9955c" stroke="#090d16"/><circle cx="7" cy="8" r="2.6" fill="#f3e5ab" stroke="#090d16"/><circle cx="17" cy="8" r="2.6" fill="#f3e5ab" stroke="#090d16"/><circle cx="10" cy="12" r="1" fill="#090d16" stroke="none"/><circle cx="14" cy="12" r="1" fill="#090d16" stroke="none"/>',
-        '<path d="M9.5 10L8 2.5c1.8 0 3 2.5 3 7.5M14.5 10L16 2.5c-1.8 0-3 2.5-3 7.5" fill="#f3e5ab" stroke="#090d16"/><ellipse cx="12" cy="15.5" rx="5.5" ry="6" fill="#c9955c" stroke="#090d16"/>',
-        '<path d="M8.5 9L6 3M6 6L4 5M15.5 9L18 3M18 6l2-1" stroke="#8a5a2b" stroke-width="2"/><path d="M8 9.5h8l-1.5 10c-.4 1.5-4.6 1.5-5 0z" fill="#c9955c" stroke="#090d16"/>',
-        '<polygon points="6,10 5,3 10,7.5 14,7.5 19,3 18,10 16,19 8,19" fill="#94a3b8" stroke="#090d16"/><polygon points="10,14 14,14 12,17" fill="#090d16" stroke="none"/>',
-        '<ellipse cx="12" cy="13" rx="7" ry="8" fill="#8a5a2b" stroke="#090d16"/><circle cx="9.2" cy="11" r="2.3" fill="#fbbf24" stroke="#090d16"/><circle cx="14.8" cy="11" r="2.3" fill="#fbbf24" stroke="#090d16"/><polygon points="11,14 13,14 12,16.5" fill="#fbbf24" stroke="none"/>'
-      ],
-      [
-        '<ellipse cx="12" cy="14" rx="4.5" ry="7" fill="#f3e5ab" stroke="#090d16"/><circle cx="12" cy="7" r="3.5" fill="#c9955c" stroke="#090d16"/><circle cx="10.7" cy="6.8" r="1" fill="#090d16" stroke="none"/><circle cx="13.3" cy="6.8" r="1" fill="#090d16" stroke="none"/>',
-        '<path d="M9.5 9C8 5 8 3 9.5 2M14.5 9C16 5 16 3 14.5 2" stroke="#090d16" stroke-width="2"/><polygon points="8,9.5 16,9.5 14,20 10,20" fill="#eab308" stroke="#090d16"/>',
-        '<ellipse cx="12" cy="13" rx="6.5" ry="7.5" fill="#f8fafc" stroke="#090d16"/><path d="M7 10h10M6.5 13.5h11M7.5 17h9" stroke="#090d16" stroke-width="2"/>',
-        '<polygon points="6,9 5.5,4 10,7 14,7 18.5,4 18,9 15.5,19 8.5,19" fill="#c9955c" stroke="#090d16"/><circle cx="9.5" cy="13" r="1" fill="#090d16" stroke="none"/><circle cx="14.5" cy="15" r="1" fill="#090d16" stroke="none"/>',
-        '<circle cx="12" cy="12.5" r="8.5" fill="#d9623b" stroke="#090d16"/><circle cx="12" cy="13" r="5" fill="#fbbf24" stroke="#090d16"/><circle cx="10.3" cy="12" r="1" fill="#090d16" stroke="none"/><circle cx="13.7" cy="12" r="1" fill="#090d16" stroke="none"/>'
-      ],
-      [
-        '<path d="M13 4c3 0 4 3 2 5-2 2-1 4 1 6 1.5 1.5 0 5-3 5-2 0-3-1.5-2-3" fill="#fbbf24" stroke="#090d16" stroke-width="2.2"/><circle cx="13.5" cy="6.5" r="1" fill="#090d16" stroke="none"/>',
-        '<ellipse cx="12" cy="13" rx="6.5" ry="7.5" fill="#22c55e" stroke="#090d16"/><circle cx="12" cy="4.5" r="2" fill="#a3e635" stroke="#090d16"/><path d="M5.5 11L3 9M18.5 11L21 9M6.5 17L4 19M17.5 17L20 19" stroke="#090d16"/>',
-        '<path d="M4 15c2-6 9-9 15-6-2 3-1 6 1 8-5 1-11 0-16-2z" fill="#38bdf8" stroke="#090d16"/><polygon points="11,8 13,4 14.5,8.5" fill="#38bdf8" stroke="#090d16"/>',
-        '<polygon points="3,14 12,7 13,3 15,8 21,13 15,17 4,17" fill="#94a3b8" stroke="#090d16"/><line x1="8" y1="12" x2="8" y2="15" stroke="#090d16"/>',
-        '<ellipse cx="12" cy="13" rx="8" ry="6" fill="#090d16" stroke="#f8fafc" stroke-width="1.6"/><ellipse cx="15" cy="11" rx="2.4" ry="1.4" fill="#f8fafc" stroke="none"/><polygon points="10,7 12,2.5 14,7" fill="#090d16" stroke="#f8fafc" stroke-width="1.4"/>'
-      ],
-      [
-        '<ellipse cx="12" cy="14" rx="6" ry="6.5" fill="#8a5a2b" stroke="#090d16"/><circle cx="8" cy="9" r="2" fill="#c9955c" stroke="#090d16"/><circle cx="16" cy="9" r="2" fill="#c9955c" stroke="#090d16"/><rect x="10.8" y="15" width="2.4" height="2.4" fill="#f8fafc" stroke="#090d16" stroke-width="1"/>',
-        '<path d="M9.5 9C7 4 4.5 4.5 4 7M14.5 9C17 4 19.5 4.5 20 7" stroke="#cbd5e1" stroke-width="2.4"/><polygon points="8.5,9 15.5,9 14,20 10,20" fill="#94a3b8" stroke="#090d16"/>',
-        '<path d="M3 10l6 2 3-5 3 5 6-2-4 7H7z" fill="#8a5a2b" stroke="#090d16"/><polygon points="11,13 13,13 12,17" fill="#fbbf24" stroke="#090d16" stroke-width="1.2"/>',
-        '<polygon points="7,10 6,3 10.5,8 13.5,8 18,3 17,10 15.5,19 8.5,19" fill="#cbd5e1" stroke="#090d16"/><line x1="6" y1="3" x2="5.5" y2="1.5" stroke="#090d16"/><line x1="18" y1="3" x2="18.5" y2="1.5" stroke="#090d16"/>',
-        '<circle cx="12" cy="13.5" r="7.5" fill="#8a5a2b" stroke="#090d16"/><circle cx="6.5" cy="7" r="2.6" fill="#8a5a2b" stroke="#090d16"/><circle cx="17.5" cy="7" r="2.6" fill="#8a5a2b" stroke="#090d16"/><ellipse cx="12" cy="15" rx="3" ry="2.2" fill="#f3e5ab" stroke="#090d16"/>'
-      ],
-      [
-        '<ellipse cx="12" cy="14" rx="6.5" ry="5.5" fill="#090d16" stroke="#cbd5e1" stroke-width="1.6"/><polygon points="10.5,14 13.5,14 12,17" fill="#fb7185" stroke="none"/><path d="M4 14l2-2M20 14l-2-2" stroke="#f3e5ab" stroke-width="2"/>',
-        '<path d="M4 13c3-4 6-4 8 0 2-4 5-4 8 0-3 3-6 4-8 6-2-2-5-3-8-6z" fill="#f3e5ab" stroke="#090d16"/><polyline points="10,7 12,4 14,7" stroke="#090d16"/>',
-        '<polygon points="6,9 5.5,3 10.5,8 13.5,8 18.5,3 18,9 12,20" fill="#d9623b" stroke="#090d16"/><polygon points="8.5,14 12,20 15.5,14 12,15.5" fill="#f8fafc" stroke="none"/>',
-        '<polygon points="4,9 12,6 20,9 15,15 12,20 9,15" fill="#94a3b8" stroke="#090d16"/><polygon points="11,11 13,11 12,14" fill="#fbbf24" stroke="none"/>',
-        '<path d="M6 8C4 6 4 4 6.5 3.5M18 8C20 6 20 4 17.5 3.5" stroke="#f3e5ab" stroke-width="2.4"/><rect x="6" y="7" width="12" height="12" rx="4" fill="#8a5a2b" stroke="#090d16"/><ellipse cx="12" cy="16" rx="3.5" ry="2.2" fill="#c9955c" stroke="#090d16"/>'
-      ]
-    ];
-    var row = table[b] || table[0];
-    var inner = row[k] || row[0];
-    return this.svg24(inner, s, { fill: "none", stroke: "#090d16", sw: 1.8 });
-  },
-
-  sampleSpeciesSvg: function(sz) { return this.speciesIcon(0, 0, sz || 24); },
-  sampleToolSvg: function(sz) { return this.toolIcon("nastro", sz || 24); },
-  sampleResourceSvg: function(sz) { return this.resourceIcon("attention", sz || 24); },
-
   proofStageHtml: function(selBiomeIdx) {
     var active = Number(selBiomeIdx || 0);
     function zoneClass(idx) {
       return "nhw-zone" + (idx === active ? " is-selected" : "");
     }
+    var biomes = [
+      { idx: 0, label: "Bosco", x: 10, fill: "#14532d" },
+      { idx: 1, label: "Savana", x: 78, fill: "#78350f" },
+      { idx: 2, label: "Oceano", x: 146, fill: "#0c4a6e" },
+      { idx: 3, label: "Montagna", x: 214, fill: "#334155" },
+      { idx: 4, label: "Prateria", x: 282, fill: "#365314" }
+    ];
+    var zonesSvg = biomes.map(function(b) {
+      return '<g class="' + zoneClass(b.idx) + '" data-a="selectBiome" data-bidx="' + b.idx + '" style="cursor:pointer">' +
+        '<rect x="' + b.x + '" y="12" width="64" height="66" rx="8" fill="' + b.fill + '" stroke="#92683c" stroke-width="1.5"/>' +
+        '<text x="' + (b.x + 32) + '" y="49" text-anchor="middle" fill="#f1f5f9" font-size="10" font-weight="700">' + b.label + '</text>' +
+      '</g>';
+    }).join("");
     return '<div class="nhw-proof-wrap">' +
-      '<div class="nhw-proof-box" role="img" aria-label="Scatola con 5 biomi e Kaos">' +
-        '<svg class="nhw-box-svg" viewBox="0 0 360 180" width="100%" height="168" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
-          '<defs>' +
-            '<radialGradient id="nhwWarmLamp" cx="18%" cy="14%" r="65%">' +
-              '<stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/>' +
-              '<stop offset="100%" stop-color="#090d16" stop-opacity="0"/>' +
-            '</radialGradient>' +
-            '<radialGradient id="nhwKaosAura" cx="50%" cy="55%" r="50%">' +
-              '<stop offset="0%" stop-color="#f59e0b" stop-opacity="0.38"/>' +
-              '<stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>' +
-            '</radialGradient>' +
-          '</defs>' +
-          '<rect x="0" y="0" width="360" height="180" fill="#090d16"/>' +
-          '<rect x="0" y="0" width="360" height="180" fill="url(#nhwWarmLamp)"/>' +
-          '<polygon points="34,54 180,28 326,54 326,154 180,174 34,154" fill="#c9955c" stroke="#8a5a2b" stroke-width="3"/>' +
-          '<polygon points="34,54 180,76 326,54 180,34" fill="#a97642" stroke="#8a5a2b" stroke-width="2.5"/>' +
-          '<g class="' + zoneClass(0) + '" transform="translate(52,64)">' +
-            '<rect x="0" y="0" width="96" height="42" rx="8" fill="#8a5a2b" stroke="#090d16" stroke-width="2"/>' +
-            '<polygon points="22,30 30,13 38,30" fill="#22c55e" stroke="#090d16" stroke-width="1.6"/>' +
-            '<rect x="28" y="30" width="4" height="6" fill="#090d16"/>' +
-          '</g>' +
-          '<g class="' + zoneClass(1) + '" transform="translate(212,64)">' +
-            '<rect x="0" y="0" width="96" height="42" rx="8" fill="#8a5a2b" stroke="#090d16" stroke-width="2"/>' +
-            '<path d="M20,32 Q28,16 38,20 Q46,15 52,22" fill="none" stroke="#eab308" stroke-width="3"/>' +
-          '</g>' +
-          '<g class="' + zoneClass(2) + '" transform="translate(132,96)">' +
-            '<rect x="0" y="0" width="96" height="42" rx="8" fill="#8a5a2b" stroke="#090d16" stroke-width="2"/>' +
-            '<path d="M18,25 Q28,18 38,25 T58,25" fill="none" stroke="#38bdf8" stroke-width="3"/>' +
-          '</g>' +
-          '<g class="' + zoneClass(3) + '" transform="translate(52,116)">' +
-            '<rect x="0" y="0" width="96" height="42" rx="8" fill="#8a5a2b" stroke="#090d16" stroke-width="2"/>' +
-            '<polygon points="20,32 32,12 44,32" fill="#cbd5e1" stroke="#090d16" stroke-width="1.6"/>' +
-          '</g>' +
-          '<g class="' + zoneClass(4) + '" transform="translate(212,116)">' +
-            '<rect x="0" y="0" width="96" height="42" rx="8" fill="#8a5a2b" stroke="#090d16" stroke-width="2"/>' +
-            '<path d="M22,32 V18 M28,32 V15 M34,32 V19" stroke="#a3e635" stroke-width="2.5"/>' +
-          '</g>' +
-          '<ellipse cx="276" cy="40" rx="44" ry="28" fill="url(#nhwKaosAura)"/>' +
-          '<g class="nhw-kaos-curious" transform="translate(242,8)">' +
-            '<polygon points="10,20 4,3 18,12" fill="#090d16" stroke="#f8fafc" stroke-width="1.5"/>' +
-            '<polygon points="48,18 56,2 40,12" fill="#090d16" stroke="#f8fafc" stroke-width="1.5"/>' +
-            '<ellipse cx="30" cy="24" rx="22" ry="16" fill="#090d16" stroke="#f8fafc" stroke-width="1.5"/>' +
-            '<circle cx="23" cy="22" r="3.4" fill="#c084fc"/>' +
-            '<circle cx="38" cy="21" r="3.4" fill="#c084fc"/>' +
-          '</g>' +
-        '</svg>' +
+      '<div class="nhw-proof-box">' +
+        '<svg class="nhw-box-svg" viewBox="0 0 356 90" role="img" aria-label="Scatola dei cinque biomi">' + zonesSvg + '</svg>' +
+      '</div>' +
+      '<div class="nhw-proof-samples">' +
+        '<div class="nhw-sample-chip">' + this.sampleSpeciesSvg(20) + '<span>Specie</span></div>' +
+        '<div class="nhw-sample-chip">' + this.sampleToolSvg(20) + '<span>Strumento</span></div>' +
+        '<div class="nhw-sample-chip">' + this.sampleResourceSvg(20) + '<span>Risorsa</span></div>' +
       '</div>' +
     '</div>';
   }

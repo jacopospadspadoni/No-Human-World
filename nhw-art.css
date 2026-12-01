@@ -1,65 +1,11 @@
-/* Stili grafici dedicati a No Human World (Passo 4: famiglia di icone completa) */
-#box-scene-host{
-  display:block;
-  min-height:0;
-  border-radius:var(--radius-sm);
-}
-.ui-block[data-block-key]{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.nhw-proof-wrap{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.nhw-proof-box{
-  background:var(--bg-canvas);
-  border:1.5px solid var(--clr-cardboard-border);
-  border-radius:var(--radius-md);
-  overflow:hidden;
-}
-.nhw-box-svg{
-  display:block;
-  width:100%;
-  height:auto;
-}
-.nhw-zone.is-selected rect{
-  stroke:var(--clr-amber-hi);
-  stroke-width:2.5;
-}
-.nhw-proof-samples{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-}
-.nhw-sample-chip{
-  min-height:48px;
-  padding:6px 8px;
-  border-radius:var(--radius-sm);
-  background:var(--bg-card);
-  border:1px solid var(--border-subtle);
-  color:var(--text-primary);
-  font-size:var(--fs-min);
-  font-weight:700;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-}
-.nhw-ico{
-  display:inline-block;
-  vertical-align:middle;
-  flex-shrink:0;
-}
-.missing-res{
-  color:var(--clr-war-red);
-  font-weight:800;
-}
-@media (prefers-reduced-motion:reduce){
-  .gauge-needle,.dice-timer-fill,#toast,.nav-tab,.btn,.tool-btn,.kaos-act-btn{
-    transition:none !important;
-    animation:none !important;
-  }
-}
+/* Stili grafici dedicati a No Human World */
+#box-scene-host{ display:block; min-height:0; border-radius:var(--radius-sm); }
+.ui-block[data-block-key]{ display:flex; flex-direction:column; gap:8px; }
+.nhw-proof-wrap{ display:flex; flex-direction:column; gap:8px; }
+.nhw-proof-box{ background:var(--bg-canvas); border:1.5px solid var(--clr-cardboard-border); border-radius:var(--radius-md); overflow:hidden; }
+.nhw-box-svg{ display:block; width:100%; height:auto; }
+.nhw-zone.is-selected rect{ stroke:var(--clr-amber-hi); stroke-width:2.5; }
+.nhw-proof-samples{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.nhw-sample-chip{ min-height:48px; padding:6px 8px; border-radius:var(--radius-sm); background:var(--bg-card); border:1px solid var(--border-subtle); color:var(--text-primary); font-size:var(--fs-min); font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+.missing-res{ color:var(--clr-war-red); font-weight:800; }
+@media (prefers-reduced-motion:reduce){ .gauge-needle,.dice-timer-fill,#toast,.nav-tab,.btn,.tool-btn,.kaos-act-btn{ transition:none !important; animation:none !important; } }
