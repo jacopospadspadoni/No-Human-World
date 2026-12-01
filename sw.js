@@ -1,4 +1,4 @@
-const CACHE_NAME = "nhw-5biomi-v148-r1";
+const CACHE_NAME = "nhw-5biomi-v155";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -49,7 +49,7 @@ self.addEventListener("fetch", (event) => {
   if (reqUrl.origin !== self.location.origin) return;
 
   event.respondWith(
-    fetchWithTimeout(event.request, 4000)
+    fetchWithTimeout(event.request, 1500)
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
@@ -57,6 +57,12 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() =>
+        caches.match(event.request).then((cached) => {
+          if (cached) return cached;
+          if (event.request.mode === "navigate") return caches.match("./index.html");
+          return Response.error();
+        })
+      )
   );
 });
