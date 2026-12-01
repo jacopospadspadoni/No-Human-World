@@ -55,6 +55,7 @@ var I18N = {
     speedUpdatedToast: "Velocità aggiornata",
     buyChampion: "Campione Speciale 500a (1 €)",
     championReadyToast: "Campione speciale pronto per entrare con Kaos!",
+    languageLabel: "Lingua",
     newCycleBtn: "Nuovo Ciclo con Prestigio",
     newCycleConfirm: "Sei a metà del ciclo prima del finale: vuoi davvero avviare un nuovo ciclo?",
     newCycleToast: "Nuovo ciclo avviato!",
@@ -127,6 +128,7 @@ var I18N = {
     speedUpdatedToast: "Speed updated",
     buyChampion: "Special Champion 500y (€1)",
     championReadyToast: "Special Champion ready to enter with Kaos!",
+    languageLabel: "Language",
     newCycleBtn: "New Cycle with Prestige",
     newCycleConfirm: "You are mid-cycle before the ending: start a new cycle anyway?",
     newCycleToast: "New cycle started!",
@@ -319,9 +321,12 @@ var RENDER = {
       var canUse = (S.attention || 0) >= tl.attCost && (S.echo || 0) >= tl.ecoCost && (S.ash || 0) >= tl.ashCost;
       var tName = U.lang === "en" ? tl.enN : tl.itN;
       var tDesc = U.lang === "en" ? tl.enD : tl.itD;
+      var costs = [UI.t("attLabel").slice(0, 3) + " " + tl.attCost];
+      if (tl.ecoCost > 0) costs.push(UI.t("echoLabel").slice(0, 3) + " " + tl.ecoCost);
+      if (tl.ashCost > 0) costs.push(UI.t("ashLabel").slice(0, 3) + " " + tl.ashCost);
       toolsHtml += '<button type="button" class="tool-btn" title="' + UI.esc(tDesc) + '" aria-label="' + UI.esc(tName + ": " + tDesc) + '" data-a="useTool" data-tid="' + tl.id + '"' + (canUse ? '' : ' disabled') + '>' +
         '<span>' + UI.esc(tName) + '</span>' +
-        '<span class="tool-meta">' + UI.t("attLabel") + ' ' + tl.attCost + '</span>' +
+        '<span class="tool-meta">' + UI.esc(costs.join(" · ")) + '</span>' +
         '</button>';
     }
     toolsHtml += '</div>';
@@ -353,8 +358,10 @@ var RENDER = {
     if (S.activeWar) {
       var wA = CONFIG.BIOMES[S.activeWar.atkIdx] || CONFIG.BIOMES[0];
       var wD = CONFIG.BIOMES[S.activeWar.defIdx] || CONFIG.BIOMES[1];
+      var nameWA = U.lang === "en" ? wA.enName : wA.itName;
+      var nameWD = U.lang === "en" ? wD.enName : wD.itName;
       var pCost = CONFIG.RULES.peaceCostSap || 85;
-      warBar = '<div class="stat-row"><span><strong>' + UI.esc(wA.itName) + ' vs ' + UI.esc(wD.itName) + '</strong></span>' +
+      warBar = '<div class="stat-row"><span><strong>' + UI.esc(nameWA) + ' vs ' + UI.esc(nameWD) + '</strong></span>' +
         '<button type="button" class="btn wood" data-a="buyPeace"' + ((S.sap || 0) < pCost ? ' disabled' : '') + '>' + UI.esc(UI.t("peaceBtn")) + ' (' + pCost + ' ' + UI.esc(UI.t("sapLabel")) + ')</button></div>';
     }
 
@@ -547,7 +554,7 @@ var RENDER = {
         '<button type="button" class="btn primary full" data-a="buyChampion">' + UI.esc(UI.t("buyChampion")) + '</button>' +
       '</div>' +
       '<div class="onboard-actions">' +
-        '<button type="button" class="btn" data-a="toggleLang">Lingua: ' + U.lang.toUpperCase() + '</button>' +
+        '<button type="button" class="btn" data-a="toggleLang">' + UI.esc(UI.t("languageLabel")) + ': ' + U.lang.toUpperCase() + '</button>' +
         '<button type="button" class="btn wood" data-a="newCycle">' + UI.esc(UI.t("newCycleBtn")) + '</button>' +
       '</div>' +
     '</section>';
@@ -577,7 +584,14 @@ var RENDER = {
       var ia = U.inspectedAnimal;
       var vMeta = SIM.getVirtueMeta(ia.virtue);
       var xMeta = SIM.getViceMeta(ia.vice);
-      var roleTxt = ia.isChampion ? UI.t("championTag") : (ia.isKing ? UI.t("monarchRole") : UI.t("inhabitantRole"));
+      var bInsp = (S.biomes && S.biomes[U.selectedBiomeIdx || 0]) || {};
+      var roleTxt = ia.isChampion
+        ? UI.t("championTag")
+        : (ia.isKing
+          ? UI.t("monarchRole")
+          : (ia.id === bInsp.dissidentId || ia.specialRole === "dissident"
+            ? UI.t("dissidentTag")
+            : (ia.id === bInsp.prophetId || ia.specialRole === "prophet" ? UI.t("prophetTag") : UI.t("inhabitantRole"))));
       var story = ia.kills > 0 ? UI.t("storyFighter") : UI.t("storyObserver");
       return '<div class="modal-backdrop" data-backdrop="1"><div class="modal-card">' +
         '<div class="card-hd"><h2 class="card-title">' + UI.esc(ia.name) + '</h2><span class="climate-pill climate-sereno">' + UI.esc(roleTxt) + '</span></div>' +
@@ -622,6 +636,10 @@ var RENDER = {
       U.lastModalKey = nextModalKey;
     }
     this.lightTick();
+    var actChip = document.querySelector(".biome-chip.active");
+    if (actChip && actChip.scrollIntoView && !isAutoTick) {
+      actChip.scrollIntoView({ inline: "nearest", block: "nearest" });
+    }
     if (isAutoTick && prevScroll > 0) window.scrollTo(0, prevScroll);
   }
 };
@@ -643,7 +661,9 @@ function handleAction(act, el) {
     if (res.ok) {
       var tLabel = U.lang === "en" ? res.tool.enN : res.tool.itN;
       var bLabel = U.lang === "en" ? bDef.enName : bDef.itName;
-      U.bubbleMsg = UI.t("usedToolBubble") + " " + tLabel + " (" + bLabel + ").";
+      U.bubbleMsg = res.tool.target === "kaos"
+        ? (UI.t("usedToolBubble") + " " + tLabel + ".")
+        : (UI.t("usedToolBubble") + " " + tLabel + " (" + bLabel + ").");
     }
   } else if (act === "buyPeace") {
     if (SIM.buyPeace(S)) UI.toast(UI.t("peaceBoughtToast"));
@@ -729,7 +749,7 @@ function bootstrap() {
     var mult = SIM.getSpeedMultiplier(S);
     var needFull = false;
     for (var s = 0; s < mult; s++) {
-      if (SIM.stepTime(S, 1)) needFull = true;
+      if (SIM.stepTime(S, 1, false)) needFull = true;
     }
     if (needFull) RENDER.full({ autoTick: true });
     else RENDER.lightTick();

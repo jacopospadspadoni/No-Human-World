@@ -53,8 +53,8 @@ var NAMES_500 = [
 ];
 
 var CONFIG = {
-  GAME_VERSION: "NHW_5Biomi_v155",
-  SCHEMA_VERSION: 155,
+  GAME_VERSION: "NHW_5Biomi_v156",
+  SCHEMA_VERSION: 156,
   SAVE_KEY: "nhw_5biomi_state",
   LEGACY_SAVE_KEYS: [
     "nhw_5biomi_state_v20",
@@ -275,7 +275,7 @@ var SIM = {
     if (!st) return false;
     if (!st.purchases) st.purchases = { speedX2: false, speedX5: false, specialChampionCredits: 0 };
     st.purchases.specialChampionCredits = (st.purchases.specialChampionCredits || 0) + 1;
-    this.pushJournal(st, 1, "Patto del Campione", "Kaos osserva incuriosito un segno dorato sul bordo della scatola.", "Kaos curiously eyes a golden mark on the box edge.");
+    this.pushJournal(st, 1, "Patto del Campione", "Kaos osserva incuriosito un segno dorato sul bordo della scatola.", "Kaos curiously eyes a golden mark on the box edge.", "Champion Pact");
     if (st.kaosSerenity < 45) this.trySpawnChampionFromKaos(st, true);
     return true;
   },
@@ -1096,7 +1096,7 @@ var SIM = {
       }
     }
   },
-  stepTime: function(st, dtSec) {
+  stepTime: function(st, dtSec, isOffline) {
     if (!st || dtSec <= 0) return false;
     var prevYr = this.getYears(st);
     st.t = (st.t || 0) + dtSec;
@@ -1151,7 +1151,7 @@ var SIM = {
 
     var diceExpired = false;
     if (st.pendingDice) {
-      if (typeof st.pendingDice.expiresAtMs === "number") {
+      if (!isOffline && typeof st.pendingDice.expiresAtMs === "number") {
         diceExpired = Date.now() >= st.pendingDice.expiresAtMs;
       } else {
         diceExpired = st.t >= st.pendingDice.expiresAt;
@@ -1175,7 +1175,7 @@ var SIM = {
     var beforeYr = this.getYears(st);
     var rem = simSec;
     while (rem > 0) {
-      this.stepTime(st, 1);
+      this.stepTime(st, 1, true);
       rem -= 1;
     }
     if (st.pendingDice) this.resolvePendingDice(st);

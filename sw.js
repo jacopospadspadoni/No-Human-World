@@ -1,4 +1,4 @@
-const CACHE_NAME = "nhw-5biomi-v155";
+const CACHE_NAME = "nhw-5biomi-v156";
 const CORE_ASSETS = [
   "./",
   "./index.html",
