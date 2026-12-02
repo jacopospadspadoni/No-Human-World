@@ -1,27 +1,25 @@
-﻿/* ============================================================================
+/* ============================================================================
  * No Human World — v157_Fix1
- * MODULO D — FASE 4: SKIN LAYER DOM NON DISTRUTTIVO (Con host diorama garantito)
+ * MODULO D — FASE 4: SKIN LAYER DOM NON DISTRUTTIVO (Aggiornato v1.0.2)
  * File: nhw-diorama-skin.js
  * ----------------------------------------------------------------------------
  * - JavaScript vanilla puro, ZERO dipendenze esterne.
  * - Caricamento: in index.html SUBITO DOPO nhw-ui.js.
  * - NON tocca nhw-core.js, NON sovrascrive funzioni di nhw-core.js,
  *   NON distrugge i listener di nhw-ui.js.
- * - Crea e sincronizza #box-scene-host con window.NHW_ART.syncSceneHost anche
- *   quando nhw-ui.js non lo ha inserito nel DOM.
+ * - Garantisce #box-scene-host anche fuori da .home-stage quando necessario,
+ *   evita rimozioni/sdoppiamenti durante i riaggiornamenti di nhw-ui.js e
+ *   forza l'aggiornamento degli sprite quando gli atlanti sono pronti.
  * - API pubblica: window.NHW_DIORAMA_SKIN = { refresh, refreshSprites, version }
  * ==========================================================================*/
 (function () {
   "use strict";
 
-
   if (window.NHW_DIORAMA_SKIN) { return; }
-
 
   var FLAG = "data-skinned";
   var LANG = ((document.documentElement && document.documentElement.lang) || "it")
     .toLowerCase().indexOf("en") === 0 ? "en" : "it";
-
 
   var SPECIES = [
     [["Ghiro", "Dormouse"], ["Lepre", "Hare"], ["Cervo", "Deer"], ["Lupo", "Wolf"], ["Gufo", "Owl"]],
@@ -31,7 +29,6 @@
     [["Talpa", "Mole"], ["Allodola", "Lark"], ["Volpe", "Fox"], ["Falco", "Hawk"], ["Bisonte", "Bison"]]
   ];
 
-
   var LIFE_PHASES = [
     { it: "Cucciolo", en: "Cub", sprite: "stage_0" },
     { it: "Giovane", en: "Young", sprite: "stage_1" },
@@ -40,20 +37,17 @@
     { it: "Morente", en: "Dying", sprite: "stage_4" }
   ];
 
-
   var CLIMES = [
     { it: "Sereno", en: "Serene", re: /seren|calm/, sprite: "clim_serene" },
     { it: "Inquieto", en: "Restless", re: /inquiet|restless/, sprite: "clim_unrest" },
     { it: "In fermento", en: "In turmoil", re: /ferment|turmoil/, sprite: "clim_turmoil" }
   ];
 
-
   var PACTS = [
     { it: "Patto fragile", en: "Fragile pact", re: /fragile/, sprite: "pact_fragile" },
     { it: "Tregua e scambio", en: "Truce & trade", re: /tregua|truce|scambio|trade/, sprite: "pact_truce" },
     { it: "Patto di sostegno", en: "Support pact", re: /sosten|support/, sprite: "pact_support" }
   ];
-
 
   var ROLES = [
     { it: "Monarca", en: "Monarch", sprite: "role_monarch" },
@@ -62,14 +56,12 @@
     { it: "Campione", en: "Champion", sprite: "role_champion" }
   ];
 
-
   function norm(s) {
     return String(s == null ? "" : s)
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "");
   }
-
 
   var SPECIES_INDEX = (function () {
     var arr = [];
@@ -85,7 +77,6 @@
     return arr;
   })();
 
-
   function hash(s) {
     var h = 2166136261;
     for (var i = 0; i < s.length; i++) {
@@ -95,14 +86,12 @@
     return h >>> 0;
   }
 
-
   function eraIndexFromText(t) {
     var m = String(t || "").match(/[0-5]/);
     var n = m ? parseInt(m[0], 10) : 0;
     if (isNaN(n)) n = 0;
     return Math.max(0, Math.min(4, n));
   }
-
 
   function matchSpecies(text) {
     var t = norm(text);
@@ -113,7 +102,6 @@
     return null;
   }
 
-
   function vfx(name, payload) {
     var art = window.NHW_ART;
     if (art && typeof art.triggerVfx === "function") {
@@ -121,11 +109,19 @@
     }
   }
 
-
   /* ==========================================================================
    * DIORAMA HOST (#box-scene-host + syncSceneHost)
    * ========================================================================*/
 
+  function isBoxTabActive() {
+    var tabBox = document.getElementById("tab-kaos");
+    if (tabBox && tabBox.getAttribute("aria-selected") === "true") {
+      return true;
+    }
+    var main = document.getElementById("app-main");
+    if (!main) return false;
+    return !!(main.querySelector(".home-stage") || main.querySelector(".kaos-card") || main.querySelector(".dice-grid") || main.querySelector(".journal-box"));
+  }
 
   function detectMoodFromDom(main) {
     var titleEl = main && main.querySelector(".kaos-title");
@@ -137,7 +133,6 @@
     if (/curios/.test(txt)) return "curious";
     return "bored";
   }
-
 
   function detectSelectedBiome(main) {
     if (!main) return 0;
@@ -157,7 +152,6 @@
     return 0;
   }
 
-
   function detectClimates(main) {
     var out = ["", "", "", "", ""];
     if (!main) return out;
@@ -174,25 +168,32 @@
     return out;
   }
 
-
   function ensureDioramaHost(main) {
-    var stage = main.querySelector(".home-stage");
-    if (!stage) return null;
+    if (!isBoxTabActive()) {
+      var staleHost = main.querySelector("#box-scene-host");
+      if (staleHost && staleHost.getAttribute(FLAG) === "1") {
+        staleHost.classList.add("nhw-hidden");
+      }
+      return null;
+    }
 
-
+    var container = main.querySelector(".home-stage") || main;
     var host = main.querySelector("#box-scene-host");
     if (!host) {
       host = document.createElement("div");
       host.id = "box-scene-host";
       host.setAttribute(FLAG, "1");
-      var card = stage.querySelector(".kaos-card");
-      if (card && card.parentNode === stage) {
-        stage.insertBefore(host, card);
-      } else {
-        stage.insertBefore(host, stage.firstChild);
-      }
     }
+    host.classList.remove("nhw-hidden");
 
+    var card = container.querySelector(".kaos-card");
+    if (card && card.parentNode === container) {
+      if (host.parentNode !== container || host.nextSibling !== card) {
+        container.insertBefore(host, card);
+      }
+    } else if (host.parentNode !== container) {
+      container.insertBefore(host, container.firstChild);
+    }
 
     var art = window.NHW_ART;
     if (art && typeof art.syncSceneHost === "function") {
@@ -210,11 +211,9 @@
     return host;
   }
 
-
   /* ==========================================================================
    * SPRITE: NHW_ART + FALLBACK SVG INLINE
    * ========================================================================*/
-
 
   function fallbackSprite(spriteId) {
     var h = hash(spriteId);
@@ -228,7 +227,6 @@
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
-
   function paintSprite(el, targetPx) {
     var atlas = el.dataset.spriteAtlas;
     var id = el.dataset.spriteId;
@@ -241,7 +239,6 @@
     el.style.verticalAlign = "middle";
     el.style.imageRendering = "pixelated";
     el.style.overflow = "hidden";
-
 
     var ok = false;
     var art = window.NHW_ART;
@@ -274,13 +271,11 @@
     }
   }
 
-
   function applySprite(el, atlas, spriteId, px) {
     el.dataset.spriteAtlas = atlas;
     el.dataset.spriteId = spriteId;
     paintSprite(el, px);
   }
-
 
   function spriteEl(atlas, spriteId, px) {
     var s = document.createElement("span");
@@ -290,26 +285,33 @@
     return s;
   }
 
-
   function refreshSprites() {
     var els = document.querySelectorAll("[data-sprite-id]");
     for (var i = 0; i < els.length; i++) paintSprite(els[i]);
   }
 
-
   var artPollCount = 0;
   function watchArt() {
-    if (window.NHW_ART && typeof window.NHW_ART.getSpriteStyle === "function") {
+    var art = window.NHW_ART;
+    if (art && typeof art.getSpriteStyle === "function") {
+      if (typeof art.init === "function") {
+        try {
+          art.init().then(function () {
+            process();
+            refreshSprites();
+          }).catch(function () {});
+        } catch (e) {}
+      }
       process();
       refreshSprites();
-      setTimeout(function () { process(); refreshSprites(); }, 600);
-      setTimeout(function () { process(); refreshSprites(); }, 2000);
+      setTimeout(function () { process(); refreshSprites(); }, 400);
+      setTimeout(function () { process(); refreshSprites(); }, 1200);
+      setTimeout(function () { process(); refreshSprites(); }, 2500);
       return;
     }
     if (artPollCount++ > 200) return;
     setTimeout(watchArt, 100);
   }
-
 
   var CSS = [
     ".nhw-hidden{display:none!important}",
@@ -328,7 +330,6 @@
     "nav.bottom-nav .nav-tab[aria-selected=\"true\"] .nhw-sprite{filter:drop-shadow(0 0 3px rgba(232,193,90,.75))}"
   ].join("\n");
 
-
   function injectCss() {
     if (document.getElementById("nhw-diorama-skin-css")) return;
     var st = document.createElement("style");
@@ -337,14 +338,12 @@
     document.head.appendChild(st);
   }
 
-
   var NEEDLES = [
     { id: "needle-kaos", ico: "cat" },
     { id: "needle-serenity", ico: "leaf" },
     { id: "needle-freedom", ico: "door" },
     { id: "needle-memory", ico: "star" }
   ];
-
 
   var PICTOS = {
     cat: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 10 L5.5 3 L10 7.5 L14 7.5 L18.5 3 L20 10 A8 7.5 0 1 1 4 10 Z\"/></svg>",
@@ -353,7 +352,6 @@
     star: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><polygon points=\"12,2 14.9,8.6 22,9.2 16.6,13.9 18.2,21 12,17.3 5.8,21 7.4,13.9 2,9.2 9.1,8.6\"/></svg>"
   };
 
-
   function needlePct(needle) {
     var t = (needle && needle.style && needle.style.transform) || "";
     var m = t.match(/rotate\(\s*(-?[\d.]+)\s*deg\s*\)/);
@@ -361,7 +359,6 @@
     var pct = Math.round(((deg + 90) / 180) * 100);
     return Math.max(0, Math.min(100, pct));
   }
-
 
   function gaugeSvgMarkup() {
     var ticks = "";
@@ -375,7 +372,6 @@
     return "<svg class=\"skin-gauge-svg\" viewBox=\"0 0 100 64\" preserveAspectRatio=\"xMidYMid meet\" aria-hidden=\"true\">" + ticks + "</svg>";
   }
 
-
   function updateGauge(arc) {
     var ticks = arc._skinTicks;
     var needle = arc._skinNeedle;
@@ -387,7 +383,6 @@
     var val = arc.querySelector(".gauge-val");
     if (val) val.textContent = String(pct);
   }
-
 
   function skinGauges(header) {
     NEEDLES.forEach(function (meta) {
@@ -412,14 +407,12 @@
     });
   }
 
-
   var PILLS = [
     { id: "pill-att", sprite: "res_att" },
     { id: "pill-sap", sprite: "res_sap" },
     { id: "pill-echo", sprite: "res_echo" },
     { id: "pill-ash", sprite: "res_ash" }
   ];
-
 
   function skinPills(header) {
     PILLS.forEach(function (meta) {
@@ -443,7 +436,6 @@
       pill.appendChild(v);
     });
   }
-
 
   function skinKaos(main) {
     var card = main.querySelector(".kaos-card");
@@ -477,10 +469,8 @@
     }
   }
 
-
   function skinTools(main) {
-    var stage = main.querySelector(".home-stage");
-    if (!stage) return;
+    var stage = main.querySelector(".home-stage") || main;
     var grid = stage.querySelector(".tools-grid");
     if (!grid) return;
     var drawer = stage.querySelector(":scope > .hand-drawer") || stage.querySelector(".hand-drawer");
@@ -513,10 +503,8 @@
     if (inner2 && grid.parentNode !== inner2) inner2.appendChild(grid);
   }
 
-
   function skinDice(main) {
-    var stage = main.querySelector(".home-stage");
-    if (!stage) return;
+    var stage = main.querySelector(".home-stage") || main;
     var grid = stage.querySelector(".dice-grid");
     if (!grid) return;
     var tray = grid.closest(".dice-tray");
@@ -530,24 +518,31 @@
     var dies = grid.querySelectorAll(".die-btn, .die-cell");
     for (var i = 0; i < dies.length; i++) {
       var die = dies[i];
-      if (die.getAttribute(FLAG)) continue;
-      die.setAttribute(FLAG, "1");
       var spEl = die.querySelector(".die-sp");
       var match = matchSpecies(spEl ? spEl.textContent : "");
       var spriteId = match ? ("sp16_" + match.b + "_" + match.g) : "sp16_0_1";
-      var art = spriteEl("atlas-creatures", spriteId, 24);
-      art.classList.add("skin-die-sp");
-      die.insertBefore(art, die.firstChild);
-      var lock = spriteEl("atlas-ui", "die_lock", 12);
-      lock.classList.add("skin-die-lock");
-      die.appendChild(lock);
+      var art = die.querySelector(".skin-die-sp");
+      if (!art) {
+        art = spriteEl("atlas-creatures", spriteId, 24);
+        art.classList.add("skin-die-sp");
+        die.insertBefore(art, die.firstChild);
+      } else {
+        applySprite(art, "atlas-creatures", spriteId, 24);
+      }
+      var lock = die.querySelector(".skin-die-lock");
+      if (!lock) {
+        lock = spriteEl("atlas-ui", "die_lock", 12);
+        lock.classList.add("skin-die-lock");
+        die.appendChild(lock);
+      } else {
+        paintSprite(lock, 12);
+      }
+      die.setAttribute(FLAG, "1");
     }
   }
 
-
   function bindDiceVfx(main) {
-    var stage = main.querySelector(".home-stage");
-    if (!stage) return;
+    var stage = main.querySelector(".home-stage") || main;
     var grid = stage.querySelector(".dice-grid");
     if (grid && !grid.dataset.skinVfxBound) {
       grid.dataset.skinVfxBound = "1";
@@ -573,7 +568,6 @@
     }
   }
 
-
   function skinJournal(main) {
     var box = main.querySelector(".journal-box");
     if (!box) return;
@@ -594,7 +588,6 @@
     }
   }
 
-
   function skinBanners(main) {
     [
       { sel: ".war-banner", sprite: "evt_war" },
@@ -609,7 +602,6 @@
       el.insertBefore(g, el.firstChild);
     });
   }
-
 
   function skinSecondary(main) {
     main.querySelectorAll(".biome-chip").forEach(function (chip, idx) {
@@ -630,7 +622,6 @@
       el.classList.add("frame-brass");
     });
   }
-
 
   function textSpriteFor(text) {
     var t = norm(text);
@@ -657,7 +648,6 @@
     return null;
   }
 
-
   function injectTextSprites(main) {
     var zones = main.querySelectorAll(
       ".biome-strip, .cands-grid, .chips-wrap, .map-row, .pact-row, .upg-row, " +
@@ -681,7 +671,6 @@
     });
   }
 
-
   function skinNav() {
     var map = {
       "tab-kaos": "tab_kaos",
@@ -692,19 +681,22 @@
     };
     Object.keys(map).forEach(function (id) {
       var tab = document.getElementById(id);
-      if (!tab || tab.getAttribute(FLAG)) return;
+      if (!tab) return;
+      var ico = tab.querySelector(".skin-tab-ico");
+      if (!ico) {
+        ico = spriteEl("atlas-ui", map[id], 20);
+        ico.classList.add("skin-tab-ico");
+        tab.insertBefore(ico, tab.firstChild);
+      } else {
+        applySprite(ico, "atlas-ui", map[id], 20);
+      }
       tab.setAttribute(FLAG, "1");
-      var ico = spriteEl("atlas-ui", map[id], 20);
-      ico.classList.add("skin-tab-ico");
-      tab.insertBefore(ico, tab.firstChild);
     });
   }
-
 
   function safe(fn, arg) {
     try { fn(arg); } catch (e) {}
   }
-
 
   function process() {
     var hdr = document.querySelector("header.app-hdr");
@@ -727,16 +719,14 @@
     safe(skinNav, null);
   }
 
-
   var processTimer = null;
   function scheduleProcess() {
     if (processTimer) return;
     processTimer = setTimeout(function () {
       processTimer = null;
       process();
-    }, 120);
+    }, 80);
   }
-
 
   var gaugePending = false;
   function scheduleGaugeUpdate() {
@@ -750,23 +740,19 @@
     });
   }
 
-
   function boot() {
     injectCss();
     process();
 
-
     var hdr = document.querySelector("header.app-hdr");
     var main = document.getElementById("app-main");
     var nav = document.querySelector("nav.bottom-nav");
-
 
     var mo = new MutationObserver(scheduleProcess);
     var opts = { childList: true, subtree: true };
     if (hdr) mo.observe(hdr, opts);
     if (main) mo.observe(main, opts);
     if (nav) mo.observe(nav, opts);
-
 
     if (hdr) {
       var ao = new MutationObserver(function (muts) {
@@ -781,10 +767,8 @@
       ao.observe(hdr, { attributes: true, attributeFilter: ["style"], subtree: true });
     }
 
-
     watchArt();
   }
-
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
@@ -792,9 +776,8 @@
     boot();
   }
 
-
   window.NHW_DIORAMA_SKIN = {
-    version: "1.0.1",
+    version: "1.0.2",
     refresh: process,
     refreshSprites: refreshSprites
   };
