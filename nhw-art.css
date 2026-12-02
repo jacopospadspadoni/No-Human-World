@@ -8,4 +8,6 @@
 .nhw-proof-samples{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
 .nhw-sample-chip{ min-height:48px; padding:6px 8px; border-radius:var(--radius-sm); background:var(--bg-card); border:1px solid var(--border-subtle); color:var(--text-primary); font-size:var(--fs-min); font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
 .missing-res{ color:var(--clr-war-red); font-weight:800; }
+.calm-toggle-bar{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.calm-drawer{ margin-top:8px; padding-top:8px; border-top:1px solid var(--border-subtle); display:flex; flex-direction:column; gap:6px; }
 @media (prefers-reduced-motion:reduce){ .gauge-needle,.dice-timer-fill,#toast,.nav-tab,.btn,.tool-btn,.kaos-act-btn{ transition:none !important; animation:none !important; } }

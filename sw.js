@@ -1,4 +1,4 @@
-const CACHE_NAME = "nhw-5biomi-v157-step2";
+const CACHE_NAME = "nhw-5biomi-v157-step3-calm";
 const CORE_ASSETS = [ "./", "./index.html", "./nhw-core.js", "./nhw-art.css", "./nhw-art.js", "./nhw-ui.js", "./manifest.json" ];
 const OPTIONAL_ASSETS = [ "./icon-192.png", "./icon-512.png", "./icon-192.svg", "./icon-512.svg" ];
 function fetchWithTimeout(request, timeoutMs) {
