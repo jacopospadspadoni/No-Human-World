@@ -1,22 +1,27 @@
-/* ============================================================================
+﻿/* ============================================================================
  * No Human World — v157_Fix1
- * MODULO D — FASE 4: SKIN LAYER DOM NON DISTRUTTIVO (Assemblato e allineato)
+ * MODULO D — FASE 4: SKIN LAYER DOM NON DISTRUTTIVO (Con host diorama garantito)
  * File: nhw-diorama-skin.js
  * ----------------------------------------------------------------------------
  * - JavaScript vanilla puro, ZERO dipendenze esterne.
  * - Caricamento: in index.html SUBITO DOPO nhw-ui.js.
  * - NON tocca nhw-core.js, NON sovrascrive funzioni di nhw-core.js,
  *   NON distrugge i listener di nhw-ui.js.
+ * - Crea e sincronizza #box-scene-host con window.NHW_ART.syncSceneHost anche
+ *   quando nhw-ui.js non lo ha inserito nel DOM.
  * - API pubblica: window.NHW_DIORAMA_SKIN = { refresh, refreshSprites, version }
  * ==========================================================================*/
 (function () {
   "use strict";
 
+
   if (window.NHW_DIORAMA_SKIN) { return; }
+
 
   var FLAG = "data-skinned";
   var LANG = ((document.documentElement && document.documentElement.lang) || "it")
     .toLowerCase().indexOf("en") === 0 ? "en" : "it";
+
 
   var SPECIES = [
     [["Ghiro", "Dormouse"], ["Lepre", "Hare"], ["Cervo", "Deer"], ["Lupo", "Wolf"], ["Gufo", "Owl"]],
@@ -26,6 +31,7 @@
     [["Talpa", "Mole"], ["Allodola", "Lark"], ["Volpe", "Fox"], ["Falco", "Hawk"], ["Bisonte", "Bison"]]
   ];
 
+
   var LIFE_PHASES = [
     { it: "Cucciolo", en: "Cub", sprite: "stage_0" },
     { it: "Giovane", en: "Young", sprite: "stage_1" },
@@ -34,17 +40,20 @@
     { it: "Morente", en: "Dying", sprite: "stage_4" }
   ];
 
+
   var CLIMES = [
     { it: "Sereno", en: "Serene", re: /seren|calm/, sprite: "clim_serene" },
     { it: "Inquieto", en: "Restless", re: /inquiet|restless/, sprite: "clim_unrest" },
     { it: "In fermento", en: "In turmoil", re: /ferment|turmoil/, sprite: "clim_turmoil" }
   ];
 
+
   var PACTS = [
     { it: "Patto fragile", en: "Fragile pact", re: /fragile/, sprite: "pact_fragile" },
     { it: "Tregua e scambio", en: "Truce & trade", re: /tregua|truce|scambio|trade/, sprite: "pact_truce" },
     { it: "Patto di sostegno", en: "Support pact", re: /sosten|support/, sprite: "pact_support" }
   ];
+
 
   var ROLES = [
     { it: "Monarca", en: "Monarch", sprite: "role_monarch" },
@@ -53,12 +62,14 @@
     { it: "Campione", en: "Champion", sprite: "role_champion" }
   ];
 
+
   function norm(s) {
     return String(s == null ? "" : s)
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "");
+      .replace(/[\u0300-\u036f]/g, "");
   }
+
 
   var SPECIES_INDEX = (function () {
     var arr = [];
@@ -74,6 +85,7 @@
     return arr;
   })();
 
+
   function hash(s) {
     var h = 2166136261;
     for (var i = 0; i < s.length; i++) {
@@ -83,12 +95,14 @@
     return h >>> 0;
   }
 
+
   function eraIndexFromText(t) {
     var m = String(t || "").match(/[0-5]/);
     var n = m ? parseInt(m[0], 10) : 0;
     if (isNaN(n)) n = 0;
     return Math.max(0, Math.min(4, n));
   }
+
 
   function matchSpecies(text) {
     var t = norm(text);
@@ -99,24 +113,121 @@
     return null;
   }
 
-  function vfx(name) {
+
+  function vfx(name, payload) {
     var art = window.NHW_ART;
     if (art && typeof art.triggerVfx === "function") {
-      try { art.triggerVfx(name); } catch (e) {}
+      try { art.triggerVfx(name, payload || {}); } catch (e) {}
     }
   }
+
+
+  /* ==========================================================================
+   * DIORAMA HOST (#box-scene-host + syncSceneHost)
+   * ========================================================================*/
+
+
+  function detectMoodFromDom(main) {
+    var titleEl = main && main.querySelector(".kaos-title");
+    var subEl = main && main.querySelector(".kaos-sub");
+    var txt = norm(((titleEl && titleEl.textContent) || "") + " " + ((subEl && subEl.textContent) || ""));
+    if (/dorm|sonn|sleep|nap/.test(txt)) return "sleeping";
+    if (/content|soddisfatt|felic|calm|happy/.test(txt)) return "content";
+    if (/vivac|energ|giocos|play/.test(txt)) return "lively";
+    if (/curios/.test(txt)) return "curious";
+    return "bored";
+  }
+
+
+  function detectSelectedBiome(main) {
+    if (!main) return 0;
+    var active = main.querySelector(".biome-chip.active");
+    if (active) {
+      var idxAttr = active.getAttribute("data-biome-idx");
+      if (idxAttr != null && !isNaN(parseInt(idxAttr, 10))) {
+        return Math.max(0, Math.min(4, parseInt(idxAttr, 10)));
+      }
+      var t = norm(active.textContent || "");
+      if (/sbaria|savann/.test(t)) return 1;
+      if (/baccania|ocean/.test(t)) return 2;
+      if (/roccara|montagn|mountain/.test(t)) return 3;
+      if (/arcontia|prateri|meadow/.test(t)) return 4;
+      if (/verdal|bosc|forest/.test(t)) return 0;
+    }
+    return 0;
+  }
+
+
+  function detectClimates(main) {
+    var out = ["", "", "", "", ""];
+    if (!main) return out;
+    var names = ["bosco", "savana", "oceano", "montagna", "prateria"];
+    var rows = main.querySelectorAll(".map-row");
+    for (var i = 0; i < rows.length; i++) {
+      var t = norm(rows[i].textContent || "");
+      for (var b = 0; b < names.length; b++) {
+        if (t.indexOf(names[b]) >= 0) {
+          out[b] = t;
+        }
+      }
+    }
+    return out;
+  }
+
+
+  function ensureDioramaHost(main) {
+    var stage = main.querySelector(".home-stage");
+    if (!stage) return null;
+
+
+    var host = main.querySelector("#box-scene-host");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "box-scene-host";
+      host.setAttribute(FLAG, "1");
+      var card = stage.querySelector(".kaos-card");
+      if (card && card.parentNode === stage) {
+        stage.insertBefore(host, card);
+      } else {
+        stage.insertBefore(host, stage.firstChild);
+      }
+    }
+
+
+    var art = window.NHW_ART;
+    if (art && typeof art.syncSceneHost === "function") {
+      try {
+        art.syncSceneHost(host, {
+          mood: detectMoodFromDom(main),
+          selectedBiome: detectSelectedBiome(main),
+          climates: detectClimates(main),
+          war: [],
+          pacts: [],
+          caprice: false
+        });
+      } catch (e) {}
+    }
+    return host;
+  }
+
+
+  /* ==========================================================================
+   * SPRITE: NHW_ART + FALLBACK SVG INLINE
+   * ========================================================================*/
+
 
   function fallbackSprite(spriteId) {
     var h = hash(spriteId);
     var hue = h % 360;
     var fg = "hsl(" + hue + ",60%,62%)";
     var bg = "hsl(" + ((h >> 7) % 360) + ",45%,40%)";
-    var svg = "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">" +
-      "<rect x="2" y="2" width="12" height="12" fill="" + bg + ""/>" +
-      "<rect x="5" y="5" width="6" height="6" fill="" + fg + ""/>" +
+    var svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\">" +
+      "<rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" fill=\"" + bg + "\"/>" +
+      "<rect x=\"5\" y=\"5\" width=\"6\" height=\"6\" fill=\"" + fg + "\"/>" +
       "</svg>";
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
+
 
   function paintSprite(el, targetPx) {
     var atlas = el.dataset.spriteAtlas;
@@ -130,6 +241,7 @@
     el.style.verticalAlign = "middle";
     el.style.imageRendering = "pixelated";
     el.style.overflow = "hidden";
+
 
     var ok = false;
     var art = window.NHW_ART;
@@ -155,18 +267,20 @@
       }
     }
     if (!ok) {
-      el.style.backgroundImage = "url("" + fallbackSprite(id) + "")";
+      el.style.backgroundImage = "url(\"" + fallbackSprite(id) + "\")";
       el.style.backgroundRepeat = "no-repeat";
       el.style.backgroundSize = "100% 100%";
       el.style.backgroundPosition = "center";
     }
   }
 
+
   function applySprite(el, atlas, spriteId, px) {
     el.dataset.spriteAtlas = atlas;
     el.dataset.spriteId = spriteId;
     paintSprite(el, px);
   }
+
 
   function spriteEl(atlas, spriteId, px) {
     var s = document.createElement("span");
@@ -176,22 +290,26 @@
     return s;
   }
 
+
   function refreshSprites() {
     var els = document.querySelectorAll("[data-sprite-id]");
     for (var i = 0; i < els.length; i++) paintSprite(els[i]);
   }
 
+
   var artPollCount = 0;
   function watchArt() {
     if (window.NHW_ART && typeof window.NHW_ART.getSpriteStyle === "function") {
+      process();
       refreshSprites();
-      setTimeout(refreshSprites, 600);
-      setTimeout(refreshSprites, 2000);
+      setTimeout(function () { process(); refreshSprites(); }, 600);
+      setTimeout(function () { process(); refreshSprites(); }, 2000);
       return;
     }
     if (artPollCount++ > 200) return;
     setTimeout(watchArt, 100);
   }
+
 
   var CSS = [
     ".nhw-hidden{display:none!important}",
@@ -207,9 +325,9 @@
     ".skin-era-line{display:flex;align-items:center;gap:6px;font-size:10px;color:#B5A995;margin:2px 0 4px}",
     ".skin-news-glyph{margin-top:1px;flex:0 0 auto}",
     ".skin-txt-sprite{margin-right:4px;flex:0 0 auto}",
-    "nav.bottom-nav .nav-tab[aria-selected="true"] .nhw-sprite{filter:drop-shadow(0 0 3px rgba(232,193,90,.75))}"
-  ].join("
-");
+    "nav.bottom-nav .nav-tab[aria-selected=\"true\"] .nhw-sprite{filter:drop-shadow(0 0 3px rgba(232,193,90,.75))}"
+  ].join("\n");
+
 
   function injectCss() {
     if (document.getElementById("nhw-diorama-skin-css")) return;
@@ -219,6 +337,7 @@
     document.head.appendChild(st);
   }
 
+
   var NEEDLES = [
     { id: "needle-kaos", ico: "cat" },
     { id: "needle-serenity", ico: "leaf" },
@@ -226,12 +345,14 @@
     { id: "needle-memory", ico: "star" }
   ];
 
+
   var PICTOS = {
-    cat: "<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 L5.5 3 L10 7.5 L14 7.5 L18.5 3 L20 10 A8 7.5 0 1 1 4 10 Z"/></svg>",
-    leaf: "<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C6 16.5 6 8 12 3 C18 8 18 16.5 12 21 Z"/></svg>",
-    door: "<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="3.4" height="18"/><path d="M9.5 21 L9.5 4.5 L20 3 L20 21 Z"/></svg>",
-    star: "<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 14.9,8.6 22,9.2 16.6,13.9 18.2,21 12,17.3 5.8,21 7.4,13.9 2,9.2 9.1,8.6"/></svg>"
+    cat: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 10 L5.5 3 L10 7.5 L14 7.5 L18.5 3 L20 10 A8 7.5 0 1 1 4 10 Z\"/></svg>",
+    leaf: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21 C6 16.5 6 8 12 3 C18 8 18 16.5 12 21 Z\"/></svg>",
+    door: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"3.4\" height=\"18\"/><path d=\"M9.5 21 L9.5 4.5 L20 3 L20 21 Z\"/></svg>",
+    star: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><polygon points=\"12,2 14.9,8.6 22,9.2 16.6,13.9 18.2,21 12,17.3 5.8,21 7.4,13.9 2,9.2 9.1,8.6\"/></svg>"
   };
+
 
   function needlePct(needle) {
     var t = (needle && needle.style && needle.style.transform) || "";
@@ -241,6 +362,7 @@
     return Math.max(0, Math.min(100, pct));
   }
 
+
   function gaugeSvgMarkup() {
     var ticks = "";
     for (var i = 0; i < 12; i++) {
@@ -248,10 +370,11 @@
       var cx = 50, cy = 54;
       var x1 = cx + Math.cos(a) * 34, y1 = cy - Math.sin(a) * 34;
       var x2 = cx + Math.cos(a) * 46, y2 = cy - Math.sin(a) * 46;
-      ticks += "<line class="skin-tick" data-tick="" + i + "" x1="" + x1.toFixed(1) + "" y1="" + y1.toFixed(1) + "" x2="" + x2.toFixed(1) + "" y2="" + y2.toFixed(1) + ""/>";
+      ticks += "<line class=\"skin-tick\" data-tick=\"" + i + "\" x1=\"" + x1.toFixed(1) + "\" y1=\"" + y1.toFixed(1) + "\" x2=\"" + x2.toFixed(1) + "\" y2=\"" + y2.toFixed(1) + "\"/>";
     }
-    return "<svg class="skin-gauge-svg" viewBox="0 0 100 64" preserveAspectRatio="xMidYMid meet" aria-hidden="true">" + ticks + "</svg>";
+    return "<svg class=\"skin-gauge-svg\" viewBox=\"0 0 100 64\" preserveAspectRatio=\"xMidYMid meet\" aria-hidden=\"true\">" + ticks + "</svg>";
   }
+
 
   function updateGauge(arc) {
     var ticks = arc._skinTicks;
@@ -264,6 +387,7 @@
     var val = arc.querySelector(".gauge-val");
     if (val) val.textContent = String(pct);
   }
+
 
   function skinGauges(header) {
     NEEDLES.forEach(function (meta) {
@@ -288,12 +412,14 @@
     });
   }
 
+
   var PILLS = [
     { id: "pill-att", sprite: "res_att" },
     { id: "pill-sap", sprite: "res_sap" },
     { id: "pill-echo", sprite: "res_echo" },
     { id: "pill-ash", sprite: "res_ash" }
   ];
+
 
   function skinPills(header) {
     PILLS.forEach(function (meta) {
@@ -317,6 +443,7 @@
       pill.appendChild(v);
     });
   }
+
 
   function skinKaos(main) {
     var card = main.querySelector(".kaos-card");
@@ -350,6 +477,7 @@
     }
   }
 
+
   function skinTools(main) {
     var stage = main.querySelector(".home-stage");
     if (!stage) return;
@@ -363,7 +491,7 @@
       var tab = document.createElement("button");
       tab.type = "button";
       tab.className = "hand-drawer-tab";
-      tab.innerHTML = "<span aria-hidden="true">✋</span><span class="hand-drawer-txt"></span><span class="hand-drawer-chev" aria-hidden="true">▾</span>";
+      tab.innerHTML = "<span aria-hidden=\"true\">✋</span><span class=\"hand-drawer-txt\"></span><span class=\"hand-drawer-chev\" aria-hidden=\"true\">▾</span>";
       tab.querySelector(".hand-drawer-txt").textContent = LANG === "en" ? "Hand Gestures" : "Gesti della Mano";
       var scrim = document.createElement("div");
       scrim.className = "hand-drawer-scrim";
@@ -384,6 +512,7 @@
     var inner2 = drawer.querySelector(".hand-drawer-inner");
     if (inner2 && grid.parentNode !== inner2) inner2.appendChild(grid);
   }
+
 
   function skinDice(main) {
     var stage = main.querySelector(".home-stage");
@@ -415,6 +544,7 @@
     }
   }
 
+
   function bindDiceVfx(main) {
     var stage = main.querySelector(".home-stage");
     if (!stage) return;
@@ -432,7 +562,7 @@
         if (bar.dataset.skinVfxBound) return;
         bar.dataset.skinVfxBound = "1";
         bar.addEventListener("click", function (e) {
-          var btn = e.target.closest ? e.target.closest("button, [role="button"]") : null;
+          var btn = e.target.closest ? e.target.closest("button, [role=\"button\"]") : null;
           if (!btn) return;
           var t = norm(btn.textContent || "");
           if (/nasc|birth|cucc|spark/.test(t)) vfx("birth_spark");
@@ -442,6 +572,7 @@
       })(bars[i]);
     }
   }
+
 
   function skinJournal(main) {
     var box = main.querySelector(".journal-box");
@@ -463,6 +594,7 @@
     }
   }
 
+
   function skinBanners(main) {
     [
       { sel: ".war-banner", sprite: "evt_war" },
@@ -477,6 +609,7 @@
       el.insertBefore(g, el.firstChild);
     });
   }
+
 
   function skinSecondary(main) {
     main.querySelectorAll(".biome-chip").forEach(function (chip, idx) {
@@ -498,6 +631,7 @@
     });
   }
 
+
   function textSpriteFor(text) {
     var t = norm(text);
     if (!t) return null;
@@ -518,15 +652,16 @@
         return ["atlas-ui", LIFE_PHASES[i].sprite, 14];
       }
     }
-    hit = t.match(/era\s*([0-4])/);
+    hit = t.match(/\bera\s*([0-4])\b/);
     if (hit) return ["atlas-world", "era_" + hit[1], 16];
     return null;
   }
 
+
   function injectTextSprites(main) {
     var zones = main.querySelectorAll(
       ".biome-strip, .cands-grid, .chips-wrap, .map-row, .pact-row, .upg-row, " +
-      ".cycle-card, .cyc-card, .cycle-box, [class*="cycle"], [class*="cyc-"]"
+      ".cycle-card, .cyc-card, .cycle-box, [class*=\"cycle\"], [class*=\"cyc-\"]"
     );
     zones.forEach(function (zone) {
       var els = zone.querySelectorAll("span, div, p, h3, h4, h5, li, strong, b, em");
@@ -546,6 +681,7 @@
     });
   }
 
+
   function skinNav() {
     var map = {
       "tab-kaos": "tab_kaos",
@@ -564,9 +700,11 @@
     });
   }
 
+
   function safe(fn, arg) {
     try { fn(arg); } catch (e) {}
   }
+
 
   function process() {
     var hdr = document.querySelector("header.app-hdr");
@@ -576,6 +714,7 @@
     }
     var main = document.getElementById("app-main");
     if (main) {
+      safe(ensureDioramaHost, main);
       safe(skinKaos, main);
       safe(skinTools, main);
       safe(skinDice, main);
@@ -588,6 +727,7 @@
     safe(skinNav, null);
   }
 
+
   var processTimer = null;
   function scheduleProcess() {
     if (processTimer) return;
@@ -596,6 +736,7 @@
       process();
     }, 120);
   }
+
 
   var gaugePending = false;
   function scheduleGaugeUpdate() {
@@ -609,19 +750,23 @@
     });
   }
 
+
   function boot() {
     injectCss();
     process();
 
+
     var hdr = document.querySelector("header.app-hdr");
     var main = document.getElementById("app-main");
     var nav = document.querySelector("nav.bottom-nav");
+
 
     var mo = new MutationObserver(scheduleProcess);
     var opts = { childList: true, subtree: true };
     if (hdr) mo.observe(hdr, opts);
     if (main) mo.observe(main, opts);
     if (nav) mo.observe(nav, opts);
+
 
     if (hdr) {
       var ao = new MutationObserver(function (muts) {
@@ -636,8 +781,10 @@
       ao.observe(hdr, { attributes: true, attributeFilter: ["style"], subtree: true });
     }
 
+
     watchArt();
   }
+
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
@@ -645,8 +792,9 @@
     boot();
   }
 
+
   window.NHW_DIORAMA_SKIN = {
-    version: "1.0.0",
+    version: "1.0.1",
     refresh: process,
     refreshSprites: refreshSprites
   };
