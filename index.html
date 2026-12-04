@@ -1,90 +1,69 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#161210">
-<title>No Human World</title>
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/svg+xml" href="./icon-192.svg">
-<link rel="stylesheet" href="./nhw-art.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#161210">
+  <title>No Human World</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon-192.svg">
+  <link rel="stylesheet" href="./nhw-art.css">
 </head>
 <body>
-<header class="app-hdr">
- <div class="hdr-top">
-  <div class="brand">
-   <span id="brand-ico" class="brand-ico"></span>
-   <span>No Human World</span>
-  </div>
-  <div id="hdr-era" class="hdr-era">
-   Era I · L'Età delle Prime Fusa
-  </div>
- </div>
- <div class="gauges-row">
-  <div class="gauge-card">
-   <div class="gauge-arc">
-    <div id="needle-kaos" class="gauge-needle"></div>
-   </div>
-   <div id="lbl-gauge-kaos" class="gauge-lbl">Kaos</div>
-  </div>
-  <div class="gauge-card">
-   <div class="gauge-arc">
-    <div id="needle-serenity" class="gauge-needle"></div>
-   </div>
-   <div id="lbl-gauge-serenity" class="gauge-lbl">Serenità</div>
-  </div>
-  <div class="gauge-card">
-   <div class="gauge-arc">
-    <div id="needle-freedom" class="gauge-needle"></div>
-   </div>
-   <div id="lbl-gauge-freedom" class="gauge-lbl">Libertà</div>
-  </div>
-  <div class="gauge-card">
-   <div class="gauge-arc">
-    <div id="needle-memory" class="gauge-needle"></div>
-   </div>
-   <div id="lbl-gauge-memory" class="gauge-lbl">Tendenza</div>
-  </div>
- </div>
- <div class="pills-row">
-  <div id="pill-att" class="res-pill">
-   <span class="res-ico" aria-hidden="true">⚠</span>
-   <span class="res-num">Att: 80</span>
-  </div>
-  <div id="pill-sap" class="res-pill">
-   <span class="res-ico" aria-hidden="true">✦</span>
-   <span class="res-num">Linfa: 140</span>
-  </div>
-  <div id="pill-echo" class="res-pill">
-   <span class="res-ico" aria-hidden="true">≈</span>
-   <span class="res-num">Eco: 4</span>
-  </div>
-  <div id="pill-ash" class="res-pill">
-   <span class="res-ico" aria-hidden="true">◆</span>
-   <span class="res-num">Cenere: 2</span>
-  </div>
- </div>
-</header>
-<main id="app-main"></main>
-<div id="modal-root"></div>
-<div id="toast" role="status" aria-live="polite"></div>
-<nav class="bottom-nav" aria-label="Navigazione">
- <button id="tab-kaos" class="nav-tab" data-tab="kaos" aria-selected="true"></button>
- <button id="tab-bioma" class="nav-tab" data-tab="bioma" aria-selected="false"></button>
- <button id="tab-mappa" class="nav-tab" data-tab="mappa" aria-selected="false"></button>
- <button id="tab-sviluppo" class="nav-tab" data-tab="sviluppo" aria-selected="false"></button>
- <button id="tab-opzioni" class="nav-tab" data-tab="opzioni" aria-selected="false"></button>
-</nav>
-<script src="./nhw-core.js"></script>
-<script src="./nhw-art.js"></script>
-<script src="./nhw-ui.js"></script>
-<script src="./nhw-diorama-skin.js"></script>
-<script>
-if ("serviceWorker" in navigator) {
- window.addEventListener("load", function () {
-  navigator.serviceWorker.register("./sw.js").catch(function () {});
- });
-}
-</script>
+  <header class="app-hdr">
+    <div class="hdr-top">
+      <div class="brand">
+        <span id="brand-ico" class="brand-ico"></span>
+        <span>No Human World</span>
+      </div>
+      <div id="hdr-era" class="hdr-era">Era I · L'Età delle Prime Fusa</div>
+    </div>
+    <div class="gauges-row">
+      <div class="gauge-card">
+        <div class="gauge-arc"><div id="needle-kaos" class="gauge-needle"></div></div>
+        <div id="lbl-gauge-kaos" class="gauge-lbl">Kaos</div>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-arc"><div id="needle-serenity" class="gauge-needle"></div></div>
+        <div id="lbl-gauge-serenity" class="gauge-lbl">Serenità</div>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-arc"><div id="needle-freedom" class="gauge-needle"></div></div>
+        <div id="lbl-gauge-freedom" class="gauge-lbl">Libertà</div>
+      </div>
+      <div class="gauge-card">
+        <div class="gauge-arc"><div id="needle-memory" class="gauge-needle"></div></div>
+        <div id="lbl-gauge-memory" class="gauge-lbl">Memoria</div>
+      </div>
+    </div>
+    <div class="pills-row">
+      <div id="pill-att" class="res-pill"><span class="res-ico" aria-hidden="true">⚠</span><span class="res-num">Sguardo: 80</span></div>
+      <div id="pill-sap" class="res-pill"><span class="res-ico" aria-hidden="true">✦</span><span class="res-num">Linfa: 140</span></div>
+      <div id="pill-echo" class="res-pill"><span class="res-ico" aria-hidden="true">≈</span><span class="res-num">Eco: 4</span></div>
+      <div id="pill-ash" class="res-pill"><span class="res-ico" aria-hidden="true">◆</span><span class="res-num">Cenere: 2</span></div>
+    </div>
+  </header>
+  <main id="app-main"></main>
+  <div id="modal-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <nav class="bottom-nav" aria-label="Navigazione">
+    <button id="tab-kaos" class="nav-tab" data-tab="kaos" aria-selected="true"></button>
+    <button id="tab-bioma" class="nav-tab" data-tab="bioma" aria-selected="false"></button>
+    <button id="tab-mappa" class="nav-tab" data-tab="mappa" aria-selected="false"></button>
+    <button id="tab-sviluppo" class="nav-tab" data-tab="sviluppo" aria-selected="false"></button>
+    <button id="tab-opzioni" class="nav-tab" data-tab="opzioni" aria-selected="false"></button>
+  </nav>
+  <script src="./nhw-audio.js"></script>
+  <script src="./nhw-core.js"></script>
+  <script src="./nhw-art.js"></script>
+  <script src="./nhw-ui.js"></script>
+  <script src="./nhw-diorama-skin.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>

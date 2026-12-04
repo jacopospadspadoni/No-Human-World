@@ -1,4 +1,4 @@
-const CACHE_NAME = "nhw-5biomi-v157-diorama1";
+const CACHE_NAME = "nhw-5biomi-v157-diorama3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -6,37 +6,40 @@ const CORE_ASSETS = [
   "./nhw-art.js",
   "./nhw-ui.js",
   "./nhw-diorama-skin.js",
+  "./nhw-audio.js",
   "./nhw-art.css",
   "./manifest.json",
   "./assets/art/atlas-manifest.json",
   "./assets/art/atlas-ui.png",
   "./assets/art/atlas-creatures.png",
   "./assets/art/atlas-world.png",
-  "./assets/art/atlas-kaos.png"
-];
-const OPTIONAL_ASSETS = [
-  "./icon-192.png",
-  "./icon-512.png",
+  "./assets/art/atlas-kaos.png",
   "./icon-192.svg",
   "./icon-512.svg"
 ];
 
+function isCacheableResponse(res) {
+  return !!(res && res.status === 200 && res.type === "basic");
+}
+
 function fetchWithTimeout(request, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
-  return fetch(request, { cache: "no-cache", signal: controller.signal }).finally(() => clearTimeout(timer));
+  return fetch(request, { cache: "no-cache", signal: controller.signal })
+    .finally(() => clearTimeout(timer));
 }
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(CORE_ASSETS);
-      await Promise.allSettled(
-        OPTIONAL_ASSETS.map((url) => {
-          return fetch(url, { cache: "no-cache" }).then((res) => {
-            if (res && res.ok) return cache.put(url, res);
-            return null;
-          }).catch(() => null);
+      await Promise.all(
+        CORE_ASSETS.map(async (url) => {
+          const req = new Request(url, { cache: "reload" });
+          const res = await fetch(req);
+          if (!isCacheableResponse(res)) {
+            throw new Error("Core asset non cacheabile: " + url);
+          }
+          await cache.put(url, res);
         })
       );
     }).then(() => self.skipWaiting())
@@ -58,25 +61,39 @@ self.addEventListener("fetch", (event) => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
+  if (event.request.mode === "navigate") {
+    event.respondWith(
+      fetchWithTimeout(event.request, 1500)
+        .then((response) => {
+          if (isCacheableResponse(response)) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put("./index.html", copy);
+            }).catch(() => {});
+          }
+          return response;
+        })
+        .catch(() => {
+          return caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+            return cached || caches.match("./index.html", { ignoreSearch: true }) || Response.error();
+          });
+        })
+    );
+    return;
+  }
+
   event.respondWith(
-    fetchWithTimeout(event.request, 1500)
-      .then((response) => {
-        if (response && response.ok) {
+    caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
+      if (cachedResponse) return cachedResponse;
+      return fetch(event.request).then((response) => {
+        if (isCacheableResponse(response)) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => {
             cache.put(event.request, copy);
           }).catch(() => {});
         }
         return response;
-      })
-      .catch(() => {
-        return caches.match(event.request).then((cachedResponse) => {
-          if (cachedResponse) return cachedResponse;
-          if (event.request.mode === "navigate") {
-            return caches.match("./index.html");
-          }
-          return Response.error();
-        });
-      })
+      }).catch(() => Response.error());
+    })
   );
 });
