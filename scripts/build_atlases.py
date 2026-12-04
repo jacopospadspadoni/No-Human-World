@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""
-MODULO A — Generatore Atlanti Grafici 2D per "No Human World" (v157_Fix1).
-Genera in modo deterministico 4 atlanti PNG-8 indicizzati con trasparenza e
-atlas-manifest.json in ./assets/art/ usando esclusivamente Pillow e stdlib.
-"""
 import json
 import math
 import os
